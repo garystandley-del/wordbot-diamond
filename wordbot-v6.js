@@ -3,7 +3,7 @@
 if (window.WordBot?.destroy) window.WordBot.destroy();
 
 const VERSION="7.0";
-const CFG={opening:"salet",candidateOnlyAt:3,lateCandidateOnlyAt:2,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,searchDepth:2,searchTimeMs:3500,searchRootTopK:18,exactCandidateLimit:36,workerCount:2,strategy:"balanced",averageWeight:0.7,worstWeighting:0.3,openingBookEnabled:true,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
+const CFG={opening:"salet",candidateOnlyAt:3,lateCandidateOnlyAt:2,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,searchDepth:Infinity,searchTimeMs:5000,searchRootTopK:18,exactCandidateLimit:36,workerCount:2,strategy:"balanced",averageWeight:0.7,worstWeighting:0.3,openingBookEnabled:true,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
 const URLS={
  guesses:"https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt",
  past:"https://raw.githubusercontent.com/eithan/wordlelist/main/words.txt",
@@ -143,7 +143,7 @@ function workerMain(){
    for(const item of root){
     if(performance.now()>deadline)break;
     let bestMetrics=null,bestDepth=1;
-    for(let depth=2;depth<=d.searchDepth;depth++){
+    for(let depth=2;depth<=Math.min(Number.isFinite(d.searchDepth)?d.searchDepth:total+1,total+1,64);depth++){
      try{
       const parts=partitionsFromMatrix(d.pool,matrix,item.matrixIndex*total);let avg=1,worst=1;
       for(const group of parts.values()){
@@ -156,9 +156,12 @@ function workerMain(){
     }
     if(bestMetrics){
      item.expectedTurns=bestMetrics.avg;item.worstTurns=bestMetrics.worst;item.searchDepth=bestDepth;item.searchComplete=true;
-     const metric=d.strategy==="average"?bestMetrics.avg:d.strategy==="worst"?bestMetrics.worst:(d.averageWeight*bestMetrics.avg+d.worstWeighting*bestMetrics.worst);
-     item.points=10000-metric;
+     item.searchMetric=d.strategy==="average"?bestMetrics.avg:d.strategy==="worst"?bestMetrics.worst:(d.averageWeight*bestMetrics.avg+d.worstWeighting*bestMetrics.worst);
     }
+   }
+   // Never mix heuristic scores with lookahead metrics on different scales.
+   if(root.length&&root.every(x=>x.searchComplete&&x.searchDepth===root[0].searchDepth)){
+    for(const item of root)item.points=10000-item.searchMetric;
    }
    out.sort((a,b)=>b.points-a.points);
   }
