@@ -3,9 +3,10 @@
   "source": "https://github.com/SaltSaladd/WordleArchive",
   "coverage": {
     "from": "2021-06-19",
-    "through": "2026-05-05",
-    "datedPuzzles": 1782,
-    "uniqueAnswers": 1772
+    "through": "2026-12-11",
+    "datedPuzzles": 2002,
+    "uniqueAnswers": 1969,
+    "source": "SaltSaladd/WordleArchive through 2026-05-05; WordAuditor archive cross-checked with independent daily archive pages for 2026-05-06 through 2026-12-11"
   },
   "entries": [
     {
@@ -7135,6 +7136,886 @@
     {
       "date": "2026-05-05",
       "word": "LATCH"
+    },
+    {
+      "date": "2026-05-06",
+      "word": "LIKEN"
+    },
+    {
+      "date": "2026-05-07",
+      "word": "BUDGE"
+    },
+    {
+      "date": "2026-05-08",
+      "word": "UMBRA"
+    },
+    {
+      "date": "2026-05-09",
+      "word": "SATIN"
+    },
+    {
+      "date": "2026-05-10",
+      "word": "PARKA"
+    },
+    {
+      "date": "2026-05-11",
+      "word": "NEWLY"
+    },
+    {
+      "date": "2026-05-12",
+      "word": "CLOCK"
+    },
+    {
+      "date": "2026-05-13",
+      "word": "DOWDY"
+    },
+    {
+      "date": "2026-05-14",
+      "word": "WAVER"
+    },
+    {
+      "date": "2026-05-15",
+      "word": "CREED"
+    },
+    {
+      "date": "2026-05-16",
+      "word": "MOVER"
+    },
+    {
+      "date": "2026-05-17",
+      "word": "BYLAW"
+    },
+    {
+      "date": "2026-05-18",
+      "word": "LOATH"
+    },
+    {
+      "date": "2026-05-19",
+      "word": "DUSTY"
+    },
+    {
+      "date": "2026-05-20",
+      "word": "WRECK"
+    },
+    {
+      "date": "2026-05-21",
+      "word": "AGREE"
+    },
+    {
+      "date": "2026-05-22",
+      "word": "VOCAL"
+    },
+    {
+      "date": "2026-05-23",
+      "word": "CHUCK"
+    },
+    {
+      "date": "2026-05-24",
+      "word": "NIECE"
+    },
+    {
+      "date": "2026-05-25",
+      "word": "VISIT"
+    },
+    {
+      "date": "2026-05-26",
+      "word": "COUCH"
+    },
+    {
+      "date": "2026-05-27",
+      "word": "STUFF"
+    },
+    {
+      "date": "2026-05-28",
+      "word": "DIVOT"
+    },
+    {
+      "date": "2026-05-29",
+      "word": "CLANG"
+    },
+    {
+      "date": "2026-05-30",
+      "word": "SMILE"
+    },
+    {
+      "date": "2026-05-31",
+      "word": "ETUDE"
+    },
+    {
+      "date": "2026-06-01",
+      "word": "CHILI"
+    },
+    {
+      "date": "2026-06-02",
+      "word": "BASIS"
+    },
+    {
+      "date": "2026-06-03",
+      "word": "NOTCH"
+    },
+    {
+      "date": "2026-06-04",
+      "word": "ALLOY"
+    },
+    {
+      "date": "2026-06-05",
+      "word": "NOBLY"
+    },
+    {
+      "date": "2026-06-06",
+      "word": "MORPH"
+    },
+    {
+      "date": "2026-06-07",
+      "word": "THUMB"
+    },
+    {
+      "date": "2026-06-08",
+      "word": "MAFIA"
+    },
+    {
+      "date": "2026-06-09",
+      "word": "WHARF"
+    },
+    {
+      "date": "2026-06-10",
+      "word": "ALIGN"
+    },
+    {
+      "date": "2026-06-11",
+      "word": "TESTY"
+    },
+    {
+      "date": "2026-06-12",
+      "word": "BREAK"
+    },
+    {
+      "date": "2026-06-13",
+      "word": "QUELL"
+    },
+    {
+      "date": "2026-06-14",
+      "word": "SEPIA"
+    },
+    {
+      "date": "2026-06-15",
+      "word": "BROIL"
+    },
+    {
+      "date": "2026-06-16",
+      "word": "AMAZE"
+    },
+    {
+      "date": "2026-06-17",
+      "word": "TOKEN"
+    },
+    {
+      "date": "2026-06-18",
+      "word": "ENTRY"
+    },
+    {
+      "date": "2026-06-19",
+      "word": "EMOJI"
+    },
+    {
+      "date": "2026-06-20",
+      "word": "DRAKE"
+    },
+    {
+      "date": "2026-06-21",
+      "word": "ALIBI"
+    },
+    {
+      "date": "2026-06-22",
+      "word": "OVATE"
+    },
+    {
+      "date": "2026-06-23",
+      "word": "CURRY"
+    },
+    {
+      "date": "2026-06-24",
+      "word": "QUEER"
+    },
+    {
+      "date": "2026-06-25",
+      "word": "UNITY"
+    },
+    {
+      "date": "2026-06-26",
+      "word": "ACUTE"
+    },
+    {
+      "date": "2026-06-27",
+      "word": "SCOOP"
+    },
+    {
+      "date": "2026-06-28",
+      "word": "EMCEE"
+    },
+    {
+      "date": "2026-06-29",
+      "word": "CRUDE"
+    },
+    {
+      "date": "2026-06-30",
+      "word": "PUPPY"
+    },
+    {
+      "date": "2026-07-01",
+      "word": "DEMUR"
+    },
+    {
+      "date": "2026-07-02",
+      "word": "MAVEN"
+    },
+    {
+      "date": "2026-07-03",
+      "word": "BATON"
+    },
+    {
+      "date": "2026-07-04",
+      "word": "PIZZA"
+    },
+    {
+      "date": "2026-07-05",
+      "word": "SWAMI"
+    },
+    {
+      "date": "2026-07-06",
+      "word": "TODDY"
+    },
+    {
+      "date": "2026-07-07",
+      "word": "SLING"
+    },
+    {
+      "date": "2026-07-08",
+      "word": "DEMON"
+    },
+    {
+      "date": "2026-07-09",
+      "word": "AMEND"
+    },
+    {
+      "date": "2026-07-10",
+      "word": "CANAL"
+    },
+    {
+      "date": "2026-07-11",
+      "word": "AVIAN"
+    },
+    {
+      "date": "2026-07-12",
+      "word": "CLACK"
+    },
+    {
+      "date": "2026-07-13",
+      "word": "STOUT"
+    },
+    {
+      "date": "2026-07-14",
+      "word": "STEAK"
+    },
+    {
+      "date": "2026-07-15",
+      "word": "PSHAW"
+    },
+    {
+      "date": "2026-07-16",
+      "word": "BUTTE"
+    },
+    {
+      "date": "2026-07-17",
+      "word": "LEGAL"
+    },
+    {
+      "date": "2026-07-18",
+      "word": "BOOTH"
+    },
+    {
+      "date": "2026-07-19",
+      "word": "CHURN"
+    },
+    {
+      "date": "2026-07-20",
+      "word": "DIVER"
+    },
+    {
+      "date": "2026-07-21",
+      "word": "SHILL"
+    },
+    {
+      "date": "2026-07-22",
+      "word": "LORRY"
+    },
+    {
+      "date": "2026-07-23",
+      "word": "ORBIT"
+    },
+    {
+      "date": "2026-07-24",
+      "word": "PUTTY"
+    },
+    {
+      "date": "2026-07-25",
+      "word": "ALOHA"
+    },
+    {
+      "date": "2026-07-26",
+      "word": "GRAPE"
+    },
+    {
+      "date": "2026-07-27",
+      "word": "POSER"
+    },
+    {
+      "date": "2026-07-28",
+      "word": "SONAR"
+    },
+    {
+      "date": "2026-07-29",
+      "word": "VALVE"
+    },
+    {
+      "date": "2026-07-30",
+      "word": "FLUME"
+    },
+    {
+      "date": "2026-07-31",
+      "word": "PURSE"
+    },
+    {
+      "date": "2026-08-01",
+      "word": "SLUSH"
+    },
+    {
+      "date": "2026-08-02",
+      "word": "PENAL"
+    },
+    {
+      "date": "2026-08-03",
+      "word": "REPLY"
+    },
+    {
+      "date": "2026-08-04",
+      "word": "MOTIF"
+    },
+    {
+      "date": "2026-08-05",
+      "word": "POSIT"
+    },
+    {
+      "date": "2026-08-06",
+      "word": "GRIPE"
+    },
+    {
+      "date": "2026-08-07",
+      "word": "FEIGN"
+    },
+    {
+      "date": "2026-08-08",
+      "word": "PRIVY"
+    },
+    {
+      "date": "2026-08-09",
+      "word": "CLUNK"
+    },
+    {
+      "date": "2026-08-10",
+      "word": "SNIPE"
+    },
+    {
+      "date": "2026-08-11",
+      "word": "FENCE"
+    },
+    {
+      "date": "2026-08-12",
+      "word": "WIMPY"
+    },
+    {
+      "date": "2026-08-13",
+      "word": "CRASH"
+    },
+    {
+      "date": "2026-08-14",
+      "word": "GEODE"
+    },
+    {
+      "date": "2026-08-15",
+      "word": "LOOSE"
+    },
+    {
+      "date": "2026-08-16",
+      "word": "ASPIC"
+    },
+    {
+      "date": "2026-08-17",
+      "word": "TRIBE"
+    },
+    {
+      "date": "2026-08-18",
+      "word": "STRIP"
+    },
+    {
+      "date": "2026-08-19",
+      "word": "GRILL"
+    },
+    {
+      "date": "2026-08-20",
+      "word": "MURKY"
+    },
+    {
+      "date": "2026-08-21",
+      "word": "TRACE"
+    },
+    {
+      "date": "2026-08-22",
+      "word": "PRAWN"
+    },
+    {
+      "date": "2026-08-23",
+      "word": "OLDEN"
+    },
+    {
+      "date": "2026-08-24",
+      "word": "RUNNY"
+    },
+    {
+      "date": "2026-08-25",
+      "word": "CLICK"
+    },
+    {
+      "date": "2026-08-26",
+      "word": "CAPON"
+    },
+    {
+      "date": "2026-08-27",
+      "word": "UNCUT"
+    },
+    {
+      "date": "2026-08-28",
+      "word": "TWEEN"
+    },
+    {
+      "date": "2026-08-29",
+      "word": "BLOOD"
+    },
+    {
+      "date": "2026-08-30",
+      "word": "INTEL"
+    },
+    {
+      "date": "2026-08-31",
+      "word": "MOUND"
+    },
+    {
+      "date": "2026-09-01",
+      "word": "REMIX"
+    },
+    {
+      "date": "2026-09-02",
+      "word": "RULER"
+    },
+    {
+      "date": "2026-09-03",
+      "word": "JOIST"
+    },
+    {
+      "date": "2026-09-04",
+      "word": "WAGER"
+    },
+    {
+      "date": "2026-09-05",
+      "word": "SOUPY"
+    },
+    {
+      "date": "2026-09-06",
+      "word": "BEIGE"
+    },
+    {
+      "date": "2026-09-07",
+      "word": "BLIND"
+    },
+    {
+      "date": "2026-09-08",
+      "word": "LIVEN"
+    },
+    {
+      "date": "2026-09-09",
+      "word": "BURST"
+    },
+    {
+      "date": "2026-09-10",
+      "word": "DRYLY"
+    },
+    {
+      "date": "2026-09-11",
+      "word": "ASTER"
+    },
+    {
+      "date": "2026-09-12",
+      "word": "NIFTY"
+    },
+    {
+      "date": "2026-09-13",
+      "word": "FOCUS"
+    },
+    {
+      "date": "2026-09-14",
+      "word": "RINSE"
+    },
+    {
+      "date": "2026-09-15",
+      "word": "DEALT"
+    },
+    {
+      "date": "2026-09-16",
+      "word": "WISPY"
+    },
+    {
+      "date": "2026-09-17",
+      "word": "THETA"
+    },
+    {
+      "date": "2026-09-18",
+      "word": "SNOWY"
+    },
+    {
+      "date": "2026-09-19",
+      "word": "WAKEN"
+    },
+    {
+      "date": "2026-09-20",
+      "word": "SHONE"
+    },
+    {
+      "date": "2026-09-21",
+      "word": "PAGER"
+    },
+    {
+      "date": "2026-09-22",
+      "word": "STOKE"
+    },
+    {
+      "date": "2026-09-23",
+      "word": "FORTH"
+    },
+    {
+      "date": "2026-09-24",
+      "word": "MESSY"
+    },
+    {
+      "date": "2026-09-25",
+      "word": "COPSE"
+    },
+    {
+      "date": "2026-09-26",
+      "word": "ELEGY"
+    },
+    {
+      "date": "2026-09-27",
+      "word": "SLOOP"
+    },
+    {
+      "date": "2026-09-28",
+      "word": "TRUNK"
+    },
+    {
+      "date": "2026-09-29",
+      "word": "SCUBA"
+    },
+    {
+      "date": "2026-09-30",
+      "word": "RIVER"
+    },
+    {
+      "date": "2026-10-01",
+      "word": "RITZY"
+    },
+    {
+      "date": "2026-10-02",
+      "word": "USURY"
+    },
+    {
+      "date": "2026-10-03",
+      "word": "PEEVE"
+    },
+    {
+      "date": "2026-10-04",
+      "word": "SHACK"
+    },
+    {
+      "date": "2026-10-05",
+      "word": "MOCHA"
+    },
+    {
+      "date": "2026-10-06",
+      "word": "DIMLY"
+    },
+    {
+      "date": "2026-10-07",
+      "word": "PROVE"
+    },
+    {
+      "date": "2026-10-08",
+      "word": "STREW"
+    },
+    {
+      "date": "2026-10-09",
+      "word": "MAJOR"
+    },
+    {
+      "date": "2026-10-10",
+      "word": "BUMPY"
+    },
+    {
+      "date": "2026-10-11",
+      "word": "UNCAP"
+    },
+    {
+      "date": "2026-10-12",
+      "word": "YODEL"
+    },
+    {
+      "date": "2026-10-13",
+      "word": "WIDER"
+    },
+    {
+      "date": "2026-10-14",
+      "word": "PSYCH"
+    },
+    {
+      "date": "2026-10-15",
+      "word": "DUNCE"
+    },
+    {
+      "date": "2026-10-16",
+      "word": "SHADY"
+    },
+    {
+      "date": "2026-10-17",
+      "word": "GAFFE"
+    },
+    {
+      "date": "2026-10-18",
+      "word": "ADORN"
+    },
+    {
+      "date": "2026-10-19",
+      "word": "STINK"
+    },
+    {
+      "date": "2026-10-20",
+      "word": "WREST"
+    },
+    {
+      "date": "2026-10-21",
+      "word": "PENNY"
+    },
+    {
+      "date": "2026-10-22",
+      "word": "RESET"
+    },
+    {
+      "date": "2026-10-23",
+      "word": "TRILL"
+    },
+    {
+      "date": "2026-10-24",
+      "word": "HOLEY"
+    },
+    {
+      "date": "2026-10-25",
+      "word": "DRESS"
+    },
+    {
+      "date": "2026-10-26",
+      "word": "GEEKY"
+    },
+    {
+      "date": "2026-10-27",
+      "word": "BINGO"
+    },
+    {
+      "date": "2026-10-28",
+      "word": "GRIST"
+    },
+    {
+      "date": "2026-10-29",
+      "word": "MOTOR"
+    },
+    {
+      "date": "2026-10-30",
+      "word": "SLIDE"
+    },
+    {
+      "date": "2026-10-31",
+      "word": "YAHOO"
+    },
+    {
+      "date": "2026-11-01",
+      "word": "VIPER"
+    },
+    {
+      "date": "2026-11-02",
+      "word": "SCOOT"
+    },
+    {
+      "date": "2026-11-03",
+      "word": "POUCH"
+    },
+    {
+      "date": "2026-11-04",
+      "word": "NUTTY"
+    },
+    {
+      "date": "2026-11-05",
+      "word": "PARCH"
+    },
+    {
+      "date": "2026-11-06",
+      "word": "DRECK"
+    },
+    {
+      "date": "2026-11-07",
+      "word": "PRATE"
+    },
+    {
+      "date": "2026-11-08",
+      "word": "FIRST"
+    },
+    {
+      "date": "2026-11-09",
+      "word": "LOAMY"
+    },
+    {
+      "date": "2026-11-10",
+      "word": "TRUCE"
+    },
+    {
+      "date": "2026-11-11",
+      "word": "BLESS"
+    },
+    {
+      "date": "2026-11-12",
+      "word": "KARAT"
+    },
+    {
+      "date": "2026-11-13",
+      "word": "MOXIE"
+    },
+    {
+      "date": "2026-11-14",
+      "word": "RANDY"
+    },
+    {
+      "date": "2026-11-15",
+      "word": "SNARK"
+    },
+    {
+      "date": "2026-11-16",
+      "word": "DRAWL"
+    },
+    {
+      "date": "2026-11-17",
+      "word": "ROAST"
+    },
+    {
+      "date": "2026-11-18",
+      "word": "BLURT"
+    },
+    {
+      "date": "2026-11-19",
+      "word": "CLOUT"
+    },
+    {
+      "date": "2026-11-20",
+      "word": "AROSE"
+    },
+    {
+      "date": "2026-11-21",
+      "word": "STENT"
+    },
+    {
+      "date": "2026-11-22",
+      "word": "UPEND"
+    },
+    {
+      "date": "2026-11-23",
+      "word": "FILTH"
+    },
+    {
+      "date": "2026-11-24",
+      "word": "SNEER"
+    },
+    {
+      "date": "2026-11-25",
+      "word": "SPICY"
+    },
+    {
+      "date": "2026-11-26",
+      "word": "TENSE"
+    },
+    {
+      "date": "2026-11-27",
+      "word": "SHEAF"
+    },
+    {
+      "date": "2026-11-28",
+      "word": "WOOZY"
+    },
+    {
+      "date": "2026-11-29",
+      "word": "PEONY"
+    },
+    {
+      "date": "2026-11-30",
+      "word": "WORTH"
+    },
+    {
+      "date": "2026-12-01",
+      "word": "SAUCE"
+    },
+    {
+      "date": "2026-12-02",
+      "word": "DORKY"
+    },
+    {
+      "date": "2026-12-03",
+      "word": "RADAR"
+    },
+    {
+      "date": "2026-12-04",
+      "word": "FIGHT"
+    },
+    {
+      "date": "2026-12-05",
+      "word": "CRESS"
+    },
+    {
+      "date": "2026-12-06",
+      "word": "RALLY"
+    },
+    {
+      "date": "2026-12-07",
+      "word": "DIODE"
+    },
+    {
+      "date": "2026-12-08",
+      "word": "SMOKY"
+    },
+    {
+      "date": "2026-12-09",
+      "word": "QUIET"
+    },
+    {
+      "date": "2026-12-10",
+      "word": "SAPPY"
+    },
+    {
+      "date": "2026-12-11",
+      "word": "ZILCH"
     }
   ],
   "words": [
@@ -7160,6 +8041,7 @@
     "ADOBE",
     "ADOPT",
     "ADORE",
+    "ADORN",
     "ADULT",
     "AFFIX",
     "AFOOT",
@@ -7178,13 +8060,17 @@
     "ALARM",
     "ALBUM",
     "ALERT",
+    "ALIBI",
     "ALIEN",
+    "ALIGN",
     "ALIKE",
     "ALIVE",
     "ALLEY",
     "ALLOT",
     "ALLOW",
+    "ALLOY",
     "ALOFT",
+    "ALOHA",
     "ALONE",
     "ALONG",
     "ALOOF",
@@ -7193,8 +8079,10 @@
     "ALTAR",
     "ALTER",
     "AMASS",
+    "AMAZE",
     "AMBER",
     "AMBLE",
+    "AMEND",
     "AMISS",
     "AMONG",
     "AMPLE",
@@ -7223,14 +8111,17 @@
     "ARGUE",
     "ARISE",
     "AROMA",
+    "AROSE",
     "ARROW",
     "ARTSY",
     "ASCOT",
     "ASHEN",
     "ASIDE",
     "ASKEW",
+    "ASPIC",
     "ASSAY",
     "ASSET",
+    "ASTER",
     "ATLAS",
     "ATOLL",
     "ATONE",
@@ -7240,6 +8131,7 @@
     "AUDIT",
     "AVAIL",
     "AVERT",
+    "AVIAN",
     "AVOID",
     "AWAIT",
     "AWAKE",
@@ -7265,6 +8157,7 @@
     "BASIC",
     "BASIL",
     "BASIN",
+    "BASIS",
     "BASTE",
     "BATCH",
     "BATHE",
@@ -7282,6 +8175,7 @@
     "BEGET",
     "BEGIN",
     "BEGUN",
+    "BEIGE",
     "BEING",
     "BELCH",
     "BELIE",
@@ -7296,6 +8190,7 @@
     "BICEP",
     "BILGE",
     "BINGE",
+    "BINGO",
     "BIOME",
     "BIRCH",
     "BIRTH",
@@ -7312,12 +8207,15 @@
     "BLEED",
     "BLEEP",
     "BLEND",
+    "BLESS",
     "BLIMP",
+    "BLIND",
     "BLINK",
     "BLISS",
     "BLOCK",
     "BLOKE",
     "BLOND",
+    "BLOOD",
     "BLOOM",
     "BLOWN",
     "BLUFF",
@@ -7331,6 +8229,7 @@
     "BONUS",
     "BOOBY",
     "BOOST",
+    "BOOTH",
     "BOOTY",
     "BOOZE",
     "BOOZY",
@@ -7362,6 +8261,7 @@
     "BRINY",
     "BRISK",
     "BROAD",
+    "BROIL",
     "BROKE",
     "BROOD",
     "BROOK",
@@ -7371,6 +8271,7 @@
     "BRUSH",
     "BRUTE",
     "BUDDY",
+    "BUDGE",
     "BUGGY",
     "BUGLE",
     "BUILD",
@@ -7378,11 +8279,15 @@
     "BULGE",
     "BULKY",
     "BULLY",
+    "BUMPY",
     "BUNCH",
     "BUNNY",
     "BURLY",
     "BURNT",
+    "BURST",
+    "BUTTE",
     "BUYER",
+    "BYLAW",
     "CABLE",
     "CACAO",
     "CACHE",
@@ -7390,11 +8295,13 @@
     "CADET",
     "CAMEL",
     "CAMEO",
+    "CANAL",
     "CANDY",
     "CANNY",
     "CANOE",
     "CANON",
     "CAPER",
+    "CAPON",
     "CARAT",
     "CARGO",
     "CAROL",
@@ -7430,6 +8337,7 @@
     "CHIDE",
     "CHIEF",
     "CHILD",
+    "CHILI",
     "CHILL",
     "CHIME",
     "CHIRP",
@@ -7439,8 +8347,10 @@
     "CHORD",
     "CHORE",
     "CHOSE",
+    "CHUCK",
     "CHUMP",
     "CHUNK",
+    "CHURN",
     "CHUTE",
     "CIDER",
     "CIGAR",
@@ -7448,7 +8358,9 @@
     "CIRCA",
     "CIVIC",
     "CIVIL",
+    "CLACK",
     "CLAMP",
+    "CLANG",
     "CLASH",
     "CLASP",
     "CLASS",
@@ -7467,11 +8379,13 @@
     "CLOSE",
     "CLOTH",
     "CLOUD",
+    "CLOUT",
     "CLOVE",
     "CLOWN",
     "CLUCK",
     "CLUMP",
     "CLUNG",
+    "CLUNK",
     "COACH",
     "COAST",
     "COCOA",
@@ -7483,9 +8397,11 @@
     "CONCH",
     "CONDO",
     "CONIC",
+    "COPSE",
     "CORAL",
     "CORER",
     "CORNY",
+    "COUCH",
     "COULD",
     "COUNT",
     "COURT",
@@ -7498,6 +8414,7 @@
     "CRAMP",
     "CRANE",
     "CRANK",
+    "CRASH",
     "CRASS",
     "CRATE",
     "CRAVE",
@@ -7507,8 +8424,10 @@
     "CREAK",
     "CREAM",
     "CREDO",
+    "CREED",
     "CREPE",
     "CREPT",
+    "CRESS",
     "CREST",
     "CRIME",
     "CRIMP",
@@ -7520,6 +8439,7 @@
     "CROSS",
     "CROWD",
     "CROWN",
+    "CRUDE",
     "CRUEL",
     "CRUMB",
     "CRUSH",
@@ -7530,6 +8450,7 @@
     "CUMIN",
     "CURIO",
     "CURLY",
+    "CURRY",
     "CURSE",
     "CURVE",
     "CYBER",
@@ -7542,6 +8463,7 @@
     "DANDY",
     "DATUM",
     "DAUNT",
+    "DEALT",
     "DEATH",
     "DEBIT",
     "DEBUG",
@@ -7556,6 +8478,8 @@
     "DELAY",
     "DELTA",
     "DELVE",
+    "DEMON",
+    "DEMUR",
     "DENIM",
     "DENSE",
     "DEPOT",
@@ -7567,13 +8491,17 @@
     "DIARY",
     "DICEY",
     "DIGIT",
+    "DIMLY",
     "DINER",
     "DINGO",
     "DINGY",
+    "DIODE",
     "DIRGE",
     "DISCO",
     "DITTO",
     "DITTY",
+    "DIVER",
+    "DIVOT",
     "DIZZY",
     "DODGE",
     "DODGY",
@@ -7583,18 +8511,24 @@
     "DONOR",
     "DONUT",
     "DOPEY",
+    "DORKY",
     "DOUBT",
     "DOUGH",
+    "DOWDY",
     "DOWEL",
     "DOWRY",
     "DOZEN",
     "DRAFT",
     "DRAIN",
+    "DRAKE",
     "DRAMA",
     "DRAPE",
+    "DRAWL",
     "DRAWN",
     "DREAD",
     "DREAM",
+    "DRECK",
+    "DRESS",
     "DRIFT",
     "DRILL",
     "DRINK",
@@ -7606,9 +8540,12 @@
     "DROVE",
     "DRUNK",
     "DRYER",
+    "DRYLY",
     "DUCHY",
     "DUMMY",
+    "DUNCE",
     "DUSKY",
+    "DUSTY",
     "DUTCH",
     "DUVET",
     "DWARF",
@@ -7630,6 +8567,7 @@
     "ELATE",
     "ELBOW",
     "ELDER",
+    "ELEGY",
     "ELFIN",
     "ELITE",
     "ELOPE",
@@ -7637,6 +8575,8 @@
     "EMAIL",
     "EMBED",
     "EMBER",
+    "EMCEE",
+    "EMOJI",
     "EMPTY",
     "ENACT",
     "ENDOW",
@@ -7645,6 +8585,7 @@
     "ENNUI",
     "ENSUE",
     "ENTER",
+    "ENTRY",
     "ENVOY",
     "EPOCH",
     "EPOXY",
@@ -7658,6 +8599,7 @@
     "ETHER",
     "ETHIC",
     "ETHOS",
+    "ETUDE",
     "EVADE",
     "EVENT",
     "EVERY",
@@ -7683,6 +8625,7 @@
     "FAVOR",
     "FEAST",
     "FEIGN",
+    "FENCE",
     "FERAL",
     "FERRY",
     "FETCH",
@@ -7695,8 +8638,10 @@
     "FIERY",
     "FIFTH",
     "FIFTY",
+    "FIGHT",
     "FILET",
     "FILLY",
+    "FILTH",
     "FINAL",
     "FINCH",
     "FINER",
@@ -7774,6 +8719,7 @@
     "FUNKY",
     "FUNNY",
     "FUZZY",
+    "GAFFE",
     "GAMER",
     "GAMMA",
     "GAMUT",
@@ -7784,9 +8730,11 @@
     "GAVEL",
     "GAWKY",
     "GECKO",
+    "GEEKY",
     "GEESE",
     "GENIE",
     "GENRE",
+    "GEODE",
     "GHOST",
     "GHOUL",
     "GIANT",
@@ -7829,6 +8777,7 @@
     "GRAIN",
     "GRAND",
     "GRANT",
+    "GRAPE",
     "GRAPH",
     "GRASP",
     "GRASS",
@@ -7841,10 +8790,12 @@
     "GREET",
     "GRIEF",
     "GRIFT",
+    "GRILL",
     "GRIME",
     "GRIMY",
     "GRIND",
     "GRIPE",
+    "GRIST",
     "GROAN",
     "GROIN",
     "GROOM",
@@ -7905,6 +8856,7 @@
     "HOARD",
     "HOBBY",
     "HOIST",
+    "HOLEY",
     "HOLLY",
     "HOMER",
     "HONEY",
@@ -7947,6 +8899,7 @@
     "INLET",
     "INNER",
     "INPUT",
+    "INTEL",
     "INTER",
     "INTRO",
     "IONIC",
@@ -7963,6 +8916,7 @@
     "JEWEL",
     "JIFFY",
     "JOINT",
+    "JOIST",
     "JOKER",
     "JOLLY",
     "JOUST",
@@ -7970,6 +8924,7 @@
     "JUICE",
     "JUMBO",
     "JUMPY",
+    "KARAT",
     "KARMA",
     "KAYAK",
     "KAZOO",
@@ -8021,6 +8976,7 @@
     "LEECH",
     "LEERY",
     "LEFTY",
+    "LEGAL",
     "LEGGY",
     "LEMON",
     "LEMUR",
@@ -8028,6 +8984,7 @@
     "LEVER",
     "LIBEL",
     "LIGHT",
+    "LIKEN",
     "LILAC",
     "LIMBO",
     "LIMIT",
@@ -8035,9 +8992,12 @@
     "LINER",
     "LINGO",
     "LITHE",
+    "LIVEN",
     "LIVER",
     "LIVID",
     "LLAMA",
+    "LOAMY",
+    "LOATH",
     "LOBBY",
     "LOCAL",
     "LOCUS",
@@ -8045,7 +9005,9 @@
     "LOFTY",
     "LOGIC",
     "LOOPY",
+    "LOOSE",
     "LORIS",
+    "LORRY",
     "LOSER",
     "LOUSE",
     "LOUSY",
@@ -8066,6 +9028,7 @@
     "MACHO",
     "MADAM",
     "MADLY",
+    "MAFIA",
     "MAGIC",
     "MAGMA",
     "MAIZE",
@@ -8088,6 +9051,7 @@
     "MATEY",
     "MATTE",
     "MAUVE",
+    "MAVEN",
     "MAXIM",
     "MAYBE",
     "MAYOR",
@@ -8101,6 +9065,7 @@
     "MERGE",
     "MERIT",
     "MERRY",
+    "MESSY",
     "METAL",
     "METER",
     "METRO",
@@ -8115,6 +9080,7 @@
     "MINUS",
     "MIRTH",
     "MISER",
+    "MOCHA",
     "MODAL",
     "MODEL",
     "MODEM",
@@ -8128,22 +9094,28 @@
     "MOOCH",
     "MOOSE",
     "MORAL",
+    "MORPH",
     "MOSSY",
     "MOTEL",
+    "MOTIF",
     "MOTOR",
     "MOTTO",
     "MOULT",
+    "MOUND",
     "MOUNT",
     "MOURN",
     "MOUSE",
     "MOUTH",
+    "MOVER",
     "MOVIE",
+    "MOXIE",
     "MUCKY",
     "MUGGY",
     "MULCH",
     "MUMMY",
     "MUNCH",
     "MURAL",
+    "MURKY",
     "MUSHY",
     "MUSIC",
     "MUSTY",
@@ -8162,19 +9134,25 @@
     "NERVE",
     "NERVY",
     "NEVER",
+    "NEWLY",
     "NICER",
     "NICHE",
+    "NIECE",
+    "NIFTY",
     "NIGHT",
     "NINJA",
     "NINTH",
     "NOBLE",
+    "NOBLY",
     "NOISE",
     "NOISY",
     "NOMAD",
     "NORTH",
+    "NOTCH",
     "NOVEL",
     "NUDGE",
     "NURSE",
+    "NUTTY",
     "NYLON",
     "NYMPH",
     "OASIS",
@@ -8185,6 +9163,7 @@
     "OFFAL",
     "OFFER",
     "OFTEN",
+    "OLDEN",
     "OLDER",
     "OLIVE",
     "OMEGA",
@@ -8193,6 +9172,7 @@
     "OOMPH",
     "OPERA",
     "OPINE",
+    "ORBIT",
     "ORDER",
     "ORGAN",
     "OTHER",
@@ -8201,16 +9181,20 @@
     "OUNCE",
     "OUTDO",
     "OUTER",
+    "OVATE",
     "OVERT",
     "OWNER",
     "OXIDE",
     "OZONE",
+    "PAGER",
     "PAINT",
     "PANEL",
     "PANIC",
     "PAPAL",
     "PAPER",
+    "PARCH",
     "PARER",
+    "PARKA",
     "PARRY",
     "PARTY",
     "PASTA",
@@ -8224,7 +9208,11 @@
     "PEARL",
     "PECAN",
     "PEDAL",
+    "PEEVE",
+    "PENAL",
     "PENNE",
+    "PENNY",
+    "PEONY",
     "PERCH",
     "PERIL",
     "PERKY",
@@ -8251,6 +9239,7 @@
     "PITHY",
     "PIXEL",
     "PIXIE",
+    "PIZZA",
     "PLACE",
     "PLAID",
     "PLAIN",
@@ -8275,11 +9264,16 @@
     "POLYP",
     "POPPY",
     "PORCH",
+    "POSER",
+    "POSIT",
     "POSSE",
+    "POUCH",
     "POUND",
     "POUTY",
     "POWER",
     "PRANK",
+    "PRATE",
+    "PRAWN",
     "PREEN",
     "PRESS",
     "PRICE",
@@ -8291,6 +9285,7 @@
     "PRINT",
     "PRIOR",
     "PRISM",
+    "PRIVY",
     "PRIZE",
     "PROBE",
     "PRONE",
@@ -8304,10 +9299,15 @@
     "PRUDE",
     "PRUNE",
     "PSALM",
+    "PSHAW",
+    "PSYCH",
     "PUFFY",
     "PULPY",
     "PUPIL",
+    "PUPPY",
     "PURGE",
+    "PURSE",
+    "PUTTY",
     "QUACK",
     "QUAIL",
     "QUAKE",
@@ -8316,6 +9316,8 @@
     "QUART",
     "QUASH",
     "QUEEN",
+    "QUEER",
+    "QUELL",
     "QUERY",
     "QUEST",
     "QUEUE",
@@ -8329,11 +9331,14 @@
     "QUOTE",
     "RABID",
     "RACER",
+    "RADAR",
     "RADIO",
     "RAINY",
     "RAISE",
+    "RALLY",
     "RAMEN",
     "RANCH",
+    "RANDY",
     "RANGE",
     "RAPID",
     "RATIO",
@@ -8355,10 +9360,13 @@
     "RELAY",
     "RELIC",
     "REMIT",
+    "REMIX",
     "RENEW",
     "REPAY",
     "REPEL",
+    "REPLY",
     "RERUN",
+    "RESET",
     "RESIN",
     "RETCH",
     "RETRO",
@@ -8372,12 +9380,16 @@
     "RIDGE",
     "RIGHT",
     "RIGID",
+    "RINSE",
     "RIPER",
     "RISEN",
     "RISER",
+    "RITZY",
     "RIVAL",
+    "RIVER",
     "RIVET",
     "ROACH",
+    "ROAST",
     "ROBIN",
     "ROBOT",
     "ROCKY",
@@ -8397,7 +9409,9 @@
     "RUDDY",
     "RUDER",
     "RUGBY",
+    "RULER",
     "RUMBA",
+    "RUNNY",
     "RUPEE",
     "RURAL",
     "RUSTY",
@@ -8407,7 +9421,10 @@
     "SALSA",
     "SALTY",
     "SANDY",
+    "SAPPY",
     "SASSY",
+    "SATIN",
+    "SAUCE",
     "SAUCY",
     "SAUNA",
     "SAUTE",
@@ -8423,6 +9440,8 @@
     "SCOFF",
     "SCOLD",
     "SCONE",
+    "SCOOP",
+    "SCOOT",
     "SCOPE",
     "SCORE",
     "SCORN",
@@ -8433,16 +9452,20 @@
     "SCRAP",
     "SCRUB",
     "SCRUM",
+    "SCUBA",
     "SEDAN",
     "SEEDY",
     "SEGUE",
     "SENSE",
+    "SEPIA",
     "SERIF",
     "SERUM",
     "SERVE",
     "SEVEN",
     "SEVER",
+    "SHACK",
     "SHADE",
+    "SHADY",
     "SHAFT",
     "SHAKE",
     "SHAKY",
@@ -8455,16 +9478,19 @@
     "SHARP",
     "SHAVE",
     "SHAWL",
+    "SHEAF",
     "SHEAR",
     "SHEEP",
     "SHEET",
     "SHELF",
     "SHELL",
     "SHIFT",
+    "SHILL",
     "SHINE",
     "SHIRE",
     "SHIRK",
     "SHOAL",
+    "SHONE",
     "SHORE",
     "SHORN",
     "SHORT",
@@ -8502,12 +9528,16 @@
     "SLEEP",
     "SLICE",
     "SLICK",
+    "SLIDE",
     "SLIME",
+    "SLING",
+    "SLOOP",
     "SLOPE",
     "SLOSH",
     "SLOTH",
     "SLUMP",
     "SLUNG",
+    "SLUSH",
     "SMALL",
     "SMART",
     "SMASH",
@@ -8520,27 +9550,34 @@
     "SMITH",
     "SMOCK",
     "SMOKE",
+    "SMOKY",
     "SNACK",
     "SNAFU",
     "SNAIL",
     "SNAKE",
     "SNAKY",
     "SNARE",
+    "SNARK",
     "SNARL",
     "SNEAK",
+    "SNEER",
     "SNIDE",
+    "SNIPE",
     "SNOOP",
     "SNORE",
     "SNORT",
     "SNOUT",
+    "SNOWY",
     "SOBER",
     "SOGGY",
     "SOLAR",
     "SOLID",
     "SOLVE",
+    "SONAR",
     "SONIC",
     "SORRY",
     "SOUND",
+    "SOUPY",
     "SOUTH",
     "SOWER",
     "SPACE",
@@ -8600,11 +9637,13 @@
     "STASH",
     "STATE",
     "STEAD",
+    "STEAK",
     "STEAM",
     "STEED",
     "STEEL",
     "STEEP",
     "STEIN",
+    "STENT",
     "STERN",
     "STICK",
     "STIFF",
@@ -8615,6 +9654,7 @@
     "STINT",
     "STOCK",
     "STOIC",
+    "STOKE",
     "STOLE",
     "STOMP",
     "STONE",
@@ -8630,8 +9670,11 @@
     "STRAP",
     "STRAW",
     "STRAY",
+    "STREW",
+    "STRIP",
     "STRUT",
     "STUDY",
+    "STUFF",
     "STUMP",
     "STUNG",
     "STUNT",
@@ -8649,6 +9692,7 @@
     "SURGE",
     "SURLY",
     "SUSHI",
+    "SWAMI",
     "SWAMP",
     "SWATH",
     "SWEAT",
@@ -8691,15 +9735,18 @@
     "TEETH",
     "TEMPO",
     "TENOR",
+    "TENSE",
     "TENTH",
     "TEPID",
     "TERSE",
+    "TESTY",
     "THANK",
     "THEFT",
     "THEIR",
     "THEME",
     "THERE",
     "THESE",
+    "THETA",
     "THICK",
     "THIEF",
     "THIGH",
@@ -8731,6 +9778,8 @@
     "TOADY",
     "TOAST",
     "TODAY",
+    "TODDY",
+    "TOKEN",
     "TONIC",
     "TOOTH",
     "TOPAZ",
@@ -8758,8 +9807,10 @@
     "TREND",
     "TRIAD",
     "TRIAL",
+    "TRIBE",
     "TRICE",
     "TRICK",
+    "TRILL",
     "TRIPE",
     "TRITE",
     "TROLL",
@@ -8767,8 +9818,10 @@
     "TROPE",
     "TROUT",
     "TROVE",
+    "TRUCE",
     "TRUCK",
     "TRULY",
+    "TRUNK",
     "TRUSS",
     "TRUST",
     "TRUTH",
@@ -8781,6 +9834,7 @@
     "TWANG",
     "TWEAK",
     "TWEED",
+    "TWEEN",
     "TWEET",
     "TWICE",
     "TWINE",
@@ -8789,7 +9843,10 @@
     "UDDER",
     "ULCER",
     "ULTRA",
+    "UMBRA",
+    "UNCAP",
     "UNCLE",
+    "UNCUT",
     "UNDER",
     "UNDID",
     "UNDUE",
@@ -8798,11 +9855,13 @@
     "UNIFY",
     "UNION",
     "UNITE",
+    "UNITY",
     "UNLIT",
     "UNMET",
     "UNTIE",
     "UNTIL",
     "UNZIP",
+    "UPEND",
     "UPPER",
     "UPSET",
     "URBAN",
@@ -8811,12 +9870,14 @@
     "USING",
     "USUAL",
     "USURP",
+    "USURY",
     "UTTER",
     "UVULA",
     "VAGUE",
     "VALET",
     "VALID",
     "VALUE",
+    "VALVE",
     "VAPID",
     "VAULT",
     "VEGAN",
@@ -8830,11 +9891,14 @@
     "VILLA",
     "VINYL",
     "VIOLA",
+    "VIPER",
     "VIRAL",
+    "VISIT",
     "VISOR",
     "VITAL",
     "VIVID",
     "VIXEN",
+    "VOCAL",
     "VODKA",
     "VOGUE",
     "VOICE",
@@ -8845,12 +9909,15 @@
     "VYING",
     "WACKY",
     "WAFER",
+    "WAGER",
     "WAGON",
     "WAIST",
+    "WAKEN",
     "WALTZ",
     "WASTE",
     "WATCH",
     "WATER",
+    "WAVER",
     "WAXEN",
     "WEARY",
     "WEAVE",
@@ -8860,6 +9927,7 @@
     "WEIRD",
     "WHACK",
     "WHALE",
+    "WHARF",
     "WHEAT",
     "WHEEL",
     "WHELP",
@@ -8876,39 +9944,54 @@
     "WHOOP",
     "WHOSE",
     "WIDEN",
+    "WIDER",
     "WIDTH",
     "WIELD",
+    "WIMPY",
     "WINCE",
     "WINDY",
     "WISER",
+    "WISPY",
     "WITCH",
     "WITTY",
     "WOKEN",
     "WOMAN",
     "WOMEN",
     "WOOER",
+    "WOOZY",
     "WORDY",
     "WORLD",
     "WORRY",
     "WORSE",
     "WORST",
+    "WORTH",
     "WOULD",
     "WOUND",
     "WOVEN",
     "WRATH",
     "WREAK",
+    "WRECK",
+    "WREST",
     "WRIST",
     "WRITE",
     "WRONG",
     "WROTE",
     "WRUNG",
     "YACHT",
+    "YAHOO",
     "YEARN",
     "YEAST",
     "YIELD",
+    "YODEL",
     "YOUNG",
     "YOUTH",
     "ZEBRA",
-    "ZESTY"
+    "ZESTY",
+    "ZILCH"
+  ],
+  "sourceReferences": [
+    "https://wordauditor.com/wordle-answer-archive",
+    "https://www.wordle.today/answers/2026",
+    "https://d3i4udoj8ar4xs.cloudfront.net/wordle/answers/"
   ]
 }
