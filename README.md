@@ -11,7 +11,7 @@ NYT Wordle browser-console helper. The primary build is [wordbot-v6.js](./wordbo
 ## v7.0 upgrades
 - Decision transparency: top 10 ranked guesses with entropy, expected remaining candidates, worst-case partition size, score, and lookahead estimates when available.
 - Decision history: inspect WordBot.decisionHistory to see the selected guess, candidate count, strategy, search depth, and ranked alternatives.
-- Bounded multi-ply search: iterative deepening through configured depth 2 or 3 for selected high-ranking guesses when the candidate set is small enough.
+- Time-budgeted multi-ply search: iterative deepening continues to the deepest completed ply within a 5-second per-worker budget (default maximum depth is capped internally for safety).
 - Average-case and worst-case strategy modes, plus configurable blended weighting.
 - Memoized recursive search over feedback partitions.
 - Two Web Workers by default (configurable up to four) shard root guesses; typed-array feedback matrix storage and a time budget keep search bounded.
@@ -35,8 +35,8 @@ NYT Wordle browser-console helper. The primary build is [wordbot-v6.js](./wordbo
 
 ## Configuration
 Edit the CFG object near the top of the script:
-- searchDepth: 2 or 3
-- searchTimeMs: per-worker search budget
+- searchDepth: Infinity for deadline-driven iterative deepening, or a finite maximum depth
+- searchTimeMs: per-worker search budget (default 5000 ms)
 - searchRootTopK: number of high-ranking root guesses receiving lookahead
 - exactCandidateLimit: maximum candidate count for recursive lookahead
 - workerCount: 1–4
