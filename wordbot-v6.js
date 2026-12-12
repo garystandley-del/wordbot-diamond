@@ -398,7 +398,7 @@ async function benchmark(options={}){
 async function benchmarkSpeed(options={}){
  if(busy)throw Error("Wait for current action to finish.");
  busy=true;
- const durationMs=Math.max(1000,Math.min(60000,Number(options.durationMs)||30000));
+ const durationMs=Math.max(1000,Math.min(60000,Number(options.durationMs)||49000));
  const started=performance.now(),deadline=started+durationMs;
  let games=0,totalGuesses=0,wins=0,answerIndex=0;
  const distribution=Array(7).fill(0);
@@ -434,14 +434,24 @@ async function benchmarkSpeed(options={}){
    if(solvedAt){wins++;distribution[solvedAt]++;}
    else distribution[0]++;
    if((games&3)===0){
-    setStatus("30-second speed test · "+games+" games · "+((performance.now()-started)/1000).toFixed(1)+"s");
+    setStatus("49-second speed test · "+games+" games · "+((performance.now()-started)/1000).toFixed(1)+"s");
     await new Promise(resolve=>setTimeout(resolve,0));
    }
   }
   const elapsedMs=performance.now()-started;
   const result={mode:"one-ply full-game simulation",durationMs:Math.round(elapsedMs),games,totalGuesses,gamesPerSecond:games/(elapsedMs/1000),averageGuessesPerGame:wins?totalGuesses/games:0,winRate:wins/games*100,distribution,answerDataset:answers.length};
-  console.log("WordBot 30-second speed benchmark",result);
-  setStatus("Speed test complete · "+result.gamesPerSecond.toFixed(1)+" games/sec");
+  result.completedAt=new Date().toISOString();
+  try{
+   const key="wordbot-diamond-benchmark-history-v1";
+   const previous=JSON.parse(localStorage.getItem(key)||"[]");
+   const history=Array.isArray(previous)?previous:[];
+   history.push(result);
+   localStorage.setItem(key,JSON.stringify(history.slice(-20)));
+   localStorage.setItem("wordbot-diamond-last-benchmark-v1",JSON.stringify(result));
+   result.saved=true;
+  }catch(storageError){result.saved=false;result.storageError=storageError.message;}
+  console.log("WordBot 49-second speed benchmark (saved locally when storage is available)",result);
+  setStatus("49s test complete · "+result.gamesPerSecond.toFixed(1)+" games/sec · "+(result.saved?"saved":"not saved"));
   return result;
  }finally{busy=false;}
 }
@@ -495,7 +505,9 @@ createWorker();
 observer=new MutationObserver(()=>{clearTimeout(scanTimer);scanTimer=setTimeout(()=>{if(!busy&&!destroyed)syncBoard().catch(e=>setStatus(e.message));},350);});
 observer.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});
 window.WordBot={
- version:VERSION,config:CFG,decisionLog,get searchWorkers(){return workers.length;},answerBook:{date:answerBook.date,count:answerWords.length,scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,benchmarkSpeed,selfTest,pressKey,typeWord,
+ version:VERSION,config:CFG,decisionLog,
+ get lastBenchmark(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-last-benchmark-v1")||"null");}catch(e){return null;}},
+ get benchmarkHistory(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-benchmark-history-v1")||"[]");}catch(e){return []; }},get searchWorkers(){return workers.length;},answerBook:{date:answerBook.date,count:answerWords.length,scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,benchmarkSpeed,selfTest,pressKey,typeWord,
  score:(g,a)=>decode(scoreCode(byWord.get(g),byWord.get(a))),
  get candidates(){return candidates.map(x=>x.word);},get history(){return history.map(x=>({...x}));},
  get rankings(){return rankings.map(x=>({...x}));},get decisionHistory(){return decisionLog.map(x=>({...x}));},get hardMode(){return hardMode;},
@@ -510,6 +522,12 @@ window.WordBot={
  }
 };
 render();
-syncBoard().then(()=>{setStatus("v7.0 ready · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v7.0 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .selfTest(), .decisionHistory, .destroy()");})
+syncBoard().then(()=>{setStatus("v7.0 ready · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v7.0 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkSpeed({durationMs:49000}), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
+ if(!localStorage.getItem("wordbot-diamond-auto49-started-v1")){
+  localStorage.setItem("wordbot-diamond-auto49-started-v1","1");
+  console.log("Starting the requested one-time 49-second speed test…");
+  benchmarkSpeed({durationMs:49000}).catch(e=>{setStatus("49s benchmark failed: "+e.message);console.error(e);});
+ }else console.log("Previous benchmark:",window.WordBot.lastBenchmark);
+})
 .catch(e=>setStatus("Startup: "+e.message));
 })().catch(e=>console.error("WordBot Diamond v6.5 failed:",e));
