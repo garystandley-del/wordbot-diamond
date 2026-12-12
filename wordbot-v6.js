@@ -104,6 +104,7 @@ function workerMain(){
  const P=[1,3,9,27,81];
  function score(g,a){const counts=new Uint8Array(26);let code=0;for(let i=0;i<5;i++){if(g[i]===a[i])code+=2*P[i];else counts[a[i]]++;}for(let i=0;i<5;i++){if(g[i]===a[i])continue;if(counts[g[i]]){code+=P[i];counts[g[i]]--;}}return code;}
  function partitions(pool,guess){const map=new Map();for(const a of pool){const code=score(guess,a);let group=map.get(code);if(!group)map.set(code,group=[]);group.push(a);}return map;}
+ function partitionsFromMatrix(pool,matrix,offset){const map=new Map();for(let i=0;i<pool.length;i++){const code=matrix[offset+i];let group=map.get(code);if(!group)map.set(code,group=[]);group.push(pool[i]);}return map;}
  function solve(pool,depth,deadline,memo,mode,avgWeight,worstWeighting){
   if(pool.length<=1)return {avg:0,worst:0,choice:pool[0]||null};
   if(depth<=0)return {avg:1,worst:1,choice:null};
@@ -132,7 +133,7 @@ function workerMain(){
    let entropy=0,expected=0;for(const n of buckets)if(n){const p=n/total;entropy-=p*Math.log2(p);expected+=n*n/total;}
    const candidate=d.candidateKeys.has(g.join(""));
    const points=entropy*d.weights.entropyWeight-expected*d.weights.expectedWeight-worst*d.weights.worstWeight+(candidate?d.weights.candidateBonus:0);
-   out.push({chars:Array.from(g),entropy,worst,expectedRemaining:expected,candidate,points,searchDepth:1,expectedTurns:null,worstTurns:null,searchComplete:false});
+   out.push({chars:Array.from(g),entropy,worst,expectedRemaining:expected,candidate,points,searchDepth:1,expectedTurns:null,worstTurns:null,searchComplete:false,matrixIndex:gi});
    if(gi%100===0)self.postMessage({type:"progress",id:d.id,part:d.part,done:gi,total:d.guesses.length});
   }
   out.sort((a,b)=>b.points-a.points);
@@ -144,7 +145,7 @@ function workerMain(){
     let bestMetrics=null,bestDepth=1;
     for(let depth=2;depth<=d.searchDepth;depth++){
      try{
-      const parts=partitions(d.pool,item.chars);let avg=1,worst=1;
+      const parts=partitionsFromMatrix(d.pool,matrix,item.matrixIndex*total);let avg=1,worst=1;
       for(const group of parts.values()){
        if(group.length<=1)continue;
        const child=solve(group,depth-1,deadline,memo,d.strategy,d.averageWeight,d.worstWeighting);
@@ -161,7 +162,7 @@ function workerMain(){
    }
    out.sort((a,b)=>b.points-a.points);
   }
-  self.postMessage({type:"ranked",id:d.id,part:d.part,results:out.slice(0,10),searched:canSearch});
+  self.postMessage({type:"ranked",id:d.id,part:d.part,results:out.slice(0,10).map(({matrixIndex,...item})=>item),searched:canSearch});
  };
 }function onWorkerMessage({data:m}){
  const j=pending.get(m.id);if(!j)return;
