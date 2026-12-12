@@ -63,7 +63,7 @@ function workerMain(){
    for(const a of d.pool){const n=++b[sc(g,a)];if(n>worst)worst=n;}
    let entropy=0,expected=0;
    for(const n of b)if(n){const p=n/total;entropy-=p*Math.log2(p);expected+=n*n/total;}
-   out.push({word:String.fromCharCode(...g.map(c=>c+97)),entropy,worst,expectedRemaining:expected,points:entropy*100-worst*.12-expected*.035+(d.flags[gi]?.00001:0),isAnswer:!!d.flags[gi]});
+   out.push({word:String.fromCharCode(...g.map(c=>c+97)),entropy,worst,expectedRemaining:expected,points:entropy*100-worst*.12-expected*.035+(d.flags[gi] ? 0.00001 : 0),isAnswer:!!d.flags[gi]});
   }
   out.sort((a,b)=>b.points-a.points);
   self.postMessage({id:d.id,results:out.slice(0,12)});
@@ -78,7 +78,7 @@ function evalOne(g,pool){
  for(const a of pool){const n=++b[scoreCode(g,a)];if(n>worst)worst=n;}
  let entropy=0,expected=0;
  for(const n of b)if(n){const p=n/pool.length;entropy-=p*Math.log2(p);expected+=n*n/pool.length;}
- return {word:g.word,entropy,worst,expectedRemaining:expected,points:entropy*100-worst*.12-expected*.035+(g.answer?.00001:0),isAnswer:g.answer};
+ return {word:g.word,entropy,worst,expectedRemaining:expected,points:entropy*100-worst*.12-expected*.035+(g.answer ? 0.00001 : 0),isAnswer:g.answer};
 }
 async function evalSliced(guesses,pool){
  const out=[];let i=0;
