@@ -180,7 +180,7 @@ function workerMain(){
     let variableMask=0;
     for(let pos=0;pos<5;pos++){const first=d.pool[0][pos];let varies=false;for(let ai=1;ai<total;ai++)if(d.pool[ai][pos]!==first){varies=true;break;}if(varies)for(let ai=0;ai<total;ai++)variableMask|=1<<d.pool[ai][pos];}
     const coverage=out.filter(x=>!selectedKeys.has(x.chars.join(""))).map(x=>{let mask=0,count=0;for(const c of x.chars){const bit=1<<c;if((variableMask&bit)&&!(mask&bit)){mask|=bit;count++;}}return {item:x,count};}).sort((a,b)=>b.count-a.count||rankCompare(a.item,b.item,d.turnsLeft));
-    for(const entry of coverage){if(selected.length>=d.beamRootTopK)break;const key=entry.item.chars.join("");if(!selectedKeys.has(key)){selected.push(entry.item);selectedKeys.add(key);}}
+    for(const entry of coverage){if(selected.length>=Math.min(d.beamRootTopK,d.beamEntropyRoots+d.beamCoverageRoots))break;const key=entry.item.chars.join("");if(!selectedKeys.has(key)){selected.push(entry.item);selectedKeys.add(key);}}
     root=selected;
    }else root=out.slice(0,Math.min(d.searchRootTopK,out.length));
    const fixedPositions=(()=>{let n=0;for(let pos=0;pos<5;pos++){const x=d.pool[0][pos];if(d.pool.every(a=>a[pos]===x))n++;}return n;})();
