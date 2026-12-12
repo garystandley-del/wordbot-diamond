@@ -453,6 +453,6 @@ window.WordBot={
  }
 };
 render();
-syncBoard().then(()=>{setStatus("v7.0 ready · "+candidates.length+" answers · "+(worker?"Worker search":"Worker unavailable"));console.log("%c💎 WORDBOT DIAMOND v6.5 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .selfTest(), .decisionHistory, .destroy()");})
+syncBoard().then(()=>{setStatus("v7.0 ready · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v7.0 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .selfTest(), .decisionHistory, .destroy()");})
 .catch(e=>setStatus("Startup: "+e.message));
 })().catch(e=>console.error("WordBot Diamond v6.5 failed:",e));
