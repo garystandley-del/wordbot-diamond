@@ -2,8 +2,8 @@
 "use strict";
 if (window.WordBot?.destroy) window.WordBot.destroy();
 
-const VERSION="6.5";
-const CFG={opening:"salet",candidateOnlyAt:3,lateCandidateOnlyAt:2,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
+const VERSION="7.0";
+const CFG={opening:"salet",candidateOnlyAt:3,lateCandidateOnlyAt:2,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,searchDepth:2,searchTimeMs:3500,searchRootTopK:18,exactCandidateLimit:36,workerCount:2,strategy:"balanced",averageWeight:0.7,worstWeighting:0.3,openingBookEnabled:true,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
 const URLS={
  guesses:"https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt",
  past:"https://raw.githubusercontent.com/eithan/wordlelist/main/words.txt",
@@ -14,7 +14,7 @@ const URLS={
 };
 const P=[1,3,9,27,81],sleep=ms=>new Promise(r=>setTimeout(r,ms)),raf=()=>new Promise(r=>requestAnimationFrame(r));
 let destroyed=false,busy=false,hardMode=false,history=[],candidates=[],eliminatedMask=0;
-let observer=null,scanTimer=0,worker=null,workerURL=null,jobId=0,lastSignature="",rankings=[],nextGuess=null,nextForSignature="";
+let observer=null,scanTimer=0,workers=[],workerURL=null,jobId=0,lastSignature="",rankings=[],nextGuess=null,nextForSignature="",decisionLog=[];
 const pending=new Map();
 
 async function loadList(url){
@@ -102,40 +102,68 @@ function matchesHardMode(item,rows){
 // Worker performs the exhaustive scoring; RAF is reserved for UI/input scheduling.
 function workerMain(){
  const P=[1,3,9,27,81];
- function score(g,a){
-  const counts=new Uint8Array(26);let code=0;
-  for(let i=0;i<5;i++){if(g[i]===a[i])code+=2*P[i];else counts[a[i]]++;}
-  for(let i=0;i<5;i++){if(g[i]===a[i])continue;if(counts[g[i]]){code+=P[i];counts[g[i]]--;}}
-  return code;
+ function score(g,a){const counts=new Uint8Array(26);let code=0;for(let i=0;i<5;i++){if(g[i]===a[i])code+=2*P[i];else counts[a[i]]++;}for(let i=0;i<5;i++){if(g[i]===a[i])continue;if(counts[g[i]]){code+=P[i];counts[g[i]]--;}}return code;}
+ function partitions(pool,guess){const map=new Map();for(const a of pool){const code=score(guess,a);let group=map.get(code);if(!group)map.set(code,group=[]);group.push(a);}return map;}
+ function solve(pool,depth,deadline,memo,mode){
+  if(pool.length<=1)return {avg:0,worst:0,choice:pool[0]||null};
+  if(depth<=0)return {avg:1,worst:1,choice:null};
+  if(performance.now()>deadline)throw Error("budget");
+  const key=depth+":"+pool.map(w=>w.join("")).sort().join("");
+  if(memo.has(key))return memo.get(key);
+  let best=null,bestMetric=Infinity;
+  for(const guess of pool){
+   if(performance.now()>deadline)throw Error("budget");
+   const parts=partitions(pool,guess);let avg=1,worst=1;
+   for(const group of parts.values()){if(group.length<=1)continue;const child=solve(group,depth-1,deadline,memo,mode);avg+=(group.length/pool.length)*child.avg;worst=Math.max(worst,1+child.worst);}
+   const metric=mode==="average"?avg:mode==="worst"?worst:(0.7*avg+0.3*worst);
+   if(metric<bestMetric){bestMetric=metric;best={avg,worst,choice:guess};}
+   if(bestMetric===1)break;
+  }
+  if(!best)best={avg:pool.length?2:0,worst:pool.length?2:0,choice:pool[0]||null};
+  memo.set(key,best);return best;
  }
  self.onmessage=({data:d})=>{
   if(d.type!=="rank")return;
-  const out=[],buckets=new Uint32Array(243),total=d.pool.length;
+  const out=[],total=d.pool.length,deadline=performance.now()+d.timeBudgetMs;
+  const matrix=new Uint8Array(d.guesses.length*total),buckets=new Uint32Array(243);
   for(let gi=0;gi<d.guesses.length;gi++){
-   buckets.fill(0);const g=d.guesses[gi];let worst=0;
-   for(const a of d.pool){const n=++buckets[score(g,a)];if(n>worst)worst=n;}
-   let entropy=0,expected=0;
-   for(const n of buckets){if(!n)continue;const p=n/total;entropy-=p*Math.log2(p);expected+=n*n/total;}
-   const candidate=d.candidates.has(g.join(","));
+   const g=d.guesses[gi],offset=gi*total;buckets.fill(0);let worst=0;
+   for(let ai=0;ai<total;ai++){const code=score(g,d.pool[ai]);matrix[offset+ai]=code;const n=++buckets[code];if(n>worst)worst=n;}
+   let entropy=0,expected=0;for(const n of buckets)if(n){const p=n/total;entropy-=p*Math.log2(p);expected+=n*n/total;}
+   const candidate=d.candidateKeys.has(g.join(""));
    const points=entropy*d.weights.entropyWeight-expected*d.weights.expectedWeight-worst*d.weights.worstWeight+(candidate?d.weights.candidateBonus:0);
-   out.push({chars:Array.from(g),entropy,worst,expectedRemaining:expected,candidate,points});
-   if(gi%100===0)self.postMessage({type:"progress",id:d.id,done:gi,total:d.guesses.length});
+   out.push({chars:Array.from(g),entropy,worst,expectedRemaining:expected,candidate,points,searchDepth:1,expectedTurns:null,worstTurns:null,searchComplete:false});
+   if(gi%100===0)self.postMessage({type:"progress",id:d.id,part:d.part,done:gi,total:d.guesses.length});
   }
   out.sort((a,b)=>b.points-a.points);
-  self.postMessage({type:"ranked",id:d.id,results:out.slice(0,12)});
+  const canSearch=total<=d.exactCandidateLimit&&d.searchDepth>=2;
+  if(canSearch){
+   const memo=new Map(),root=out.slice(0,Math.min(d.searchRootTopK,out.length));
+   for(const item of root){
+    if(performance.now()>deadline)break;
+    const parts=partitions(d.pool,item.chars);let avg=1,worst=1,complete=true;
+    try{for(const group of parts.values()){if(group.length<=1)continue;const child=solve(group,d.searchDepth-1,deadline,memo,d.strategy);avg+=(group.length/total)*child.avg;worst=Math.max(worst,1+child.worst);}}
+    catch(e){if(e.message==="budget")complete=false;else throw e;}
+    item.expectedTurns=avg;item.worstTurns=worst;item.searchDepth=complete?d.searchDepth:1;item.searchComplete=complete;
+    const metric=d.strategy==="average"?avg:d.strategy==="worst"?worst:(d.averageWeight*avg+d.worstWeighting*worst);
+    if(complete)item.points=-metric;
+   }
+   out.sort((a,b)=>b.points-a.points);
+  }
+  self.postMessage({type:"ranked",id:d.id,part:d.part,results:out.slice(0,10),searched:canSearch});
  };
-}
-function onWorkerMessage({data:m}){
+}function onWorkerMessage({data:m}){
  const j=pending.get(m.id);if(!j)return;
- if(m.type==="progress"){setStatus("Worker scoring "+m.done+"/"+m.total);return;}
+ if(m.type==="progress"){setStatus("Search worker "+(m.part+1)+"/"+j.parts+" · "+m.done+"/"+m.total);return;}
  if(m.type==="ranked"){
-  pending.delete(m.id);clearTimeout(j.timeout);
-  j.resolve(m.results.map(x=>({...x,word:x.chars.map(c=>String.fromCharCode(97+c)).join("")})));
+  j.results.push(...m.results.map(x=>({...x,word:x.chars.map(c=>String.fromCharCode(97+c)).join("")})));
+  j.remaining--;
+  if(j.remaining===0){pending.delete(m.id);clearTimeout(j.timeout);j.results.sort((a,b)=>b.points-a.points);j.resolve(j.results.slice(0,10));}
  }
 }
 function createWorker(){
- try{workerURL=URL.createObjectURL(new Blob(["("+workerMain.toString()+")()"],{type:"text/javascript"}));worker=new Worker(workerURL);worker.onmessage=onWorkerMessage;worker.onerror=()=>setStatus("Worker error");}
- catch(e){worker=null;console.warn("Worker unavailable",e);}
+ try{workerURL=URL.createObjectURL(new Blob(["("+workerMain.toString()+")()"],{type:"text/javascript"}));const count=Math.max(1,Math.min(4,CFG.workerCount|0));for(let i=0;i<count;i++){const w=new Worker(workerURL);w.onmessage=onWorkerMessage;w.onerror=()=>setStatus("A search worker failed; retry the search.");workers.push(w);}}
+ catch(e){workers.forEach(w=>w.terminate());workers=[];console.warn("Workers unavailable",e);}
 }
 function evalOne(guess,pool){
  const buckets=new Uint32Array(243);let worst=0;
@@ -164,12 +192,13 @@ function rankGuesses(pool,rows){
  const used=new Set(rows.map(r=>r.word));options=options.filter(w=>!used.has(w.word));
  if(pool.length<=candidateThreshold(rows))options=options.filter(w=>pool.some(a=>a.word===w.word));
  if(!options.length)return Promise.resolve([]);
- if(!worker)return evalSliced(options,pool);
- const id=++jobId,candidatesSet=new Set(pool.map(w=>Array.from(w.chars).join(",")));
+ if(!workers.length)return evalSliced(options,pool);
+ const id=++jobId,parts=Math.min(workers.length,options.length),shards=Array.from({length:parts},()=>[]);
+ options.forEach((w,i)=>shards[i%parts].push(Array.from(w.chars)));
  return new Promise((resolve,reject)=>{
-  const timeout=setTimeout(()=>{pending.delete(id);reject(Error("Worker timed out; unsafe synchronous fallback disabled."));},45000);
-  pending.set(id,{resolve,reject,timeout});
-  worker.postMessage({type:"rank",id,guesses:options.map(w=>Array.from(w.chars)),pool:pool.map(w=>Array.from(w.chars)),candidates:candidatesSet,weights:{entropyWeight:CFG.entropyWeight,expectedWeight:CFG.expectedWeight,worstWeight:CFG.worstWeight,candidateBonus:CFG.candidateBonus}});
+  const timeout=setTimeout(()=>{pending.delete(id);reject(Error("Search exceeded its time limit; no guess was submitted."));},CFG.searchTimeMs+5000);
+  pending.set(id,{resolve,reject,timeout,parts,remaining:parts,results:[]});
+  for(let i=0;i<parts;i++)workers[i].postMessage({type:"rank",id,part:i,guesses:shards[i],pool:pool.map(w=>Array.from(w.chars)),candidateKeys:new Set(pool.map(w=>w.word)),weights:{entropyWeight:CFG.entropyWeight,expectedWeight:CFG.expectedWeight,worstWeight:CFG.worstWeight,candidateBonus:CFG.candidateBonus},searchDepth:CFG.searchDepth,timeBudgetMs:CFG.searchTimeMs,searchRootTopK:CFG.searchRootTopK,exactCandidateLimit:CFG.exactCandidateLimit,strategy:CFG.strategy,averageWeight:CFG.averageWeight,worstWeighting:CFG.worstWeighting});
  });
 }
 async function calculateSuggestion(){
@@ -178,6 +207,8 @@ async function calculateSuggestion(){
  if(candidates.length===1)return candidates[0].word;
  rankings=await rankGuesses(candidates,history);
  if(!rankings.length)throw Error("No legal unused guess remains.");
+ decisionLog.push({turn:history.length+1,candidates:candidates.length,selected:rankings[0].word,rankings:rankings.map(x=>({...x})),strategy:CFG.strategy,depth:CFG.searchDepth,time:new Date().toISOString()});
+ if(decisionLog.length>30)decisionLog.shift();
  // Always use the exact first-ranked entry so the big suggestion,
  // top ranking row, Step and Auto-Solve all use the same word.
  return rankings[0].word;
@@ -207,7 +238,7 @@ function setStatus(s){const n=hud?.querySelector("#wb-status");if(n)n.textConten
 function setNext(s){const n=hud?.querySelector("#wb-next");if(n)n.textContent=(s||"—").toUpperCase();}
 function renderRankings(rows){
  const n=hud?.querySelector("#wb-rankings");if(!n)return;
- n.innerHTML=rows.map((r,i)=>'<div class="rank"><b>'+(i+1)+". "+r.word.toUpperCase()+(r.candidate?" ✓":"")+'</b><span>'+r.entropy.toFixed(3)+" bits · worst "+r.worst+"</span></div>").join("")||'<span class="muted">No rankings</span>';
+ n.innerHTML=rows.map((r,i)=>'<div class="rank"><b>'+(i+1)+". "+r.word.toUpperCase()+(r.candidate?" ✓":"")+'</b><span>'+r.points.toFixed(2)+" pts · H "+r.entropy.toFixed(2)+" · E "+r.expectedRemaining.toFixed(2)+" · W "+r.worst+(r.searchComplete?" · "+r.expectedTurns.toFixed(2)+" turns":"")+'</span></div>').join("")||'<span class="muted">No rankings</span>';
 }
 function render(){
  const count=hud?.querySelector("#wb-count"),list=hud?.querySelector("#wb-candidates");
@@ -330,9 +361,9 @@ async function benchmark(options={}){
    else{distribution[0]++;failures.push(target.word);}
    if(i%10===0){setStatus("Benchmark "+(i+1)+"/"+limit);await sleep(0);}
   }
-  const result={distribution,average:solved?total/solved:0,solved,losses:limit-solved,failures};
+  const result={version:VERSION,answerCount:limit,answerBookCount:answers.length,official2315Dataset:answers.length===2315,distribution,average:solved?total/solved:0,winRate:solved/limit*100,solved,losses:limit-solved,failures};
   console.table({"1/6":distribution[1],"2/6":distribution[2],"3/6":distribution[3],"4/6":distribution[4],"5/6":distribution[5],"6/6":distribution[6],losses:result.losses});
-  console.log("WordBot Diamond v6.5 benchmark",result);
+  console.log("WordBot Diamond v7.0 benchmark",result);if(answers.length!==2315)console.warn("Answer archive has "+answers.length+" entries, not 2,315; this is not a verified full official-list benchmark.");
   setStatus("Benchmark complete · "+solved+"/"+limit+" · avg "+result.average.toFixed(3));return result;
  }finally{busy=false;}
 }
@@ -358,7 +389,7 @@ style.textContent=[
 ].join("");document.head.appendChild(style);
 const hud=document.createElement("section");hud.id="wordbot-v6";
 hud.innerHTML=[
-'<header id="wb-drag"><span>💎 WORDBOT DIAMOND v6.5</span><span id="wb-close" style="cursor:pointer">×</span></header>',
+'<header id="wb-drag"><span>💎 WORDBOT DIAMOND v7.0</span><span id="wb-close" style="cursor:pointer">×</span></header>',
 '<main><div class="muted">Surviving answer candidates</div><div id="wb-count" style="font-size:22px;font-weight:850">—</div>',
 '<button id="wb-expand">Show candidates</button><div class="list" id="wb-candidates"></div>',
 '<div class="muted" style="margin-top:10px">NEXT GUESS</div><div class="next" id="wb-next">SALET</div>',
@@ -384,21 +415,21 @@ createWorker();
 observer=new MutationObserver(()=>{clearTimeout(scanTimer);scanTimer=setTimeout(()=>{if(!busy&&!destroyed)syncBoard().catch(e=>setStatus(e.message));},350);});
 observer.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});
 window.WordBot={
- version:VERSION,config:CFG,answerBook:{date:answerBook.date,count:answerWords.length,scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,selfTest,pressKey,typeWord,
+ version:VERSION,config:CFG,decisionLog,get searchWorkers(){return workers.length;},answerBook:{date:answerBook.date,count:answerWords.length,scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,selfTest,pressKey,typeWord,
  score:(g,a)=>decode(scoreCode(byWord.get(g),byWord.get(a))),
  get candidates(){return candidates.map(x=>x.word);},get history(){return history.map(x=>({...x}));},
- get rankings(){return rankings.map(x=>({...x}));},get hardMode(){return hardMode;},
+ get rankings(){return rankings.map(x=>({...x}));},get decisionHistory(){return decisionLog.map(x=>({...x}));},get hardMode(){return hardMode;},
  set hardMode(v){hardMode=!!v;hud.querySelector("#wb-hard").checked=hardMode;},
  get typingMode(){return "verified-raf";},
  set typingMode(v){if(v!=="verified-raf")throw Error("v6.5 uses verified typing.");CFG.typingMode=v;},
  destroy(){
   destroyed=true;observer?.disconnect();clearTimeout(scanTimer);
   for(const j of pending.values()){clearTimeout(j.timeout);j.reject(Error("WordBot destroyed."));}pending.clear();
-  worker?.terminate();if(workerURL)URL.revokeObjectURL(workerURL);hud.remove();style.remove();delete window.WordBot;
+  workers.forEach(w=>w.terminate());workers=[];if(workerURL)URL.revokeObjectURL(workerURL);hud.remove();style.remove();delete window.WordBot;
   console.log("WordBot Diamond v6.5 stopped.");
  }
 };
 render();
-syncBoard().then(()=>{setStatus("v6.5 ready · "+candidates.length+" answers · "+(worker?"Worker search":"Worker unavailable"));console.log("%c💎 WORDBOT DIAMOND v6.5 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .selfTest(), .destroy()");})
+syncBoard().then(()=>{setStatus("v7.0 ready · "+candidates.length+" answers · "+(worker?"Worker search":"Worker unavailable"));console.log("%c💎 WORDBOT DIAMOND v6.5 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .selfTest(), .decisionHistory, .destroy()");})
 .catch(e=>setStatus("Startup: "+e.message));
 })().catch(e=>console.error("WordBot Diamond v6.5 failed:",e));
