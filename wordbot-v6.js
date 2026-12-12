@@ -13,7 +13,7 @@ const URLS={
  dated:"https://raw.githubusercontent.com/SaltSaladd/WordleArchive/master/wordle_words.json",
  history:"https://raw.githubusercontent.com/oddossososo/wordle-bot/main/wordle-historical-answers.json"
 };
-const SITE=(()=>{const host=location.hostname.toLowerCase(),m=location.pathname.match(/\/(\d{4})\/(\d{2})\/(\d{2})(?:\/|$)/);return host==="www.nytimes.com"||host.endsWith(".nytimes.com")?{id:"nyt",label:"NYT Wordle",mode:"nyt"}:host==="wordle.linkaiwu.com"?{id:"linkaiwu-archive",label:"Linkaiwu Wordle Archive",mode:"adaptive",date:m?m.slice(1).join("-"):null}:{id:"generic",label:"Generic Wordle",mode:"adaptive",date:null};})();
+const SITE=(()=>{const host=location.hostname.toLowerCase(),m=location.pathname.match(/\/(\d{4})\/(\d{2})\/(\d{2})(?:\/|$)/);return host==="www.nytimes.com"||host.endsWith(".nytimes.com")?{id:"nyt",label:"NYT Wordle",mode:"nyt"}:host==="wordle.linkaiwu.com"?{id:"linkaiwu-archive",label:"Linkaiwu Wordle Archive",mode:"adaptive",date:m?m.slice(1).join("-"):null}:host==="mywordle.strivemath.com"?{id:"strivemath",label:"StriveMath MyWordle",mode:"adaptive",date:null}:{id:"generic",label:"Generic Wordle",mode:"adaptive",date:null};})();
 const P=[1,3,9,27,81],sleep=ms=>new Promise(r=>setTimeout(r,ms)),raf=()=>new Promise(r=>requestAnimationFrame(r));
 let destroyed=false,busy=false,hardMode=false,history=[],candidates=[],eliminatedMask=0;
 let observer=null,scanTimer=0,workers=[],workerURL=null,jobId=0,lastSignature="",rankings=[],nextGuess=null,nextForSignature="",decisionLog=[];
@@ -324,6 +324,11 @@ async function suggest(){
 }
 
 function tileElements(){
+ // StriveMath MyWordle: 30 div tiles use border-solid/border-2/flex/justify-center.
+ if(SITE.id==="strivemath"){
+  const cells=[...document.querySelectorAll("div.border-solid.border-2.flex.items-center.justify-center")].filter(el=>el.children.length===0);
+  if(cells.length>=30)return cells.slice(0,30);
+ }
  // Linkaiwu archive adapter: its board is a 5-column grid with 30 direct tile children.
  if(location.hostname==="wordle.linkaiwu.com"){
   const board=document.querySelector("main .grid.grid-cols-5.gap-2");
@@ -345,9 +350,9 @@ function tilePattern(el){
  const parts=[];
  for(let n=el,depth=0;n&&depth<3;n=n.parentElement,depth++)parts.push(n.getAttribute?.("data-state"),n.getAttribute?.("data-status"),n.getAttribute?.("aria-label"),n.getAttribute?.("title"),n.className);
  const raw=parts.filter(x=>typeof x==="string").join(" ").toLowerCase();
- if(/correct|green|match/.test(raw))return "G";
- if(/present|yellow|misplaced/.test(raw))return "Y";
- if(/absent|gray|grey|not.in.word/.test(raw))return "B";
+ if(/correct|green|match|bg-(?:emerald|green)-(?:[4-9]00|\[#[0-9a-f]+\])/.test(raw))return "G";
+ if(/present|yellow|misplaced|bg-(?:yellow|amber)-(?:[4-9]00|\[#[0-9a-f]+\])/.test(raw))return "Y";
+ if(/absent|gray|grey|not.in.word|bg-(?:gray|grey|slate|zinc)-(?:[4-9]00|\[#[0-9a-f]+\])/.test(raw))return "B";
  try{
   const s=getComputedStyle(el),p=el.parentElement?getComputedStyle(el.parentElement):null;
   const colors=[s.backgroundColor,s.color,s.borderColor,p?.backgroundColor].filter(Boolean).join(" ").replace(/\s+/g,"");
@@ -358,7 +363,7 @@ function tilePattern(el){
  return "?";
 }
 function diagnose(){
- const selectors=["[data-testid=tile]","[role=gridcell]",".game-tile",".tile",".letter-tile",".cell"];
+ const selectors=["[data-testid=tile]","[role=gridcell]",".game-tile",".tile",".letter-tile",".cell","div.border-solid.border-2.flex.items-center.justify-center"];
  const counts=Object.fromEntries(selectors.map(s=>[s,document.querySelectorAll(s).length]));
  const groups=selectors.map(selector=>({selector,count:document.querySelectorAll(selector).length,sample:[...document.querySelectorAll(selector)].slice(0,8).map(el=>({tag:el.tagName,text:(el.textContent||"").trim().slice(0,8),state:el.getAttribute("data-state"),status:el.getAttribute("data-status"),aria:el.getAttribute("aria-label"),class:String(el.className||"").slice(0,100),pattern:tilePattern(el)}))}));
  const rows=readBoard();const result={version:VERSION,site:{...SITE},url:location.href,counts,bodyText:(document.body.innerText||"").slice(0,500),groups,boardDetected:!!rows,rows:rows?.length??null};
@@ -411,6 +416,10 @@ async function syncBoard(){
 }
 function pressKey(key){
  const upper=String(key).toUpperCase(),aliases={ENTER:"↵",BACKSPACE:"←"},target=aliases[upper]||String(key).toLowerCase();
+ if(SITE.id==="strivemath"){
+  const match=upper==="ENTER"?/^(enter|submit|↵|⏎)$/i:upper==="BACKSPACE"?/^(backspace|delete|del|←|⌫|⌧)$/i:/^[A-Z]$/.test(upper)?new RegExp("^"+upper+"$","i"):null;
+  if(match){const keyEl=[...document.querySelectorAll("div.cursor-pointer,[role=button],button")].find(el=>match.test((el.textContent||"").trim())||match.test((el.getAttribute("aria-label")||"").trim()));if(keyEl){keyEl.click();return true;}}
+ }
  // Linkaiwu uses ordinary text buttons (e.g. <button>G</button>), not data-key buttons.
  if(SITE.id==="linkaiwu-archive"){
   const label=upper==="ENTER"?/^(enter|↵|⏎)$/i:upper==="BACKSPACE"?/^(backspace|delete|del|←|⌫|⌧)$/i:/^[A-Z]$/.test(upper)?new RegExp("^"+upper+"$","i"):null;
@@ -482,6 +491,8 @@ async function typeWord(word,mode=CFG.typingMode){
    button=[...document.querySelectorAll("button[data-key]")].find(x=>
     (x.getAttribute("data-key")||"").toLowerCase()===ch
    );
+  }else if(SITE.id==="strivemath"){
+   button=[...document.querySelectorAll("div.cursor-pointer,[role=button],button")].find(x=>(x.textContent||"").trim().toUpperCase()===ch.toUpperCase());
   }
   if(!button)throw Error("Could not find on-screen key "+ch.toUpperCase()+" for "+SITE.label+".");
   button.click();
@@ -504,7 +515,7 @@ async function submitGuess(word){
  if(history.some(r=>r.word===word))throw Error("SAFETY BLOCK: refusing repeated guess "+word.toUpperCase()+".");
  nextGuess=word;setNext(word);setStatus("Typing "+word.toUpperCase()+" · verifying every key");
  await typeWord(word);
- if(!await waitForBoardChange(before))throw Error("No board update detected. NYT may ignore synthetic clicks; enter the displayed guess manually.");
+ if(!await waitForBoardChange(before))throw Error("No board update detected on "+SITE.label+"; enter the displayed guess manually.");
  lastSignature="";await syncBoard();
 }
 async function step(){
