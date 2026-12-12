@@ -541,11 +541,6 @@ window.WordBot={
 render();
 try{renderBenchmark(JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null"));}catch(e){renderBenchmark(null);}
 syncBoard().then(()=>{setStatus("v7.0 ready · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v7.0 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkSpeed({durationMs:49000}), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
- if(!localStorage.getItem("wordbot-diamond-auto49-started-v1")){
-  localStorage.setItem("wordbot-diamond-auto49-started-v1","1");
-  console.log("Starting the requested one-time 49-second speed test…");
-  benchmarkSpeed({durationMs:49000}).catch(e=>{setStatus("49s benchmark failed: "+e.message);console.error(e);});
- }else console.log("Previous benchmark:",window.WordBot.lastBenchmark);
 })
 .catch(e=>setStatus("Startup: "+e.message));
 })().catch(e=>console.error("WordBot Diamond v6.5 failed:",e));
