@@ -22,6 +22,10 @@ NYT Wordle browser-console helper. The primary build is [wordbot-v6.js](./wordbo
 - Comparative benchmark: runs the v6.5 one-ply baseline and v8.6 beta configured search against the loaded answer archive, reporting average, win rate, distribution, worst solved turn, losses, and elapsed time.
 - Duplicate-aware Wordle feedback, candidate filtering, hard-mode checks, dynamic endgame candidate threshold, and verified key-by-key typing are preserved.
 - The opening remains configurable through CFG.opening (default: SALET).
+- The active answer pool loads from `wordle-answer-book.json` (1,969 current/past entries including the live prior/today words), not the much larger accepted-guess dictionary.
+- Historical answers live separately in `wordle-historical-answers.json`: 2,002 dated puzzles and 1,969 unique answers through 2026-12-11.
+- EFF is a tie-break signal for words that have actually appeared as Wordle answers. It is subordinate to W/H/E and does not add historical answers to the active candidate pool.
+- `WordBot.answerBook` exposes both active and historical counts/coverage.
 
 ## Console API
 - WordBot.suggest()
