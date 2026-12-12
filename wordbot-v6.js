@@ -10,7 +10,8 @@ const URLS={
  current:"https://raw.githubusercontent.com/eithan/wordlelist/main/current.txt",
  prior:"https://raw.githubusercontent.com/eithan/wordlelist/main/prior.txt",
  meta:"https://raw.githubusercontent.com/eithan/wordlelist/main/meta.json",
- dated:"https://raw.githubusercontent.com/SaltSaladd/WordleArchive/master/wordle_words.json"
+ dated:"https://raw.githubusercontent.com/SaltSaladd/WordleArchive/master/wordle_words.json",
+ history:"https://raw.githubusercontent.com/oddossosososo/wordle-bot/main/wordle-historical-answers.json"
 };
 const SITE=(()=>{const host=location.hostname.toLowerCase(),m=location.pathname.match(/\/(\d{4})\/(\d{2})\/(\d{2})(?:\/|$)/);return host==="www.nytimes.com"||host.endsWith(".nytimes.com")?{id:"nyt",label:"NYT Wordle",mode:"nyt"}:host==="wordle.linkaiwu.com"?{id:"linkaiwu-archive",label:"Linkaiwu Wordle Archive",mode:"adaptive",date:m?m.slice(1).join("-"):null}:{id:"generic",label:"Generic Wordle",mode:"adaptive",date:null};})();
 const P=[1,3,9,27,81],sleep=ms=>new Promise(r=>setTimeout(r,ms)),raf=()=>new Promise(r=>requestAnimationFrame(r));
@@ -25,12 +26,13 @@ async function loadList(url){
 }
 async function loadAnswerBook(){
  const fetchText=async url=>{const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error("Answer-book HTTP "+r.status+" at "+url);return r.text();};
- const [pastText,currentText,priorText,metaText,datedText]=await Promise.all([URLS.past,URLS.current,URLS.prior,URLS.meta,URLS.dated].map(fetchText));
+ const [pastText,currentText,priorText,metaText,datedText,historicalText]=await Promise.all([URLS.past,URLS.current,URLS.prior,URLS.meta,URLS.dated,URLS.history].map(fetchText));
  const words=new Set((pastText.match(/\b[a-z]{5}\b/gi)||[]).map(x=>x.toLowerCase()));
  for(const text of [currentText,priorText])for(const w of text.toLowerCase().match(/\b[a-z]{5}\b/g)||[])words.add(w);
- const meta=JSON.parse(metaText),dated=JSON.parse(datedText),scheduled=[];
+ const meta=JSON.parse(metaText),dated=JSON.parse(datedText),historical=JSON.parse(historicalText),scheduled=[];
+ for(const w of historical.words||[])if(/^[a-z]{5}$/i.test(w))words.add(w.toLowerCase());
  for(const [date,word] of Object.entries(dated)){if(date>=meta.wordle_date&&/^[A-Z]{5}$/i.test(word)){words.add(word.toLowerCase());scheduled.push({date,word:word.toLowerCase()});}}
- return {words:[...words],date:meta.wordle_date,scheduled};
+ return {words:[...words],date:meta.wordle_date,scheduled,historicalCount:(historical.words||[]).length};
 }
 const [guessWords,answerBook]=await Promise.all([loadList(URLS.guesses),loadAnswerBook()]);
 const answerWords=answerBook.words;
