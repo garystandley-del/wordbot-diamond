@@ -2,7 +2,7 @@
 "use strict";
 if (window.WordBot?.destroy) window.WordBot.destroy();
 
-const VERSION="8.5";
+const VERSION="8.6 beta";
 const CFG={opening:"salet",candidateOnlyAt:0,lateCandidateOnlyAt:0,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,searchDepth:Infinity,searchTimeMs:5000,searchRootTopK:18,exactCandidateLimit:8,workerCount:2,strategy:"balanced",averageWeight:0.7,worstWeighting:0.3,openingBookEnabled:true,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
 const URLS={
  guesses:"https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt",
@@ -38,17 +38,33 @@ const answerSet=new Set(answerWords);
 function record(word){
  const chars=new Uint8Array(5);let mask=0;
  for(let i=0;i<5;i++){chars[i]=word.charCodeAt(i)-97;mask|=1<<chars[i];}
- return {word,chars,mask,answer:answerSet.has(word)};
+ const positions=new Uint8Array(26);for(let i=0;i<5;i++)positions[chars[i]]|=1<<i;
+ return {word,chars,mask,positions,answer:answerSet.has(word)};
 }
 const dictionary=guessWords.map(record),answers=answerWords.map(record);
 const byWord=new Map(dictionary.concat(answers).map(x=>[x.word,x]));
 if(!byWord.has(CFG.opening))throw Error("SALET is missing from the valid guess list.");
 
-function scoreCode(g,a){
- const counts=new Uint8Array(26);let code=0;
- for(let i=0;i<5;i++){const x=g.chars[i],y=a.chars[i];if(x===y)code+=2*P[i];else counts[y]++;}
- for(let i=0;i<5;i++){if(g.chars[i]===a.chars[i])continue;const x=g.chars[i];if(counts[x]){code+=P[i];counts[x]--;}}
+function rawScoreCode(g,a){
+ // Five-letter multiplicities fit in 26 packed 3-bit counters; no per-pair array allocation.
+ let counts=0,code=0;
+ for(let i=0;i<5;i++){const x=g.chars[i],y=a.chars[i];if(x===y)code+=2*P[i];else counts+=1<<(y*3);}
+ for(let i=0;i<5;i++){if(g.chars[i]===a.chars[i])continue;const shift=g.chars[i]*3;if(((counts>>>shift)&7)!==0){code+=P[i];counts-=1<<shift;}}
  return code;
+}
+const answerIndexByWord=new Map(answerWords.map((word,i)=>[word,i]));
+const feedbackCache=new Map();
+function scoreCode(g,a){
+ const ai=answerIndexByWord.get(a.word);
+ if(ai===undefined)return rawScoreCode(g,a);
+ let row=feedbackCache.get(g.word);
+ if(!row){
+  row=new Uint8Array(answers.length);
+  for(let i=0;i<answers.length;i++)row[i]=rawScoreCode(g,answers[i]);
+  feedbackCache.set(g.word,row);
+  if(feedbackCache.size>128)feedbackCache.delete(feedbackCache.keys().next().value);
+ }
+ return row[ai];
 }
 function decode(code){let s="";for(let i=0;i<5;i++){const d=code%3;code=Math.floor(code/3);s+=d===2?"G":d===1?"Y":"B";}return s;}
 function encode(s){let n=0;for(let i=0;i<5;i++)n+=(s[i]==="G"?2:s[i]==="Y"?1:0)*P[i];return n;}
@@ -59,7 +75,17 @@ function rebuildMask(rows){
 }
 function matches(candidate,rows){
  if(candidate.mask&rebuildMask(rows))return false;
- return rows.every(r=>{const g=byWord.get(r.word);return g&&scoreCode(g,candidate)===r.code;});
+ // Position masks reject impossible green/yellow placements before exact duplicate-aware scoring.
+ for(const r of rows){
+  const g=byWord.get(r.word);if(!g)return false;
+  for(let i=0;i<5;i++){
+   const letter=g.chars[i],bit=1<<i,positions=candidate.positions[letter],mark=r.pattern[i];
+   if(mark==="G"&&!(positions&bit))return false;
+   if(mark==="Y"&&(!(positions)|| (positions&bit)))return false;
+  }
+  if(scoreCode(g,candidate)!==r.code)return false;
+ }
+ return true;
 }
 function filterCandidates(rows){
  eliminatedMask=rebuildMask(rows);
@@ -103,7 +129,7 @@ function matchesHardMode(item,rows){
 // Worker performs the exhaustive scoring; RAF is reserved for UI/input scheduling.
 function workerMain(){
  const P=[1,3,9,27,81];
- function score(g,a){const counts=new Uint8Array(26);let code=0;for(let i=0;i<5;i++){if(g[i]===a[i])code+=2*P[i];else counts[a[i]]++;}for(let i=0;i<5;i++){if(g[i]===a[i])continue;if(counts[g[i]]){code+=P[i];counts[g[i]]--;}}return code;}
+ function score(g,a){let counts=0,code=0;for(let i=0;i<5;i++){if(g[i]===a[i])code+=2*P[i];else counts+=1<<(a[i]*3);}for(let i=0;i<5;i++){if(g[i]===a[i])continue;const shift=g[i]*3;if(((counts>>>shift)&7)!==0){code+=P[i];counts-=1<<shift;}}return code;}
  function partitions(pool,guess){const map=new Map();for(const a of pool){const code=score(guess,a);let group=map.get(code);if(!group)map.set(code,group=[]);group.push(a);}return map;}
  function partitionsFromMatrix(pool,matrix,offset){const map=new Map();for(let i=0;i<pool.length;i++){const code=matrix[offset+i];let group=map.get(code);if(!group)map.set(code,group=[]);group.push(pool[i]);}return map;}
  function solve(pool,depth,deadline,memo,mode,avgWeight,worstWeighting,legalGuesses){
@@ -584,6 +610,8 @@ function selfTest(){
  const tests=[],check=(name,fn)=>{try{fn();tests.push({test:name,pass:true});}catch(e){tests.push({test:name,pass:false,error:e.message});}};
  check("duplicate-letter feedback",()=>{const g=record("allee"),a=record("apple");assert(decode(scoreCode(g,a))==="GYBYG","Expected GYBYG for ALLEE vs APPLE.");});
  check("feedback encode/decode",()=>{for(const p of ["GGGGG","BBBBB","GYBYG","YYBBB"])assert(decode(encode(p))===p,"Round-trip failed: "+p);});
+ check("packed scorer matches duplicate-letter reference",()=>{const reference=(g,a)=>{const counts=new Uint8Array(26);let code=0;for(let i=0;i<5;i++){if(g[i]===a[i])code+=2*P[i];else counts[a[i]]++;}for(let i=0;i<5;i++){if(g[i]===a[i])continue;if(counts[g[i]]){code+=P[i];counts[g[i]]--;}}return code;};for(const g of ["allee","eerie","sassy","salet","array"])for(const a of ["apple","eagle","assay","rarer","allee"])assert(rawScoreCode(record(g),record(a))===reference(g.split("").map(x=>x.charCodeAt(0)-97),a.split("").map(x=>x.charCodeAt(0)-97)),"Packed scoring mismatch: "+g+" / "+a);});
+ check("position masks preserve letter positions",()=>{const w=record("salet");assert(w.positions[18]===1&&w.positions[0]===2&&w.positions[11]===4,"Position mask incorrect.");});
  check("candidate exhaustion stays empty",()=>{const impossible=[{word:"zzzzz",pattern:"GGGGG",code:242}];assert(filterCandidates(impossible).length===0,"Impossible row did not exhaust answers.");});
  check("opening word exists",()=>assert(byWord.has(CFG.opening),"SALET unavailable."));
  console.table(tests);return tests;
@@ -645,12 +673,12 @@ window.WordBot={
   destroyed=true;observer?.disconnect();clearTimeout(scanTimer);
   for(const j of pending.values()){clearTimeout(j.timeout);j.reject(Error("WordBot destroyed."));}pending.clear();
   workers.forEach(w=>w.terminate());workers=[];if(workerURL)URL.revokeObjectURL(workerURL);hud.remove();style.remove();delete window.WordBot;
-  console.log("WordBot Diamond v8.5 stopped.");
+  console.log("WordBot Diamond v8.6 beta stopped.");
  }
 };
 render();
 try{renderBenchmark(JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null"));}catch(e){renderBenchmark(null);}
-syncBoard().then(()=>{setStatus("v8.5 ready · "+SITE.label+(SITE.date?" · "+SITE.date:"")+" · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v8.5 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkOpenings({limit:150}), .calibrate({samples:40}), .benchmarkSpeed({durationMs:49000}), .diagnose(), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
+syncBoard().then(()=>{setStatus("v8.6 beta ready · "+SITE.label+(SITE.date?" · "+SITE.date:"")+" · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v8.6 beta READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkOpenings({limit:150}), .calibrate({samples:40}), .benchmarkSpeed({durationMs:49000}), .diagnose(), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
 })
 .catch(e=>setStatus("Startup: "+e.message));
 })().catch(e=>console.error("WordBot Diamond v6.5 failed:",e));
