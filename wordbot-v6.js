@@ -104,7 +104,7 @@ function workerMain(){
  const P=[1,3,9,27,81];
  function score(g,a){const counts=new Uint8Array(26);let code=0;for(let i=0;i<5;i++){if(g[i]===a[i])code+=2*P[i];else counts[a[i]]++;}for(let i=0;i<5;i++){if(g[i]===a[i])continue;if(counts[g[i]]){code+=P[i];counts[g[i]]--;}}return code;}
  function partitions(pool,guess){const map=new Map();for(const a of pool){const code=score(guess,a);let group=map.get(code);if(!group)map.set(code,group=[]);group.push(a);}return map;}
- function solve(pool,depth,deadline,memo,mode){
+ function solve(pool,depth,deadline,memo,mode,avgWeight,worstWeighting){
   if(pool.length<=1)return {avg:0,worst:0,choice:pool[0]||null};
   if(depth<=0)return {avg:1,worst:1,choice:null};
   if(performance.now()>deadline)throw Error("budget");
@@ -114,8 +114,8 @@ function workerMain(){
   for(const guess of pool){
    if(performance.now()>deadline)throw Error("budget");
    const parts=partitions(pool,guess);let avg=1,worst=1;
-   for(const group of parts.values()){if(group.length<=1)continue;const child=solve(group,depth-1,deadline,memo,mode);avg+=(group.length/pool.length)*child.avg;worst=Math.max(worst,1+child.worst);}
-   const metric=mode==="average"?avg:mode==="worst"?worst:(0.7*avg+0.3*worst);
+   for(const group of parts.values()){if(group.length<=1)continue;const child=solve(group,depth-1,deadline,memo,mode,avgWeight,worstWeighting);avg+=(group.length/pool.length)*child.avg;worst=Math.max(worst,1+child.worst);}
+   const metric=mode==="average"?avg:mode==="worst"?worst:(avgWeight*avg+worstWeighting*worst);
    if(metric<bestMetric){bestMetric=metric;best={avg,worst,choice:guess};}
    if(bestMetric===1)break;
   }
@@ -141,12 +141,23 @@ function workerMain(){
    const memo=new Map(),root=out.slice(0,Math.min(d.searchRootTopK,out.length));
    for(const item of root){
     if(performance.now()>deadline)break;
-    const parts=partitions(d.pool,item.chars);let avg=1,worst=1,complete=true;
-    try{for(const group of parts.values()){if(group.length<=1)continue;const child=solve(group,d.searchDepth-1,deadline,memo,d.strategy);avg+=(group.length/total)*child.avg;worst=Math.max(worst,1+child.worst);}}
-    catch(e){if(e.message==="budget")complete=false;else throw e;}
-    item.expectedTurns=avg;item.worstTurns=worst;item.searchDepth=complete?d.searchDepth:1;item.searchComplete=complete;
-    const metric=d.strategy==="average"?avg:d.strategy==="worst"?worst:(d.averageWeight*avg+d.worstWeighting*worst);
-    if(complete)item.points=10000-metric;
+    let bestMetrics=null,bestDepth=1;
+    for(let depth=2;depth<=d.searchDepth;depth++){
+     try{
+      const parts=partitions(d.pool,item.chars);let avg=1,worst=1;
+      for(const group of parts.values()){
+       if(group.length<=1)continue;
+       const child=solve(group,depth-1,deadline,memo,d.strategy,d.averageWeight,d.worstWeighting);
+       avg+=(group.length/total)*child.avg;worst=Math.max(worst,1+child.worst);
+      }
+      bestMetrics={avg,worst};bestDepth=depth;
+     }catch(e){if(e.message==="budget")break;throw e;}
+    }
+    if(bestMetrics){
+     item.expectedTurns=bestMetrics.avg;item.worstTurns=bestMetrics.worst;item.searchDepth=bestDepth;item.searchComplete=true;
+     const metric=d.strategy==="average"?bestMetrics.avg:d.strategy==="worst"?bestMetrics.worst:(d.averageWeight*bestMetrics.avg+d.worstWeighting*bestMetrics.worst);
+     item.points=10000-metric;
+    }
    }
    out.sort((a,b)=>b.points-a.points);
   }
