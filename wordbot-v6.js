@@ -146,7 +146,7 @@ function workerMain(){
     catch(e){if(e.message==="budget")complete=false;else throw e;}
     item.expectedTurns=avg;item.worstTurns=worst;item.searchDepth=complete?d.searchDepth:1;item.searchComplete=complete;
     const metric=d.strategy==="average"?avg:d.strategy==="worst"?worst:(d.averageWeight*avg+d.worstWeighting*worst);
-    if(complete)item.points=-metric;
+    if(complete)item.points=10000-metric;
    }
    out.sort((a,b)=>b.points-a.points);
   }
@@ -342,8 +342,10 @@ async function autoSolve(){
 async function benchmark(options={}){
  if(busy)throw Error("Wait for current action to finish.");busy=true;
  const limit=Math.max(1,Math.min(answers.length,Number(options.limit)||answers.length));
- const distribution=Array(7).fill(0),failures=[];let total=0,solved=0;
- try{
+ const originalDepth=CFG.searchDepth,started=performance.now();
+ async function runPass(label,depth){
+  CFG.searchDepth=depth;
+  const distribution=Array(7).fill(0),failures=[];let total=0,solved=0;
   for(let i=0;i<limit;i++){
    const target=answers[i];let rows=[],pool=answers.slice(),solvedAt=0;
    for(let turn=1;turn<=6;turn++){
@@ -354,18 +356,28 @@ async function benchmark(options={}){
     const code=scoreCode(guess,target);
     if(code===242){solvedAt=turn;break;}
     rows=rows.concat([{word:guess.word,code,pattern:decode(code)}]);
-    pool=pool.filter(a=>matches(a,rows));
+    pool=pool.filter(x=>matches(x,rows));
     if(!pool.length)break;
    }
    if(solvedAt){distribution[solvedAt]++;total+=solvedAt;solved++;}
    else{distribution[0]++;failures.push(target.word);}
-   if(i%10===0){setStatus("Benchmark "+(i+1)+"/"+limit);await sleep(0);}
+   if(i%10===0){setStatus(label+" benchmark "+(i+1)+"/"+limit);await sleep(0);}
   }
-  const result={version:VERSION,answerCount:limit,answerBookCount:answers.length,official2315Dataset:answers.length===2315,distribution,average:solved?total/solved:0,winRate:solved/limit*100,solved,losses:limit-solved,failures};
-  console.table({"1/6":distribution[1],"2/6":distribution[2],"3/6":distribution[3],"4/6":distribution[4],"5/6":distribution[5],"6/6":distribution[6],losses:result.losses});
-  console.log("WordBot Diamond v7.0 benchmark",result);if(answers.length!==2315)console.warn("Answer archive has "+answers.length+" entries, not 2,315; this is not a verified full official-list benchmark.");
-  setStatus("Benchmark complete · "+solved+"/"+limit+" · avg "+result.average.toFixed(3));return result;
- }finally{busy=false;}
+  return {label,depth,answerCount:limit,distribution,average:solved?total/solved:0,winRate:solved/limit*100,solved,losses:limit-solved,failures};
+ }
+ try{
+  const baseline=await runPass("v6.5 baseline",1);
+  const upgraded=await runPass("v7.0",originalDepth);
+  const result={version:VERSION,datasetCount:answers.length,official2315Dataset:answers.length===2315,elapsedMs:Math.round(performance.now()-started),baseline,upgraded,deltaAverage:upgraded.average-baseline.average,deltaWinRate:upgraded.winRate-baseline.winRate};
+  console.table([
+   {version:"v6.5 baseline",average:baseline.average,winRate:baseline.winRate,worst:Math.max(...baseline.distribution.map((n,i)=>n?i:0)),losses:baseline.losses},
+   {version:"v7.0",average:upgraded.average,winRate:upgraded.winRate,worst:Math.max(...upgraded.distribution.map((n,i)=>n?i:0)),losses:upgraded.losses}
+  ]);
+  console.log("WordBot Diamond v7.0 comparative benchmark",result);
+  if(answers.length!==2315)console.warn("Answer archive has "+answers.length+" entries, not 2,315; results are not a verified full official-list benchmark.");
+  setStatus("Comparison complete · v6.5 "+baseline.average.toFixed(3)+" vs v7.0 "+upgraded.average.toFixed(3));
+  return result;
+ }finally{CFG.searchDepth=originalDepth;busy=false;}
 }
 function selfTest(){
  const tests=[],check=(name,fn)=>{try{fn();tests.push({test:name,pass:true});}catch(e){tests.push({test:name,pass:false,error:e.message});}};
