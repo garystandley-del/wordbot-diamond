@@ -16,6 +16,8 @@ NYT Wordle browser-console helper. The primary build is [wordbot-v6.js](./wordbo
 - Memoized recursive search over feedback partitions.
 - Two Web Workers by default (configurable up to four) shard root guesses; typed-array feedback matrix storage and a time budget keep search bounded.
 - Adaptive search guard: recursive lookahead is only attempted below exactCandidateLimit; otherwise the solver uses the fast one-ply score.
+- 49-second speed test: automatically runs once on first load per browser profile, measuring full simulated games per second with the one-ply pipeline.
+- Persistent benchmark history: saves the latest result and up to 20 recent results in that browser's localStorage. Results are local to each browser/device and are not uploaded or shared between users.
 - Comparative benchmark: runs the v6.5 one-ply baseline and v7.0 configured search against the loaded answer archive, reporting average, win rate, distribution, worst solved turn, losses, and elapsed time.
 - Duplicate-aware Wordle feedback, candidate filtering, hard-mode checks, dynamic endgame candidate threshold, and verified key-by-key typing are preserved.
 - The opening remains configurable through CFG.opening (default: SALET).
@@ -25,6 +27,9 @@ NYT Wordle browser-console helper. The primary build is [wordbot-v6.js](./wordbo
 - WordBot.step()
 - WordBot.autoSolve()
 - WordBot.benchmark() — compares v6.5 baseline with v7.0
+- WordBot.benchmarkSpeed({ durationMs: 49000 }) — measures complete-game throughput
+- WordBot.lastBenchmark — latest locally saved speed result
+- WordBot.benchmarkHistory — up to 20 locally saved speed results
 - WordBot.benchmark({ limit: 100 })
 - WordBot.selfTest()
 - WordBot.decisionHistory
@@ -52,3 +57,6 @@ Edit the CFG object near the top of the script:
 - Branch-and-bound pruning and a proof-grade exact endgame solver are not implemented yet.
 - Worker search is time-limited. If the budget expires, completed shallower search results are retained; otherwise the one-ply heuristic remains available.
 - The live answer feed is community-maintained, not an official NYT guarantee. NYT may ignore synthetic keyboard clicks; the script verifies every typed character and stops before Enter if the row is incomplete.
+
+## Speed benchmark persistence
+The first load in each browser profile automatically runs a 49-second throughput test. Results are saved in localStorage on that browser/device. The public GitHub script contains the feature so everyone gets it, but one user's measured results are not shared with other users. Run `WordBot.benchmarkSpeed({ durationMs: 49000 })` to repeat it.
