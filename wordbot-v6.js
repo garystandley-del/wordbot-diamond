@@ -246,6 +246,40 @@ function rankGuesses(pool,rows){
   for(let i=0;i<parts;i++)workers[i].postMessage({type:"rank",id,part:i,guesses:shards[i],pool:pool.map(w=>Array.from(w.chars)),candidateKeys:new Set(pool.map(w=>w.word)),weights:{entropyWeight:CFG.entropyWeight,expectedWeight:CFG.expectedWeight,worstWeight:CFG.worstWeight,candidateBonus:CFG.candidateBonus},legalGuesses:options.map(w=>Array.from(w.chars)),hardMode,searchDepth:CFG.searchDepth,timeBudgetMs:CFG.searchTimeMs,searchRootTopK:CFG.searchRootTopK,exactCandidateLimit:CFG.exactCandidateLimit,strategy:CFG.strategy,averageWeight:CFG.averageWeight,worstWeighting:CFG.worstWeighting});
  });
 }
+function strategyCoach(){
+ if(!history.length)return {available:false,message:"Play SALET first; Strategy Coach activates after feedback."};
+ const n=candidates.length,turnsLeft=6-history.length;
+ if(!n)return {available:false,message:"No candidates remain; check the tile feedback."};
+ if(n>80)return {available:false,message:"Strategy Coach activates with 3–80 remaining candidates. Current: "+n+"."};
+ const used=new Set(history.map(r=>r.word));
+ let legal=(hardMode?dictionary.filter(w=>matchesHardMode(w,history)):dictionary).filter(w=>!used.has(w.word));
+ if(turnsLeft<=1)legal=legal.filter(w=>candidates.some(a=>a.word===w.word));
+ if(!legal.length)return {available:false,message:"No legal unused guesses are available."};
+ const scored=legal.map(g=>{
+  const buckets=new Uint16Array(243);
+  for(const a of candidates)buckets[scoreCode(g,a)]++;
+  let worst=0,entropy=0,expected=0,coverage=0,groups=0;
+  for(const size of buckets)if(size){
+   groups++;if(size>worst)worst=size;
+   const p=size/n;entropy-=p*Math.log2(p);expected+=size*size/n;
+   if(size===1)coverage+=size;
+  }
+  const candidate=candidates.some(a=>a.word===g.word);
+  return {word:g.word,candidate,worst,entropy,expectedRemaining:expected,coverage,groups};
+ });
+ const candidateRows=scored.filter(x=>x.candidate);
+ const bestCandidate=candidateRows.slice().sort((a,b)=>a.worst-b.worst||b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining)[0]||null;
+ let chosen;
+ if(turnsLeft<=1)chosen=candidateRows[0]||null;
+ else if(turnsLeft===2)chosen=scored.slice().sort((a,b)=>b.coverage-a.coverage||a.worst-b.worst||b.entropy-a.entropy)[0];
+ else chosen=scored.slice().sort((a,b)=>a.worst-b.worst||b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining)[0];
+ if(!chosen)return {available:false,message:"No valid Strategy Coach recommendation."};
+ const trap=!!(turnsLeft>=2&&bestCandidate&&chosen.word!==bestCandidate.word&&(bestCandidate.worst>=Math.ceil(n/2))&&(turnsLeft===2?chosen.coverage>bestCandidate.coverage:chosen.worst<bestCandidate.worst));
+ const result={available:true,word:chosen.word,candidate:chosen.candidate,candidates:n,turnsLeft,objective:turnsLeft<=1?"win with the final guess":turnsLeft===2?"maximise answers solvable within two turns":"minimise the largest possible remaining group",worst:chosen.worst,entropy:Number(chosen.entropy.toFixed(3)),expectedRemaining:Number(chosen.expectedRemaining.toFixed(3)),coverage:chosen.coverage,groups:chosen.groups,trap,bestCandidate:bestCandidate?{word:bestCandidate.word,worst:bestCandidate.worst,coverage:bestCandidate.coverage}:null,top:scored.slice().sort((a,b)=>a.worst-b.worst||b.entropy-a.entropy).slice(0,5).map(x=>({word:x.word,candidate:x.candidate,worst:x.worst,entropy:Number(x.entropy.toFixed(3)),expectedRemaining:Number(x.expectedRemaining.toFixed(2)),coverage:x.coverage}))};
+ const panel=hud.querySelector("#wb-coach-result");
+ if(panel)panel.textContent=(trap?"TRAP DETECTED · ":"Strategy Coach · ")+chosen.word.toUpperCase()+" · worst case "+chosen.worst+"/"+n+" · "+result.objective+(chosen.candidate?" · possible answer":" · elimination guess")+".";
+ return result;
+}
 async function calculateSuggestion(){
  if(!history.length)return CFG.opening;
  if(!candidates.length)throw Error("CONTRADICTION: zero answer candidates. Verify tile colours/list; no guess will be made.");
@@ -642,12 +676,13 @@ hud.innerHTML=[
 '<div class="accuracy"><b>FULL ANSWER-SET ACCURACY</b><div id="wb-accuracy" style="margin-top:6px"></div><button class="primary" id="wb-bench">Test all downloaded answers</button></div>',
 '<label style="margin-top:8px"><input type="checkbox" id="wb-hard"> Hard Mode</label>',
 '<label style="margin-top:6px"><input type="checkbox" id="wb-paced"> Verify every key (2-frame pacing)</label>',
-'<div style="font-weight:800;margin-top:12px">Top guesses</div><div id="wb-rankings"></div><button id="wb-tests">Run regression tests</button></main>'
+'<div style="font-weight:800;margin-top:12px">Top guesses</div><div id="wb-rankings"></div><button id="wb-coach">Strategy Coach</button><div class="muted" id="wb-coach-result"></div><button id="wb-tests">Run regression tests</button></main>'
 ].join("");document.body.appendChild(hud);
 hud.querySelector("#wb-expand").onclick=()=>{const x=hud.querySelector("#wb-candidates");x.style.display=x.style.display==="block"?"none":"block";};
 hud.querySelector("#wb-step").onclick=step;hud.querySelector("#wb-auto").onclick=autoSolve;
 hud.querySelector("#wb-bench").onclick=()=>benchmark({limit:answers.length}).catch(e=>setStatus(e.message));
 hud.querySelector("#wb-tests").onclick=selfTest;
+hud.querySelector("#wb-coach").onclick=()=>{try{const r=strategyCoach();if(!r.available)setStatus(r.message);else{setStatus((r.trap?"Trap detected · ":"Coach recommends ")+r.word.toUpperCase());console.table(r.top);}}catch(e){setStatus("Strategy Coach: "+e.message);}};
 hud.querySelector("#wb-hard").onchange=e=>{hardMode=e.target.checked;suggest().then(setNext).catch(x=>setStatus(x.message));};
 hud.querySelector("#wb-paced").checked=true;hud.querySelector("#wb-paced").onchange=e=>{e.target.checked=true;setStatus("Every key is verified before the next is sent");};
 hud.querySelector("#wb-close").onclick=()=>window.WordBot?.destroy();
@@ -662,7 +697,7 @@ observer.observe(document.body,{subtree:true,childList:true,attributes:true,char
 window.WordBot={
  version:VERSION,site:{...SITE},config:CFG,decisionLog,diagnose,benchmarkOpenings,calibrate,
  get lastBenchmark(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-last-benchmark-v1")||"null");}catch(e){return null;}},
- get benchmarkHistory(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-benchmark-history-v1")||"[]");}catch(e){return []; }},get fullAccuracy(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null");}catch(e){return null;}},get searchWorkers(){return workers.length;},answerBook:{date:answerBook.date,count:answerWords.length,scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,benchmarkSpeed,selfTest,pressKey,typeWord,
+ get benchmarkHistory(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-benchmark-history-v1")||"[]");}catch(e){return []; }},get fullAccuracy(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null");}catch(e){return null;}},get searchWorkers(){return workers.length;},answerBook:{date:answerBook.date,count:answerWords.length,scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,benchmarkSpeed,selfTest,strategyCoach,pressKey,typeWord,
  score:(g,a)=>decode(scoreCode(byWord.get(g),byWord.get(a))),
  get candidates(){return candidates.map(x=>x.word);},get history(){return history.map(x=>({...x}));},
  get rankings(){return rankings.map(x=>({...x}));},get decisionHistory(){return decisionLog.map(x=>({...x}));},get hardMode(){return hardMode;},
