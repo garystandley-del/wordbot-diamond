@@ -3,7 +3,7 @@
 if (window.WordBot?.destroy) window.WordBot.destroy();
 
 const VERSION="7.0";
-const CFG={opening:"salet",candidateOnlyAt:3,lateCandidateOnlyAt:2,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,searchDepth:Infinity,searchTimeMs:5000,searchRootTopK:18,exactCandidateLimit:36,workerCount:2,strategy:"balanced",averageWeight:0.7,worstWeighting:0.3,openingBookEnabled:true,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
+const CFG={opening:"salet",candidateOnlyAt:0,lateCandidateOnlyAt:0,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,searchDepth:Infinity,searchTimeMs:5000,searchRootTopK:18,exactCandidateLimit:36,workerCount:2,strategy:"balanced",averageWeight:0.7,worstWeighting:0.3,openingBookEnabled:true,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
 const URLS={
  guesses:"https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt",
  past:"https://raw.githubusercontent.com/eithan/wordlelist/main/words.txt",
@@ -222,7 +222,7 @@ async function calculateSuggestion(){
  if(candidates.length===1)return candidates[0].word;
  rankings=await rankGuesses(candidates,history);
  if(!rankings.length)throw Error("No legal unused guess remains.");
- decisionLog.push({turn:history.length+1,candidates:candidates.length,selected:rankings[0].word,rankings:rankings.map(x=>({...x})),strategy:CFG.strategy,depth:CFG.searchDepth,time:new Date().toISOString()});
+ decisionLog.push({turn:history.length+1,candidates:candidates.length,legalGuessesEvaluated:hardMode?dictionary.filter(w=>matchesHardMode(w,history)&&!history.some(r=>r.word===w.word)).length:dictionary.length-history.length,selected:rankings[0].word,rankings:rankings.map(x=>({...x})),strategy:CFG.strategy,depth:CFG.searchDepth,time:new Date().toISOString()});
  if(decisionLog.length>30)decisionLog.shift();
  // Always use the exact first-ranked entry so the big suggestion,
  // top ranking row, Step and Auto-Solve all use the same word.
@@ -430,7 +430,7 @@ async function benchmarkSpeed(options={}){
      const ranked=[];
      const used=new Set(rows.map(r=>r.word));
      let options=dictionary.filter(w=>!used.has(w.word));
-     if(pool.length<=candidateThreshold(rows))options=options.filter(w=>pool.some(a=>a.word===w.word));
+     // Evaluate all legal guesses, including information-only words, on every move.
      for(const g of options)ranked.push(evalOne(g,pool));
      ranked.sort((a,b)=>b.points-a.points);
      guess=byWord.get(ranked[0]?.word);
