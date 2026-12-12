@@ -46,10 +46,10 @@ const byWord=new Map(dictionary.concat(answers).map(x=>[x.word,x]));
 if(!byWord.has(CFG.opening))throw Error("SALET is missing from the valid guess list.");
 
 function rawScoreCode(g,a){
- // Five-letter multiplicities fit in 26 packed 3-bit counters; no per-pair array allocation.
- let counts=0,code=0;
- for(let i=0;i<5;i++){const x=g.chars[i],y=a.chars[i];if(x===y)code+=2*P[i];else counts+=1<<(y*3);}
- for(let i=0;i<5;i++){if(g.chars[i]===a.chars[i])continue;const shift=g.chars[i]*3;if(((counts>>>shift)&7)!==0){code+=P[i];counts-=1<<shift;}}
+ // Three 27-bit lanes hold all 26 letter counts without allocations or JS shift overflow.
+ let c0=0,c1=0,c2=0,code=0;
+ for(let i=0;i<5;i++){const x=g.chars[i],y=a.chars[i];if(x===y)code+=2*P[i];else if(y<9)c0+=1<<(y*3);else if(y<18)c1+=1<<((y-9)*3);else c2+=1<<((y-18)*3);}
+ for(let i=0;i<5;i++){if(g.chars[i]===a.chars[i])continue;const x=g.chars[i],lane=x<9?0:x<18?1:2,shift=(x-(lane===0?0:lane===1?9:18))*3,v=lane===0?c0:lane===1?c1:c2;if(((v>>>shift)&7)!==0){code+=P[i];if(lane===0)c0-=1<<shift;else if(lane===1)c1-=1<<shift;else c2-=1<<shift;}}
  return code;
 }
 const answerIndexByWord=new Map(answerWords.map((word,i)=>[word,i]));
@@ -129,7 +129,7 @@ function matchesHardMode(item,rows){
 // Worker performs the exhaustive scoring; RAF is reserved for UI/input scheduling.
 function workerMain(){
  const P=[1,3,9,27,81];
- function score(g,a){let counts=0,code=0;for(let i=0;i<5;i++){if(g[i]===a[i])code+=2*P[i];else counts+=1<<(a[i]*3);}for(let i=0;i<5;i++){if(g[i]===a[i])continue;const shift=g[i]*3;if(((counts>>>shift)&7)!==0){code+=P[i];counts-=1<<shift;}}return code;}
+ function score(g,a){let c0=0,c1=0,c2=0,code=0;for(let i=0;i<5;i++){if(g[i]===a[i])code+=2*P[i];else if(a[i]<9)c0+=1<<(a[i]*3);else if(a[i]<18)c1+=1<<((a[i]-9)*3);else c2+=1<<((a[i]-18)*3);}for(let i=0;i<5;i++){if(g[i]===a[i])continue;const x=g[i],lane=x<9?0:x<18?1:2,shift=(x-(lane===0?0:lane===1?9:18))*3,v=lane===0?c0:lane===1?c1:c2;if(((v>>>shift)&7)!==0){code+=P[i];if(lane===0)c0-=1<<shift;else if(lane===1)c1-=1<<shift;else c2-=1<<shift;}}return code;}
  function partitions(pool,guess){const map=new Map();for(const a of pool){const code=score(guess,a);let group=map.get(code);if(!group)map.set(code,group=[]);group.push(a);}return map;}
  function partitionsFromMatrix(pool,matrix,offset){const map=new Map();for(let i=0;i<pool.length;i++){const code=matrix[offset+i];let group=map.get(code);if(!group)map.set(code,group=[]);group.push(pool[i]);}return map;}
  function solve(pool,depth,deadline,memo,mode,avgWeight,worstWeighting,legalGuesses){
