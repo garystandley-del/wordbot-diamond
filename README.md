@@ -1,6 +1,6 @@
-# WordBot Diamond v6
+# WordBot Diamond v6.1
 
-NYT Wordle browser-console helper. The primary v6 build is [wordbot-v6.js](./wordbot-v6.js).
+NYT Wordle browser-console helper. The primary v6.1 build is [wordbot-v6.js](./wordbot-v6.js).
 
 ## Run
 1. Open NYT Wordle.
@@ -10,15 +10,17 @@ NYT Wordle browser-console helper. The primary v6 build is [wordbot-v6.js](./wor
 
 ## v6 upgrades
 - Exact duplicate-aware Wordle feedback scoring.
-- Strict answer-candidate filtering. Zero candidates is reported as a contradiction; the solver never falls back to the full guess dictionary.
+- Live answer book: loads the complete past-answer archive plus yesterday's and today's answer; also imports dated future answers when the published schedule contains them.
+- Candidate widening: if the curated answer archive leaves zero or one match, checks the full accepted-guess dictionary so valid answers missing from older answer lists are not discarded (this catches words such as AGAVE).
 - Candidate firewall: with six or fewer surviving answers, only a surviving answer can be submitted.
 - Exhaustive worker-based guess scoring keeps heavy calculations off the UI thread, with an RAF-sliced fallback if Workers are unavailable.
-- RAF typing: burst mode enters all letters in one animation frame and submits on the next; paced mode enters one key per frame.
+- Safe RAF typing: enters one key per animation frame to reduce dropped keyboard clicks.
 - Board-change detection replaces the old fixed 2.3-second delay.
 - Hard Mode checks green positions, yellow exclusions, minimum letter counts, and duplicate-letter upper bounds.
 - Benchmark simulations keep each game's history and candidate pool isolated from the live board.
 - Regression checks cover duplicate feedback, encoding, candidate exhaustion, and the opening word.
 - Randomness is only used to break effectively equal ranking ties.
+- `wordle-answer-book.json` contains a dated snapshot of the public answer book; runtime loading refreshes past/current/prior entries from the live source.
 
 ## Console API
 - WordBot.suggest()
@@ -27,8 +29,9 @@ NYT Wordle browser-console helper. The primary v6 build is [wordbot-v6.js](./wor
 - WordBot.benchmark()
 - WordBot.benchmark({ limit: 100 })
 - WordBot.selfTest()
-- WordBot.typingMode = "raf-paced" or "raf-burst"
+- WordBot.answerBook (loaded date, count, scheduled future entries)
+- WordBot.typingMode = "raf-paced"
 - WordBot.destroy()
 
 ## Important limitations
-The public answer list may not exactly match NYT's current solution pool. If candidates reach zero, verify the tile colours and list version. NYT may ignore synthetic keyboard clicks; if so, enter the displayed suggestion manually. RAF schedules browser input; it does not make a large search finish inside one frame. Search runs in a Web Worker. The benchmark is a simulation against the public list, not proof of globally optimal Wordle play.
+The live answer feed is community-maintained, not an official NYT guarantee. Future answers are included only when a dated public schedule actually exposes them; unknown future answers cannot be guaranteed. If candidates reach zero, verify the tile colours and list version. NYT may ignore synthetic keyboard clicks; if so, enter the displayed suggestion manually. RAF schedules browser input; it does not make a large search finish inside one frame. Search runs in a Web Worker. The benchmark is a simulation against the public list, not proof of globally optimal Wordle play.
