@@ -6,7 +6,7 @@ const VERSION="8.6 beta";
 const CFG={opening:"salet",rankingMode:"adaptive",candidateOnlyAt:0,lateCandidateOnlyAt:0,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,searchDepth:Infinity,searchTimeMs:5000,searchRootTopK:18,exactCandidateLimit:8,workerCount:2,strategy:"balanced",averageWeight:0.7,worstWeighting:0.3,openingBookEnabled:true,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
 const URLS={
  guesses:"https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt",
- past:"https://raw.githubusercontent.com/eithan/wordlelist/main/words.txt",
+ book:"https://raw.githubusercontent.com/oddossosososo/wordle-bot/main/wordle-answer-book.json",
  current:"https://raw.githubusercontent.com/eithan/wordlelist/main/current.txt",
  prior:"https://raw.githubusercontent.com/eithan/wordlelist/main/prior.txt",
  meta:"https://raw.githubusercontent.com/eithan/wordlelist/main/meta.json",
@@ -26,22 +26,23 @@ async function loadList(url){
 }
 async function loadAnswerBook(){
  const fetchText=async url=>{const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error("Answer-book HTTP "+r.status+" at "+url);return r.text();};
- const [pastText,currentText,priorText,metaText,datedText,historicalText]=await Promise.all([URLS.past,URLS.current,URLS.prior,URLS.meta,URLS.dated,URLS.history].map(fetchText));
- const words=new Set((pastText.match(/\b[a-z]{5}\b/gi)||[]).map(x=>x.toLowerCase()));
+ const [bookText,currentText,priorText,metaText,datedText,historicalText]=await Promise.all([URLS.book,URLS.current,URLS.prior,URLS.meta,URLS.dated,URLS.history].map(fetchText));
+ const book=JSON.parse(bookText),meta=JSON.parse(metaText),dated=JSON.parse(datedText),historical=JSON.parse(historicalText),scheduled=[];
+ const words=new Set((book.past||[]).filter(w=>/^[A-Z]{5}$/i.test(w)).map(w=>w.toLowerCase()));
  for(const text of [currentText,priorText])for(const w of text.toLowerCase().match(/\b[a-z]{5}\b/g)||[])words.add(w);
- const meta=JSON.parse(metaText),dated=JSON.parse(datedText),historical=JSON.parse(historicalText),scheduled=[];
- for(const w of historical.words||[])if(/^[a-z]{5}$/i.test(w))words.add(w.toLowerCase());
  for(const [date,word] of Object.entries(dated)){if(date>=meta.wordle_date&&/^[A-Z]{5}$/i.test(word)){words.add(word.toLowerCase());scheduled.push({date,word:word.toLowerCase()});}}
- return {words:[...words],date:meta.wordle_date,scheduled,historicalCount:(historical.words||[]).length};
+ const historicalWords=[...new Set((historical.words||[]).filter(w=>/^[a-z]{5}$/i.test(w)).map(w=>w.toLowerCase()))];
+ return {words:[...words],date:meta.wordle_date,scheduled,historicalWords,historicalCount:historicalWords.length};
 }
 const [guessWords,answerBook]=await Promise.all([loadList(URLS.guesses),loadAnswerBook()]);
 const answerWords=answerBook.words;
 const answerSet=new Set(answerWords);
+const historicalSet=new Set(answerBook.historicalWords||[]);
 function record(word){
  const chars=new Uint8Array(5);let mask=0;
  for(let i=0;i<5;i++){chars[i]=word.charCodeAt(i)-97;mask|=1<<chars[i];}
  const positions=new Uint8Array(26);for(let i=0;i<5;i++)positions[chars[i]]|=1<<i;
- return {word,chars,mask,positions,answer:answerSet.has(word)};
+ return {word,chars,mask,positions,answer:answerSet.has(word),historical:historicalSet.has(word)};
 }
 const dictionary=guessWords.map(record),answers=answerWords.map(record);
 const byWord=new Map(dictionary.concat(answers).map(x=>[x.word,x]));
@@ -220,7 +221,7 @@ function evalOne(guess,pool){
  for(const n of buckets)if(n){const p=n/pool.length;entropy-=p*Math.log2(p);expected+=n*n/pool.length;}
  const candidate=pool.some(a=>a.word===guess.word);
  const adaptive=pool.length<=10?{entropyWeight:42,expectedWeight:1.15,worstWeight:0.8}:pool.length<=40?{entropyWeight:70,expectedWeight:0.75,worstWeight:0.45}:CFG;
- return {word:guess.word,entropy,worst,expectedRemaining:expected,candidate,efficiency:guess.answer?1:0,duplicateLetters:new Set(guess.word).size<5,points:entropy*adaptive.entropyWeight-expected*adaptive.expectedWeight-worst*adaptive.worstWeight+(candidate?CFG.candidateBonus:0)};
+ return {word:guess.word,entropy,worst,expectedRemaining:expected,candidate,efficiency:guess.historical?1:0,duplicateLetters:new Set(guess.word).size<5,points:entropy*adaptive.entropyWeight-expected*adaptive.expectedWeight-worst*adaptive.worstWeight+(candidate?CFG.candidateBonus:0)};
 }
 async function evalSliced(guesses,pool,rows=[]){
  const out=[];let i=0;
@@ -247,7 +248,7 @@ function rankGuesses(pool,rows){
  return new Promise((resolve,reject)=>{
   const timeout=setTimeout(()=>{pending.delete(id);reject(Error("Search exceeded its time limit; no guess was submitted."));},CFG.searchTimeMs+5000);
   pending.set(id,{resolve,reject,timeout,parts,remaining:parts,results:[],turnsLeft:6-rows.length});
-  for(let i=0;i<parts;i++)workers[i].postMessage({type:"rank",id,part:i,guesses:shards[i],pool:pool.map(w=>Array.from(w.chars)),candidateKeys:new Set(pool.map(w=>w.word)),weights:{entropyWeight:CFG.entropyWeight,expectedWeight:CFG.expectedWeight,worstWeight:CFG.worstWeight,candidateBonus:CFG.candidateBonus},turnsLeft:6-rows.length,answerKeys:new Set(answerWords),legalGuesses:options.map(w=>Array.from(w.chars)),hardMode,searchDepth:CFG.searchDepth,timeBudgetMs:CFG.searchTimeMs,searchRootTopK:CFG.searchRootTopK,exactCandidateLimit:CFG.exactCandidateLimit,strategy:CFG.strategy,averageWeight:CFG.averageWeight,worstWeighting:CFG.worstWeighting});
+  for(let i=0;i<parts;i++)workers[i].postMessage({type:"rank",id,part:i,guesses:shards[i],pool:pool.map(w=>Array.from(w.chars)),candidateKeys:new Set(pool.map(w=>w.word)),weights:{entropyWeight:CFG.entropyWeight,expectedWeight:CFG.expectedWeight,worstWeight:CFG.worstWeight,candidateBonus:CFG.candidateBonus},turnsLeft:6-rows.length,answerKeys:historicalSet,legalGuesses:options.map(w=>Array.from(w.chars)),hardMode,searchDepth:CFG.searchDepth,timeBudgetMs:CFG.searchTimeMs,searchRootTopK:CFG.searchRootTopK,exactCandidateLimit:CFG.exactCandidateLimit,strategy:CFG.strategy,averageWeight:CFG.averageWeight,worstWeighting:CFG.worstWeighting});
  });
 }
 function strategyCoach(){
