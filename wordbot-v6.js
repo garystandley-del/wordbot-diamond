@@ -25,8 +25,8 @@ async function loadList(url){
 async function loadAnswerBook(){
  const fetchText=async url=>{const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error("Answer-book HTTP "+r.status+" at "+url);return r.text();};
  const [pastText,currentText,priorText,metaText,datedText]=await Promise.all([URLS.past,URLS.current,URLS.prior,URLS.meta,URLS.dated].map(fetchText));
- const words=new Set((pastText.match(/\\b[a-z]{5}\\b/gi)||[]).map(x=>x.toLowerCase()));
- for(const text of [currentText,priorText])for(const w of text.toLowerCase().match(/\\b[a-z]{5}\\b/g)||[])words.add(w);
+ const words=new Set((pastText.match(/\b[a-z]{5}\b/gi)||[]).map(x=>x.toLowerCase()));
+ for(const text of [currentText,priorText])for(const w of text.toLowerCase().match(/\b[a-z]{5}\b/g)||[])words.add(w);
  const meta=JSON.parse(metaText),dated=JSON.parse(datedText),scheduled=[];
  for(const [date,word] of Object.entries(dated)){if(date>=meta.wordle_date&&/^[A-Z]{5}$/i.test(word)){words.add(word.toLowerCase());scheduled.push({date,word:word.toLowerCase()});}}
  return {words:[...words],date:meta.wordle_date,scheduled};
