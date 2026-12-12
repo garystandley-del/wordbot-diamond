@@ -394,6 +394,58 @@ async function benchmark(options={}){
   return result;
  }finally{CFG.searchDepth=originalDepth;busy=false;}
 }
+
+async function benchmarkSpeed(options={}){
+ if(busy)throw Error("Wait for current action to finish.");
+ busy=true;
+ const durationMs=Math.max(1000,Math.min(60000,Number(options.durationMs)||30000));
+ const started=performance.now(),deadline=started+durationMs;
+ let games=0,totalGuesses=0,wins=0,answerIndex=0;
+ const distribution=Array(7).fill(0);
+ const poolScratch=[];
+ try{
+  // Benchmark the fast, one-ply scoring pipeline used by WordBot.
+  // Recursive lookahead is deliberately disabled so this measures raw
+  // complete-game throughput, not the separate 5-second search budget.
+  while(performance.now()<deadline){
+   const target=answers[answerIndex++%answers.length];
+   let rows=[],pool=answers.slice(),solvedAt=0;
+   for(let turn=1;turn<=6;turn++){
+    let guess;
+    if(turn===1)guess=byWord.get(CFG.opening);
+    else{
+     const ranked=[];
+     const used=new Set(rows.map(r=>r.word));
+     let options=dictionary.filter(w=>!used.has(w.word));
+     if(pool.length<=candidateThreshold(rows))options=options.filter(w=>pool.some(a=>a.word===w.word));
+     for(const g of options)ranked.push(evalOne(g,pool));
+     ranked.sort((a,b)=>b.points-a.points);
+     guess=byWord.get(ranked[0]?.word);
+    }
+    if(!guess)break;
+    totalGuesses++;
+    const code=scoreCode(guess,target);
+    if(code===242){solvedAt=turn;break;}
+    rows.push({word:guess.word,code,pattern:decode(code)});
+    pool=pool.filter(a=>matches(a,rows));
+    if(!pool.length)break;
+   }
+   games++;
+   if(solvedAt){wins++;distribution[solvedAt]++;}
+   else distribution[0]++;
+   if((games&3)===0){
+    setStatus("30-second speed test · "+games+" games · "+((performance.now()-started)/1000).toFixed(1)+"s");
+    await new Promise(resolve=>setTimeout(resolve,0));
+   }
+  }
+  const elapsedMs=performance.now()-started;
+  const result={mode:"one-ply full-game simulation",durationMs:Math.round(elapsedMs),games,totalGuesses,gamesPerSecond:games/(elapsedMs/1000),averageGuessesPerGame:wins?totalGuesses/games:0,winRate:wins/games*100,distribution,answerDataset:answers.length};
+  console.log("WordBot 30-second speed benchmark",result);
+  setStatus("Speed test complete · "+result.gamesPerSecond.toFixed(1)+" games/sec");
+  return result;
+ }finally{busy=false;}
+}
+
 function selfTest(){
  const assert=(condition,message)=>{if(!condition)throw Error(message);};
  const tests=[],check=(name,fn)=>{try{fn();tests.push({test:name,pass:true});}catch(e){tests.push({test:name,pass:false,error:e.message});}};
@@ -443,7 +495,7 @@ createWorker();
 observer=new MutationObserver(()=>{clearTimeout(scanTimer);scanTimer=setTimeout(()=>{if(!busy&&!destroyed)syncBoard().catch(e=>setStatus(e.message));},350);});
 observer.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});
 window.WordBot={
- version:VERSION,config:CFG,decisionLog,get searchWorkers(){return workers.length;},answerBook:{date:answerBook.date,count:answerWords.length,scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,selfTest,pressKey,typeWord,
+ version:VERSION,config:CFG,decisionLog,get searchWorkers(){return workers.length;},answerBook:{date:answerBook.date,count:answerWords.length,scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,benchmarkSpeed,selfTest,pressKey,typeWord,
  score:(g,a)=>decode(scoreCode(byWord.get(g),byWord.get(a))),
  get candidates(){return candidates.map(x=>x.word);},get history(){return history.map(x=>({...x}));},
  get rankings(){return rankings.map(x=>({...x}));},get decisionHistory(){return decisionLog.map(x=>({...x}));},get hardMode(){return hardMode;},
