@@ -250,6 +250,17 @@ function readBoard(){
  return rows;
 }
 function setStatus(s){const n=hud?.querySelector("#wb-status");if(n)n.textContent=s;}
+function renderBenchmark(result){
+ const n=hud?.querySelector("#wb-accuracy");if(!n)return;
+ if(!result){n.innerHTML='<span class="muted">No full accuracy test yet. Run the test to check every downloaded answer.</span>';return;}
+ const dist=result.upgraded?.distribution||result.distribution||[];
+ const total=result.upgraded?.answerCount||result.games||result.answerCount||0;
+ const wins=result.upgraded?.solved??result.wins??0;
+ const rate=result.upgraded?.winRate??result.winRate??0;
+ const avg=result.upgraded?.average??result.averageGuessesPerGame;
+ const rows=dist.map((count,i)=>i===0?'<div class="accuracy-row"><span>Not solved</span><b>'+count+' ('+(total?count/total*100:0).toFixed(1)+'%)</b></div>':count?'<div class="accuracy-row"><span>'+i+' guesses</span><b>'+count+' ('+(total?count/total*100:0).toFixed(1)+'%)</b></div>':'').join('');
+ n.innerHTML='<div class="accuracy-head"><b>'+rate.toFixed(2)+'% solved</b><span>'+wins+'/'+total+' wins</span></div><div class="accuracy-bar"><i style="width:'+Math.max(0,Math.min(100,rate))+'%"></i></div><div class="accuracy-row"><span>Average guesses (wins)</span><b>'+(Number.isFinite(avg)?avg.toFixed(3):'—')+'</b></div>'+rows+'<div class="muted" style="margin-top:5px">Dataset: '+(result.datasetCount||total)+' downloaded answers · '+(result.elapsedMs/1000).toFixed(1)+'s · '+(result.saved?'saved locally':'not saved')+'</div>';
+}
 function setNext(s){const n=hud?.querySelector("#wb-next");if(n)n.textContent=(s||"—").toUpperCase();}
 function renderRankings(rows){
  const n=hud?.querySelector("#wb-rankings");if(!n)return;
@@ -376,21 +387,23 @@ async function benchmark(options={}){
    }
    if(solvedAt){distribution[solvedAt]++;total+=solvedAt;solved++;}
    else{distribution[0]++;failures.push(target.word);}
-   if(i%10===0){setStatus(label+" benchmark "+(i+1)+"/"+limit);await sleep(0);}
+   if(i%10===0){setStatus(label+" benchmark "+(i+1)+"/"+limit+" · "+(solved/Math.max(1,i+1)*100).toFixed(1)+"% solved so far");await sleep(0);}
   }
   return {label,depth,answerCount:limit,distribution,average:solved?total/solved:0,winRate:solved/limit*100,solved,losses:limit-solved,failures};
  }
  try{
   const baseline=await runPass("v6.5 baseline",1);
   const upgraded=await runPass("v7.0",originalDepth);
-  const result={version:VERSION,datasetCount:answers.length,official2315Dataset:answers.length===2315,elapsedMs:Math.round(performance.now()-started),baseline,upgraded,deltaAverage:upgraded.average-baseline.average,deltaWinRate:upgraded.winRate-baseline.winRate};
+  const result={version:VERSION,datasetCount:answers.length,official2315Dataset:answers.length===2315,elapsedMs:Math.round(performance.now()-started),baseline,upgraded,deltaAverage:upgraded.average-baseline.average,deltaWinRate:upgraded.winRate-baseline.winRate,completedAt:new Date().toISOString()};
+  try{localStorage.setItem("wordbot-diamond-full-accuracy-v1",JSON.stringify(result));result.saved=true;}catch(e){result.saved=false;result.storageError=e.message;}
+  renderBenchmark(result);
   console.table([
    {version:"v6.5 baseline",average:baseline.average,winRate:baseline.winRate,worst:Math.max(...baseline.distribution.map((n,i)=>n?i:0)),losses:baseline.losses},
    {version:"v7.0",average:upgraded.average,winRate:upgraded.winRate,worst:Math.max(...upgraded.distribution.map((n,i)=>n?i:0)),losses:upgraded.losses}
   ]);
   console.log("WordBot Diamond v7.0 comparative benchmark",result);
   if(answers.length!==2315)console.warn("Answer archive has "+answers.length+" entries, not 2,315; results are not a verified full official-list benchmark.");
-  setStatus("Comparison complete · v6.5 "+baseline.average.toFixed(3)+" vs v7.0 "+upgraded.average.toFixed(3));
+  setStatus("Full test complete · v7.0 "+upgraded.winRate.toFixed(2)+"% solved · "+upgraded.average.toFixed(3)+" guesses average");
   return result;
  }finally{CFG.searchDepth=originalDepth;busy=false;}
 }
@@ -475,7 +488,10 @@ style.textContent=[
 "#wordbot-v6 .next{font-size:26px;color:#5bd1ff;font-weight:900;padding:8px 0;letter-spacing:3px}",
 "#wordbot-v6 .list{max-height:115px;overflow:auto;display:none;background:#0b101a;padding:7px;border-radius:7px;word-break:break-word}",
 "#wordbot-v6 .rank{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #29374b;padding:5px 0;font-size:11px}",
-"#wordbot-v6 label{display:flex;gap:7px;align-items:center}#wordbot-v6 #wb-status{overflow-wrap:anywhere}"
+"#wordbot-v6 label{display:flex;gap:7px;align-items:center}#wordbot-v6 #wb-status{overflow-wrap:anywhere}",
+"#wordbot-v6 .accuracy{margin-top:10px;padding:9px;background:#0b101a;border:1px solid #29374b;border-radius:8px}",
+"#wordbot-v6 .accuracy-head,.accuracy-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:11px}",
+"#wordbot-v6 .accuracy-head b{font-size:16px;color:#65e6a2}#wordbot-v6 .accuracy-bar{height:7px;background:#29374b;border-radius:9px;overflow:hidden;margin:5px 0}#wordbot-v6 .accuracy-bar i{display:block;height:100%;background:#35c98b}"
 ].join("");document.head.appendChild(style);
 const hud=document.createElement("section");hud.id="wordbot-v6";
 hud.innerHTML=[
@@ -484,14 +500,15 @@ hud.innerHTML=[
 '<button id="wb-expand">Show candidates</button><div class="list" id="wb-candidates"></div>',
 '<div class="muted" style="margin-top:10px">NEXT GUESS</div><div class="next" id="wb-next">SALET</div>',
 '<div class="muted" id="wb-status">Loading dictionaries…</div>',
-'<div style="margin-top:8px"><button class="primary" id="wb-step">Step</button><button id="wb-auto">Auto-Solve</button><button id="wb-bench">Benchmark</button></div>',
+'<div style="margin-top:8px"><button class="primary" id="wb-step">Step</button><button id="wb-auto">Auto-Solve</button></div>',
+'<div class="accuracy"><b>FULL ANSWER-SET ACCURACY</b><div id="wb-accuracy" style="margin-top:6px"></div><button class="primary" id="wb-bench">Test all downloaded answers</button></div>',
 '<label style="margin-top:8px"><input type="checkbox" id="wb-hard"> Hard Mode</label>',
 '<label style="margin-top:6px"><input type="checkbox" id="wb-paced"> Verify every key (2-frame pacing)</label>',
 '<div style="font-weight:800;margin-top:12px">Top guesses</div><div id="wb-rankings"></div><button id="wb-tests">Run regression tests</button></main>'
 ].join("");document.body.appendChild(hud);
 hud.querySelector("#wb-expand").onclick=()=>{const x=hud.querySelector("#wb-candidates");x.style.display=x.style.display==="block"?"none":"block";};
 hud.querySelector("#wb-step").onclick=step;hud.querySelector("#wb-auto").onclick=autoSolve;
-hud.querySelector("#wb-bench").onclick=()=>benchmark().catch(e=>setStatus(e.message));
+hud.querySelector("#wb-bench").onclick=()=>benchmark({limit:answers.length}).catch(e=>setStatus(e.message));
 hud.querySelector("#wb-tests").onclick=selfTest;
 hud.querySelector("#wb-hard").onchange=e=>{hardMode=e.target.checked;suggest().then(setNext).catch(x=>setStatus(x.message));};
 hud.querySelector("#wb-paced").checked=true;hud.querySelector("#wb-paced").onchange=e=>{e.target.checked=true;setStatus("Every key is verified before the next is sent");};
@@ -507,7 +524,7 @@ observer.observe(document.body,{subtree:true,childList:true,attributes:true,char
 window.WordBot={
  version:VERSION,config:CFG,decisionLog,
  get lastBenchmark(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-last-benchmark-v1")||"null");}catch(e){return null;}},
- get benchmarkHistory(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-benchmark-history-v1")||"[]");}catch(e){return []; }},get searchWorkers(){return workers.length;},answerBook:{date:answerBook.date,count:answerWords.length,scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,benchmarkSpeed,selfTest,pressKey,typeWord,
+ get benchmarkHistory(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-benchmark-history-v1")||"[]");}catch(e){return []; }},get fullAccuracy(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null");}catch(e){return null;}},get searchWorkers(){return workers.length;},answerBook:{date:answerBook.date,count:answerWords.length,scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,benchmarkSpeed,selfTest,pressKey,typeWord,
  score:(g,a)=>decode(scoreCode(byWord.get(g),byWord.get(a))),
  get candidates(){return candidates.map(x=>x.word);},get history(){return history.map(x=>({...x}));},
  get rankings(){return rankings.map(x=>({...x}));},get decisionHistory(){return decisionLog.map(x=>({...x}));},get hardMode(){return hardMode;},
@@ -522,6 +539,7 @@ window.WordBot={
  }
 };
 render();
+try{renderBenchmark(JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null"));}catch(e){renderBenchmark(null);}
 syncBoard().then(()=>{setStatus("v7.0 ready · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v7.0 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkSpeed({durationMs:49000}), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
  if(!localStorage.getItem("wordbot-diamond-auto49-started-v1")){
   localStorage.setItem("wordbot-diamond-auto49-started-v1","1");
