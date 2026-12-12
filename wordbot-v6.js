@@ -138,7 +138,8 @@ function rankGuesses(pool,rows){
  let options=hardMode?dictionary.filter(w=>matchesHardMode(w,rows)):dictionary;
  const used=new Set(rows.map(r=>r.word));options=options.filter(w=>!used.has(w.word));
  if(pool.length<=CFG.candidateOnlyAt)options=options.filter(w=>pool.some(a=>a.word===w.word));
- if(!options.length)return Promise.resolve([]);\n if(!worker)return evalSliced(options,pool);
+ if(!options.length)return Promise.resolve([]);
+ if(!worker)return evalSliced(options,pool);
  const id=++jobId,candidatesSet=new Set(pool.map(w=>Array.from(w.chars).join(",")));
  return new Promise((resolve,reject)=>{
   const timeout=setTimeout(()=>{pending.delete(id);reject(Error("Worker timed out; unsafe synchronous fallback disabled."));},45000);
