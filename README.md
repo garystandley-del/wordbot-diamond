@@ -1,4 +1,4 @@
-# WordBot Diamond v7.0
+# WordBot Diamond v8.6 beta
 
 NYT Wordle browser-console helper. The primary build is [wordbot-v6.js](./wordbot-v6.js) (the filename is retained for compatibility).
 
@@ -8,7 +8,7 @@ NYT Wordle browser-console helper. The primary build is [wordbot-v6.js](./wordbo
 3. Paste the complete contents of wordbot-v6.js.
 4. Wait for the public word lists to load.
 
-## v7.0 upgrades
+## v8.6 beta upgrades
 - Decision transparency: top 10 ranked guesses with entropy, expected remaining candidates, worst-case partition size, score, and lookahead estimates when available.
 - Decision history: inspect WordBot.decisionHistory to see the selected guess, candidate count, strategy, search depth, and ranked alternatives.
 - Time-budgeted multi-ply search: iterative deepening continues to the deepest completed ply within a 5-second per-worker budget (default maximum depth is capped internally for safety).
@@ -18,8 +18,8 @@ NYT Wordle browser-console helper. The primary build is [wordbot-v6.js](./wordbo
 - Adaptive search guard: recursive lookahead is only attempted below exactCandidateLimit; otherwise the solver uses the fast one-ply score.
 - 49-second speed test: automatically runs once on first load per browser profile, measuring full simulated games per second with the one-ply pipeline.
 - Persistent benchmark history: saves the latest result and up to 20 recent results in that browser's localStorage. Results are local to each browser/device and are not uploaded or shared between users.
-- Full answer-set accuracy panel: the “Test all downloaded answers” button evaluates both the v6.5 baseline and v7.0 strategy against every answer in the downloaded archive. The panel displays v7.0 solve percentage, wins, average guesses, and the percentage/count solved in each guess; the completed comparison is saved locally and restored on reload.
-- Comparative benchmark: runs the v6.5 one-ply baseline and v7.0 configured search against the loaded answer archive, reporting average, win rate, distribution, worst solved turn, losses, and elapsed time.
+- Full answer-set accuracy panel: the “Test all downloaded answers” button evaluates both the previous baseline and v8.6 beta strategy against every answer in the downloaded archive. The panel displays v8.6 beta solve percentage, wins, average guesses, and the percentage/count solved in each guess; the completed comparison is saved locally and restored on reload.
+- Comparative benchmark: runs the v6.5 one-ply baseline and v8.6 beta configured search against the loaded answer archive, reporting average, win rate, distribution, worst solved turn, losses, and elapsed time.
 - Duplicate-aware Wordle feedback, candidate filtering, hard-mode checks, dynamic endgame candidate threshold, and verified key-by-key typing are preserved.
 - The opening remains configurable through CFG.opening (default: SALET).
 
@@ -27,10 +27,10 @@ NYT Wordle browser-console helper. The primary build is [wordbot-v6.js](./wordbo
 - WordBot.suggest()
 - WordBot.step()
 - WordBot.autoSolve()
-- WordBot.benchmark() — compares v6.5 baseline with v7.0 across the loaded answer archive
+- WordBot.benchmark() — compares previous baseline with v8.6 beta across the loaded answer archive
 - WordBot.fullAccuracy — most recently saved full accuracy comparison
 - WordBot.benchmark({ limit: 100 }) — run the comparison on the first 100 answers
-- WordBot.benchmark() — compares v6.5 baseline with v7.0
+- WordBot.benchmark() — compares previous baseline with v8.6 beta
 - WordBot.benchmarkSpeed({ durationMs: 49000 }) — measures complete-game throughput
 - WordBot.lastBenchmark — latest locally saved speed result
 - WordBot.benchmarkHistory — up to 20 locally saved speed results
@@ -53,7 +53,7 @@ Edit the CFG object near the top of the script:
 - averageWeight and worstWeighting: blended strategy weights
 
 ## Verification status and limitations
-- The v7.0 JavaScript source passed a syntax parse check after the GitHub update.
+- The v8.6 beta JavaScript source passed a syntax parse check after the GitHub update.
 - Regression tests are included in WordBot.selfTest(), but have not been run in a live NYT session as part of this release.
 - The full answer-set benchmark must be started from the panel; it is not run automatically because configured lookahead can take a long time. The benchmark marks the dataset as a 2,315-answer set only when the loaded archive contains exactly 2,315 entries; otherwise it warns that the result is not a verified official-list benchmark.
 - The lookahead is a bounded finite-depth search over candidate-answer guesses in deeper plies. It is not a proof of globally optimal Wordle play, and it does not search every legal information-gathering word at every recursive node.
