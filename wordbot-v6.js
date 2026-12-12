@@ -556,24 +556,26 @@ async function benchmarkOpenings(options={}){
 
 async function calibrate(options={}){
  if(busy)throw Error("Wait for current action to finish.");busy=true;
- const samples=Math.max(10,Math.min(200,Number(options.samples)||40)),rowsToTest=[1,2,3,4],observations=[];
+ const samples=Math.max(10,Math.min(200,Number(options.samples)||40)),observations=[],probes=["salet","crane","trace","slate"];
  try{
   for(let i=0;i<samples;i++){
-   const target=answers[(i*97)%answers.length];let pool=answers.slice(),rows=[];
-   for(const turn of rowsToTest){
-    const opening=turn===1?byWord.get(CFG.opening):null;
-    if(turn===1&&opening){const code=scoreCode(opening,target);if(code!==242){rows.push({word:opening.word,code,pattern:decode(code)});pool=pool.filter(a=>matches(a,rows));}}
-    if(turn>1&&pool.length>1){
-     const ranked=pool.map(g=>evalOne(g,pool)).sort((a,b)=>b.points-a.points).slice(0,12);
-     for(const guess of ranked){const buckets=new Map();for(const answer of pool){const code=scoreCode(byWord.get(guess.word),answer);buckets.set(code,(buckets.get(code)||0)+1);}let expected=0,worst=0;for(const n of buckets.values()){expected+=n*n/pool.length;worst=Math.max(worst,n);}observations.push({predicted:guess.expectedRemaining,actual:expected,worst,score:guess.points,candidates:pool.length});}
+   const target=answers[(i*97)%answers.length];let pool=answers.slice();
+   for(const probe of probes){
+    if(pool.length<=1)break;
+    const guesses=pool.map(g=>evalOne(g,pool)).sort((a,b)=>b.points-a.points).slice(0,12);
+    for(const guess of guesses){
+     const g=byWord.get(guess.word),targetCode=scoreCode(g,target);
+     let realized=0;for(const answer of pool)if(scoreCode(g,answer)===targetCode)realized++;
+     observations.push({predicted:guess.expectedRemaining,realized,absoluteError:Math.abs(guess.expectedRemaining-realized),candidates:pool.length});
     }
-    if(turn>1&&pool.length>1){const ranked=evalOne(byWord.get(CFG.opening),pool);const code=scoreCode(byWord.get(CFG.opening),target);if(code!==242){rows.push({word:CFG.opening,code,pattern:decode(code)});pool=pool.filter(a=>matches(a,rows));}}
+    const p=byWord.get(probe);if(!p)continue;const code=scoreCode(p,target);if(code===242)break;
+    pool=pool.filter(a=>scoreCode(p,a)===code);
    }
    if(i%5===0){setStatus("Scoring calibration "+(i+1)+"/"+samples);await sleep(0);}
   }
  }finally{busy=false;}
- const mae=observations.length?observations.reduce((s,x)=>s+Math.abs(x.predicted-x.actual),0)/observations.length:0;
- const result={samples,observations:observations.length,meanAbsoluteError:mae,interpretation:"Compares predicted expected remaining candidates with exact feedback-partition results for sampled candidate states.",completedAt:new Date().toISOString()};
+ const mae=observations.length?observations.reduce((s,x)=>s+x.absoluteError,0)/observations.length:0;
+ const result={samples,observations:observations.length,meanAbsoluteError:mae,interpretation:"Mean absolute difference between predicted average remaining candidates and the realized bucket size for sampled target answers; lower is better, but this is a diagnostic rather than a guarantee of future game accuracy.",completedAt:new Date().toISOString()};
  console.log("WordBot scoring calibration",result);return result;
 }
 
