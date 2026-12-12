@@ -113,13 +113,32 @@ function createWorker(){
  try{workerURL=URL.createObjectURL(new Blob(["("+workerMain.toString()+")()"],{type:"text/javascript"}));worker=new Worker(workerURL);worker.onmessage=onWorkerMessage;worker.onerror=()=>setStatus("Worker error");}
  catch(e){worker=null;console.warn("Worker unavailable",e);}
 }
+function evalOne(guess,pool){
+ const buckets=new Uint32Array(243);let worst=0;
+ for(const answer of pool){const n=++buckets[scoreCode(guess,answer)];if(n>worst)worst=n;}
+ let entropy=0,expected=0;
+ for(const n of buckets)if(n){const p=n/pool.length;entropy-=p*Math.log2(p);expected+=n*n/pool.length;}
+ const candidate=pool.some(a=>a.word===guess.word);
+ return {word:guess.word,entropy,worst,expectedRemaining:expected,candidate,points:pool.length<=25?entropy*100-worst*.8-expected*.15+(candidate?.02:0):entropy*100+(candidate?.02:0)};
+}
+async function evalSliced(guesses,pool){
+ const out=[];let i=0;
+ while(i<guesses.length){
+  if(destroyed)throw Error("Search stopped.");
+  const start=performance.now();
+  while(i<guesses.length&&performance.now()-start<6)out.push(evalOne(guesses[i++],pool));
+  setStatus("RAF fallback search "+i+"/"+guesses.length);
+  await raf();
+ }
+ out.sort((a,b)=>b.points-a.points);return out.slice(0,12);
+}
 function rankGuesses(pool,rows){
  if(!pool.length)return Promise.resolve([]);
  if(pool.length===1)return Promise.resolve([{word:pool[0].word,entropy:0,worst:1,expectedRemaining:1,candidate:true,points:Infinity}]);
  let options=hardMode?dictionary.filter(w=>matchesHardMode(w,rows)):dictionary;
  const used=new Set(rows.map(r=>r.word));options=options.filter(w=>!used.has(w.word));
  if(pool.length<=CFG.candidateOnlyAt)options=options.filter(w=>pool.some(a=>a.word===w.word));
- if(!options.length||!worker)return Promise.resolve([]);
+ if(!options.length)return Promise.resolve([]);\n if(!worker)return evalSliced(options,pool);
  const id=++jobId,candidatesSet=new Set(pool.map(w=>Array.from(w.chars).join(",")));
  return new Promise((resolve,reject)=>{
   const timeout=setTimeout(()=>{pending.delete(id);reject(Error("Worker timed out; unsafe synchronous fallback disabled."));},45000);
