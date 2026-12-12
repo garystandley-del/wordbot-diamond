@@ -2,7 +2,7 @@
 "use strict";
 if (window.WordBot?.destroy) window.WordBot.destroy();
 
-const VERSION="8.2";
+const VERSION="8.3";
 const CFG={opening:"salet",candidateOnlyAt:0,lateCandidateOnlyAt:0,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,searchDepth:Infinity,searchTimeMs:5000,searchRootTopK:18,exactCandidateLimit:36,workerCount:2,strategy:"balanced",averageWeight:0.7,worstWeighting:0.3,openingBookEnabled:true,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
 const URLS={
  guesses:"https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt",
@@ -277,7 +277,7 @@ function diagnose(){
  const counts=Object.fromEntries(selectors.map(s=>[s,document.querySelectorAll(s).length]));
  const groups=selectors.map(selector=>({selector,count:document.querySelectorAll(selector).length,sample:[...document.querySelectorAll(selector)].slice(0,8).map(el=>({tag:el.tagName,text:(el.textContent||"").trim().slice(0,8),state:el.getAttribute("data-state"),status:el.getAttribute("data-status"),aria:el.getAttribute("aria-label"),class:String(el.className||"").slice(0,100),pattern:tilePattern(el)}))}));
  const rows=readBoard();const result={version:VERSION,site:{...SITE},url:location.href,counts,bodyText:(document.body.innerText||"").slice(0,500),groups,boardDetected:!!rows,rows:rows?.length??null};
- console.group("WordBot 8.2 diagnostics");console.log(result);console.groupEnd();return result;
+ console.group("WordBot 8.3 diagnostics");console.log(result);console.groupEnd();return result;
 }
 function readBoard(){
  const tiles=tileElements();if(!tiles||tiles.length!==30)return null;
@@ -383,11 +383,26 @@ async function typeWord(word,mode=CFG.typingMode){
   await waitFrames();pressKey("BACKSPACE");current=(activeRowLetters()||"").replace(/[^a-z]/g,"");
   if(current.length===5)throw Error("Could not clear the active row.");
  }
- let prefix="";
+ // Click all five on-screen letter keys synchronously in one JS task.
+ // Linkaiwu uses plain text buttons; NYT uses button[data-key].
+ const letterButtons=[];
  for(const ch of word){
-  prefix+=ch;
-  await verifiedKey(ch,prefix);
+  let button=null;
+  if(SITE.id==="linkaiwu-archive"){
+   button=[...document.querySelectorAll("button")].find(x=>
+    (x.textContent||"").trim().toUpperCase()===ch.toUpperCase()||
+    (x.getAttribute("aria-label")||"").trim().toUpperCase()===ch.toUpperCase()
+   );
+  }else if(SITE.id==="nyt"){
+   button=[...document.querySelectorAll("button[data-key]")].find(x=>
+    (x.getAttribute("data-key")||"").toLowerCase()===ch
+   );
+  }
+  if(!button)throw Error("Could not find on-screen key "+ch.toUpperCase()+" for "+SITE.label+".");
+  letterButtons.push(button);
  }
+ for(const button of letterButtons)button.click();
+ if(!await waitForPrefix(word))throw Error("The keyboard did not accept the full word "+word.toUpperCase()+". Enter was not sent.");
  if((activeRowLetters()||"").replace(/[^a-z]/g,"")!==word)throw Error("Typed row verification failed; Enter was not sent.");
  await waitFrames();pressKey("ENTER");
  await waitFrames();
@@ -553,7 +568,7 @@ style.textContent=[
 ].join("");document.head.appendChild(style);
 const hud=document.createElement("section");hud.id="wordbot-v6";
 hud.innerHTML=[
-'<header id="wb-drag"><span>💎 WORDBOT DIAMOND v8.2</span><span id="wb-close" style="cursor:pointer">×</span></header>',
+'<header id="wb-drag"><span>💎 WORDBOT DIAMOND v8.3</span><span id="wb-close" style="cursor:pointer">×</span></header>',
 '<main><div class="muted">Surviving answer candidates</div><div id="wb-count" style="font-size:22px;font-weight:850">—</div>',
 '<button id="wb-expand">Show candidates</button><div class="list" id="wb-candidates"></div>',
 '<div class="muted" style="margin-top:10px">NEXT GUESS</div><div class="next" id="wb-next">SALET</div>',
@@ -593,12 +608,12 @@ window.WordBot={
   destroyed=true;observer?.disconnect();clearTimeout(scanTimer);
   for(const j of pending.values()){clearTimeout(j.timeout);j.reject(Error("WordBot destroyed."));}pending.clear();
   workers.forEach(w=>w.terminate());workers=[];if(workerURL)URL.revokeObjectURL(workerURL);hud.remove();style.remove();delete window.WordBot;
-  console.log("WordBot Diamond v8.2 stopped.");
+  console.log("WordBot Diamond v8.3 stopped.");
  }
 };
 render();
 try{renderBenchmark(JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null"));}catch(e){renderBenchmark(null);}
-syncBoard().then(()=>{setStatus("v8.2 ready · "+SITE.label+(SITE.date?" · "+SITE.date:"")+" · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v8.2 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkSpeed({durationMs:49000}), .diagnose(), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
+syncBoard().then(()=>{setStatus("v8.3 ready · "+SITE.label+(SITE.date?" · "+SITE.date:"")+" · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v8.3 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkSpeed({durationMs:49000}), .diagnose(), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
 })
 .catch(e=>setStatus("Startup: "+e.message));
 })().catch(e=>console.error("WordBot Diamond v6.5 failed:",e));
