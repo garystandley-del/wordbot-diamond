@@ -3,7 +3,7 @@
 if (window.WordBot?.destroy) window.WordBot.destroy();
 
 const VERSION="6.1";
-const CFG={opening:"salet",candidateOnlyAt:6,typingMode:"raf-paced",waitMs:12000,luck:1e-6};
+const CFG={opening:"salet",candidateOnlyAt:6,typingMode:"raf-4frame",framesPerKey:4,waitMs:15000,luck:1e-6};
 const URLS={
  guesses:"https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt",
  past:"https://raw.githubusercontent.com/eithan/wordlelist/main/words.txt",
@@ -14,7 +14,7 @@ const URLS={
 };
 const P=[1,3,9,27,81],sleep=ms=>new Promise(r=>setTimeout(r,ms)),raf=()=>new Promise(r=>requestAnimationFrame(r));
 let destroyed=false,busy=false,hardMode=false,history=[],candidates=[],eliminatedMask=0;
-let observer=null,scanTimer=0,worker=null,workerURL=null,jobId=0,lastSignature="",rankings=[];
+let observer=null,scanTimer=0,worker=null,workerURL=null,jobId=0,lastSignature="",rankings=[],nextGuess=null;
 const pending=new Map();
 
 async function loadList(url){
@@ -171,7 +171,7 @@ function rankGuesses(pool,rows){
   worker.postMessage({type:"rank",id,guesses:options.map(w=>Array.from(w.chars)),pool:pool.map(w=>Array.from(w.chars)),candidates:candidatesSet,endgame:pool.length<=25});
  });
 }
-async function suggest(){
+async function calculateSuggestion(){
  if(!history.length)return CFG.opening;
  if(!candidates.length)throw Error("CONTRADICTION: zero answer candidates. Verify tile colours/list; no guess will be made.");
  if(candidates.length===1)return candidates[0].word;
@@ -179,6 +179,12 @@ async function suggest(){
  if(!rankings.length)throw Error("No legal unused guess remains.");
  const best=rankings[0].points,tied=rankings.filter(x=>Math.abs(x.points-best)<1e-6);
  return tied[Math.floor(Math.random()*tied.length)].word;
+}
+async function suggest(){
+ if(nextGuess)return nextGuess;
+ nextGuess=await calculateSuggestion();
+ setNext(nextGuess);
+ return nextGuess;
 }
 
 function readBoard(){
@@ -208,7 +214,7 @@ function render(){
 async function syncBoard(){
  const rows=readBoard();if(!rows)return false;
  const sig=JSON.stringify(rows);if(sig===lastSignature)return true;
- history=rows;lastSignature=sig;candidates=filterCandidates(rows);rankings=[];render();
+ history=rows;lastSignature=sig;candidates=filterCandidates(rows);rankings=[];nextGuess=null;render();
  if(rows.some(r=>r.pattern==="GGGGG")){setStatus("Solved! 🎉");return true;}
  if(!candidates.length){setStatus("CONTRADICTION: zero valid answers. Stopped safely.");return false;}
  if(rows.length>=6){setStatus("No guesses remaining.");return true;}
@@ -223,10 +229,15 @@ function pressKey(key){
 }
 async function typeWord(word,mode=CFG.typingMode){
  if(!/^[a-z]{5}$/.test(word))throw Error("Invalid five-letter guess.");
- // Pace every key on a separate animation frame; the old burst mode could drop
- // rapid consecutive clicks on the NYT virtual keyboard.
- for(const ch of word){await raf();pressKey(ch);}
- await raf();pressKey("ENTER");
+ // Four complete animation frames between key presses gives the NYT board
+ // time to process each virtual-key click before the next one arrives.
+ for(const ch of word){
+  for(let frame=0;frame<CFG.framesPerKey;frame++)await raf();
+  pressKey(ch);
+ }
+ for(let frame=0;frame<CFG.framesPerKey;frame++)await raf();
+ pressKey("ENTER");
+ for(let frame=0;frame<CFG.framesPerKey;frame++)await raf();
 }
 async function waitForBoardChange(before){
  const start=performance.now();
@@ -237,7 +248,7 @@ async function submitGuess(word){
  const before=JSON.stringify(readBoard()||[]);
  if(candidates.length<=CFG.candidateOnlyAt&&!candidates.some(x=>x.word===word))throw Error("SAFETY BLOCK: "+word.toUpperCase()+" is not a surviving answer.");
  if(history.some(r=>r.word===word))throw Error("SAFETY BLOCK: refusing repeated guess "+word.toUpperCase()+".");
- setStatus("Typing "+word.toUpperCase()+" · "+CFG.typingMode);
+ nextGuess=word;setNext(word);setStatus("Typing "+word.toUpperCase()+" · 4-frame keys");
  await typeWord(word);
  if(!await waitForBoardChange(before))throw Error("No board update detected. NYT may ignore synthetic clicks; enter the displayed guess manually.");
  lastSignature="";await syncBoard();
@@ -316,7 +327,7 @@ hud.innerHTML=[
 '<div class="muted" id="wb-status">Loading dictionaries…</div>',
 '<div style="margin-top:8px"><button class="primary" id="wb-step">Step</button><button id="wb-auto">Auto-Solve</button><button id="wb-bench">Benchmark</button></div>',
 '<label style="margin-top:8px"><input type="checkbox" id="wb-hard"> Hard Mode</label>',
-'<label style="margin-top:6px"><input type="checkbox" id="wb-paced"> One key per animation frame</label>',
+'<label style="margin-top:6px"><input type="checkbox" id="wb-paced"> Four animation frames between keys</label>',
 '<div style="font-weight:800;margin-top:12px">Top guesses</div><div id="wb-rankings"></div><button id="wb-tests">Run regression tests</button></main>'
 ].join("");document.body.appendChild(hud);
 hud.querySelector("#wb-expand").onclick=()=>{const x=hud.querySelector("#wb-candidates");x.style.display=x.style.display==="block"?"none":"block";};
@@ -324,7 +335,7 @@ hud.querySelector("#wb-step").onclick=step;hud.querySelector("#wb-auto").onclick
 hud.querySelector("#wb-bench").onclick=()=>benchmark().catch(e=>setStatus(e.message));
 hud.querySelector("#wb-tests").onclick=selfTest;
 hud.querySelector("#wb-hard").onchange=e=>{hardMode=e.target.checked;suggest().then(setNext).catch(x=>setStatus(x.message));};
-hud.querySelector("#wb-paced").checked=true;hud.querySelector("#wb-paced").onchange=e=>{CFG.typingMode="raf-paced";e.target.checked=true;setStatus("Safe typing: one key per animation frame");};
+hud.querySelector("#wb-paced").checked=true;hud.querySelector("#wb-paced").onchange=e=>{e.target.checked=true;setStatus("Typing uses four animation frames between keys");};
 hud.querySelector("#wb-close").onclick=()=>window.WordBot?.destroy();
 let drag=null;const header=hud.querySelector("#wb-drag");
 header.addEventListener("pointerdown",e=>{if(e.target.id==="wb-close")return;const r=hud.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};header.setPointerCapture(e.pointerId);});
@@ -340,8 +351,8 @@ window.WordBot={
  get candidates(){return candidates.map(x=>x.word);},get history(){return history.map(x=>({...x}));},
  get rankings(){return rankings.map(x=>({...x}));},get hardMode(){return hardMode;},
  set hardMode(v){hardMode=!!v;hud.querySelector("#wb-hard").checked=hardMode;},
- get typingMode(){return CFG.typingMode;},
- set typingMode(v){if(v!=="raf-paced")throw Error("v6.1 uses safe raf-paced typing.");CFG.typingMode=v;hud.querySelector("#wb-paced").checked=true;},
+ get typingMode(){return "raf-4frame";},
+ set typingMode(v){if(v!=="raf-4frame")throw Error("v6.2 uses four-frame typing.");CFG.typingMode=v;},
  destroy(){
   destroyed=true;observer?.disconnect();clearTimeout(scanTimer);
   for(const j of pending.values()){clearTimeout(j.timeout);j.reject(Error("WordBot destroyed."));}pending.clear();
@@ -350,6 +361,6 @@ window.WordBot={
  }
 };
 render();
-syncBoard().then(()=>{setStatus("v6 ready · "+candidates.length+" answers · "+(worker?"Worker search":"Worker unavailable"));console.log("%c💎 WORDBOT DIAMOND v6.1 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .selfTest(), .destroy()");})
+syncBoard().then(()=>{setStatus("v6 ready · "+candidates.length+" answers · "+(worker?"Worker search":"Worker unavailable"));console.log("%c💎 WORDBOT DIAMOND v6.2 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .selfTest(), .destroy()");})
 .catch(e=>setStatus("Startup: "+e.message));
-})().catch(e=>console.error("WordBot Diamond v6.1 failed:",e));
+})().catch(e=>console.error("WordBot Diamond v6.2 failed:",e));
