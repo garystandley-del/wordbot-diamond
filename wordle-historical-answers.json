@@ -1,0 +1,8914 @@
+{
+  "schema": "wordbot-historical-answers-v1",
+  "source": "https://github.com/SaltSaladd/WordleArchive",
+  "coverage": {
+    "from": "2021-06-19",
+    "through": "2026-05-05",
+    "datedPuzzles": 1782,
+    "uniqueAnswers": 1772
+  },
+  "entries": [
+    {
+      "date": "2021-06-19",
+      "word": "CIGAR"
+    },
+    {
+      "date": "2021-06-20",
+      "word": "REBUT"
+    },
+    {
+      "date": "2021-06-21",
+      "word": "SISSY"
+    },
+    {
+      "date": "2021-06-22",
+      "word": "HUMPH"
+    },
+    {
+      "date": "2021-06-23",
+      "word": "AWAKE"
+    },
+    {
+      "date": "2021-06-24",
+      "word": "BLUSH"
+    },
+    {
+      "date": "2021-06-25",
+      "word": "FOCAL"
+    },
+    {
+      "date": "2021-06-26",
+      "word": "EVADE"
+    },
+    {
+      "date": "2021-06-27",
+      "word": "NAVAL"
+    },
+    {
+      "date": "2021-06-28",
+      "word": "SERVE"
+    },
+    {
+      "date": "2021-06-29",
+      "word": "HEATH"
+    },
+    {
+      "date": "2021-06-30",
+      "word": "DWARF"
+    },
+    {
+      "date": "2021-07-01",
+      "word": "MODEL"
+    },
+    {
+      "date": "2021-07-02",
+      "word": "KARMA"
+    },
+    {
+      "date": "2021-07-03",
+      "word": "STINK"
+    },
+    {
+      "date": "2021-07-04",
+      "word": "GRADE"
+    },
+    {
+      "date": "2021-07-05",
+      "word": "QUIET"
+    },
+    {
+      "date": "2021-07-06",
+      "word": "BENCH"
+    },
+    {
+      "date": "2021-07-07",
+      "word": "ABATE"
+    },
+    {
+      "date": "2021-07-08",
+      "word": "FEIGN"
+    },
+    {
+      "date": "2021-07-09",
+      "word": "MAJOR"
+    },
+    {
+      "date": "2021-07-10",
+      "word": "DEATH"
+    },
+    {
+      "date": "2021-07-11",
+      "word": "FRESH"
+    },
+    {
+      "date": "2021-07-12",
+      "word": "CRUST"
+    },
+    {
+      "date": "2021-07-13",
+      "word": "STOOL"
+    },
+    {
+      "date": "2021-07-14",
+      "word": "COLON"
+    },
+    {
+      "date": "2021-07-15",
+      "word": "ABASE"
+    },
+    {
+      "date": "2021-07-16",
+      "word": "MARRY"
+    },
+    {
+      "date": "2021-07-17",
+      "word": "REACT"
+    },
+    {
+      "date": "2021-07-18",
+      "word": "BATTY"
+    },
+    {
+      "date": "2021-07-19",
+      "word": "PRIDE"
+    },
+    {
+      "date": "2021-07-20",
+      "word": "FLOSS"
+    },
+    {
+      "date": "2021-07-21",
+      "word": "HELIX"
+    },
+    {
+      "date": "2021-07-22",
+      "word": "CROAK"
+    },
+    {
+      "date": "2021-07-23",
+      "word": "STAFF"
+    },
+    {
+      "date": "2021-07-24",
+      "word": "PAPER"
+    },
+    {
+      "date": "2021-07-25",
+      "word": "UNFED"
+    },
+    {
+      "date": "2021-07-26",
+      "word": "WHELP"
+    },
+    {
+      "date": "2021-07-27",
+      "word": "TRAWL"
+    },
+    {
+      "date": "2021-07-28",
+      "word": "OUTDO"
+    },
+    {
+      "date": "2021-07-29",
+      "word": "ADOBE"
+    },
+    {
+      "date": "2021-07-30",
+      "word": "CRAZY"
+    },
+    {
+      "date": "2021-07-31",
+      "word": "SOWER"
+    },
+    {
+      "date": "2021-08-01",
+      "word": "REPAY"
+    },
+    {
+      "date": "2021-08-02",
+      "word": "DIGIT"
+    },
+    {
+      "date": "2021-08-03",
+      "word": "CRATE"
+    },
+    {
+      "date": "2021-08-04",
+      "word": "CLUCK"
+    },
+    {
+      "date": "2021-08-05",
+      "word": "SPIKE"
+    },
+    {
+      "date": "2021-08-06",
+      "word": "MIMIC"
+    },
+    {
+      "date": "2021-08-07",
+      "word": "POUND"
+    },
+    {
+      "date": "2021-08-08",
+      "word": "MAXIM"
+    },
+    {
+      "date": "2021-08-09",
+      "word": "LINEN"
+    },
+    {
+      "date": "2021-08-10",
+      "word": "UNMET"
+    },
+    {
+      "date": "2021-08-11",
+      "word": "FLESH"
+    },
+    {
+      "date": "2021-08-12",
+      "word": "BOOBY"
+    },
+    {
+      "date": "2021-08-13",
+      "word": "FORTH"
+    },
+    {
+      "date": "2021-08-14",
+      "word": "FIRST"
+    },
+    {
+      "date": "2021-08-15",
+      "word": "STAND"
+    },
+    {
+      "date": "2021-08-16",
+      "word": "BELLY"
+    },
+    {
+      "date": "2021-08-17",
+      "word": "IVORY"
+    },
+    {
+      "date": "2021-08-18",
+      "word": "SEEDY"
+    },
+    {
+      "date": "2021-08-19",
+      "word": "PRINT"
+    },
+    {
+      "date": "2021-08-20",
+      "word": "YEARN"
+    },
+    {
+      "date": "2021-08-21",
+      "word": "DRAIN"
+    },
+    {
+      "date": "2021-08-22",
+      "word": "BRIBE"
+    },
+    {
+      "date": "2021-08-23",
+      "word": "STOUT"
+    },
+    {
+      "date": "2021-08-24",
+      "word": "PANEL"
+    },
+    {
+      "date": "2021-08-25",
+      "word": "CRASS"
+    },
+    {
+      "date": "2021-08-26",
+      "word": "FLUME"
+    },
+    {
+      "date": "2021-08-27",
+      "word": "OFFAL"
+    },
+    {
+      "date": "2021-08-28",
+      "word": "AGREE"
+    },
+    {
+      "date": "2021-08-29",
+      "word": "ERROR"
+    },
+    {
+      "date": "2021-08-30",
+      "word": "SWIRL"
+    },
+    {
+      "date": "2021-08-31",
+      "word": "ARGUE"
+    },
+    {
+      "date": "2021-09-01",
+      "word": "BLEED"
+    },
+    {
+      "date": "2021-09-02",
+      "word": "DELTA"
+    },
+    {
+      "date": "2021-09-03",
+      "word": "FLICK"
+    },
+    {
+      "date": "2021-09-04",
+      "word": "TOTEM"
+    },
+    {
+      "date": "2021-09-05",
+      "word": "WOOER"
+    },
+    {
+      "date": "2021-09-06",
+      "word": "FRONT"
+    },
+    {
+      "date": "2021-09-07",
+      "word": "SHRUB"
+    },
+    {
+      "date": "2021-09-08",
+      "word": "PARRY"
+    },
+    {
+      "date": "2021-09-09",
+      "word": "BIOME"
+    },
+    {
+      "date": "2021-09-10",
+      "word": "LAPEL"
+    },
+    {
+      "date": "2021-09-11",
+      "word": "START"
+    },
+    {
+      "date": "2021-09-12",
+      "word": "GREET"
+    },
+    {
+      "date": "2021-09-13",
+      "word": "GONER"
+    },
+    {
+      "date": "2021-09-14",
+      "word": "GOLEM"
+    },
+    {
+      "date": "2021-09-15",
+      "word": "LUSTY"
+    },
+    {
+      "date": "2021-09-16",
+      "word": "LOOPY"
+    },
+    {
+      "date": "2021-09-17",
+      "word": "ROUND"
+    },
+    {
+      "date": "2021-09-18",
+      "word": "AUDIT"
+    },
+    {
+      "date": "2021-09-19",
+      "word": "LYING"
+    },
+    {
+      "date": "2021-09-20",
+      "word": "GAMMA"
+    },
+    {
+      "date": "2021-09-21",
+      "word": "LABOR"
+    },
+    {
+      "date": "2021-09-22",
+      "word": "ISLET"
+    },
+    {
+      "date": "2021-09-23",
+      "word": "CIVIC"
+    },
+    {
+      "date": "2021-09-24",
+      "word": "FORGE"
+    },
+    {
+      "date": "2021-09-25",
+      "word": "CORNY"
+    },
+    {
+      "date": "2021-09-26",
+      "word": "MOULT"
+    },
+    {
+      "date": "2021-09-27",
+      "word": "BASIC"
+    },
+    {
+      "date": "2021-09-28",
+      "word": "SALAD"
+    },
+    {
+      "date": "2021-09-29",
+      "word": "AGATE"
+    },
+    {
+      "date": "2021-09-30",
+      "word": "SPICY"
+    },
+    {
+      "date": "2021-10-01",
+      "word": "SPRAY"
+    },
+    {
+      "date": "2021-10-02",
+      "word": "ESSAY"
+    },
+    {
+      "date": "2021-10-03",
+      "word": "FJORD"
+    },
+    {
+      "date": "2021-10-04",
+      "word": "SPEND"
+    },
+    {
+      "date": "2021-10-05",
+      "word": "KEBAB"
+    },
+    {
+      "date": "2021-10-06",
+      "word": "GUILD"
+    },
+    {
+      "date": "2021-10-07",
+      "word": "ABACK"
+    },
+    {
+      "date": "2021-10-08",
+      "word": "MOTOR"
+    },
+    {
+      "date": "2021-10-09",
+      "word": "ALONE"
+    },
+    {
+      "date": "2021-10-10",
+      "word": "HATCH"
+    },
+    {
+      "date": "2021-10-11",
+      "word": "HYPER"
+    },
+    {
+      "date": "2021-10-12",
+      "word": "THUMB"
+    },
+    {
+      "date": "2021-10-13",
+      "word": "DOWRY"
+    },
+    {
+      "date": "2021-10-14",
+      "word": "OUGHT"
+    },
+    {
+      "date": "2021-10-15",
+      "word": "BELCH"
+    },
+    {
+      "date": "2021-10-16",
+      "word": "DUTCH"
+    },
+    {
+      "date": "2021-10-17",
+      "word": "PILOT"
+    },
+    {
+      "date": "2021-10-18",
+      "word": "TWEED"
+    },
+    {
+      "date": "2021-10-19",
+      "word": "COMET"
+    },
+    {
+      "date": "2021-10-20",
+      "word": "JAUNT"
+    },
+    {
+      "date": "2021-10-21",
+      "word": "ENEMA"
+    },
+    {
+      "date": "2021-10-22",
+      "word": "STEED"
+    },
+    {
+      "date": "2021-10-23",
+      "word": "ABYSS"
+    },
+    {
+      "date": "2021-10-24",
+      "word": "GROWL"
+    },
+    {
+      "date": "2021-10-25",
+      "word": "FLING"
+    },
+    {
+      "date": "2021-10-26",
+      "word": "DOZEN"
+    },
+    {
+      "date": "2021-10-27",
+      "word": "BOOZY"
+    },
+    {
+      "date": "2021-10-28",
+      "word": "ERODE"
+    },
+    {
+      "date": "2021-10-29",
+      "word": "WORLD"
+    },
+    {
+      "date": "2021-10-30",
+      "word": "GOUGE"
+    },
+    {
+      "date": "2021-10-31",
+      "word": "CLICK"
+    },
+    {
+      "date": "2021-11-01",
+      "word": "BRIAR"
+    },
+    {
+      "date": "2021-11-02",
+      "word": "GREAT"
+    },
+    {
+      "date": "2021-11-03",
+      "word": "ALTAR"
+    },
+    {
+      "date": "2021-11-04",
+      "word": "PULPY"
+    },
+    {
+      "date": "2021-11-05",
+      "word": "BLURT"
+    },
+    {
+      "date": "2021-11-06",
+      "word": "COAST"
+    },
+    {
+      "date": "2021-11-07",
+      "word": "DUCHY"
+    },
+    {
+      "date": "2021-11-08",
+      "word": "GROIN"
+    },
+    {
+      "date": "2021-11-09",
+      "word": "FIXER"
+    },
+    {
+      "date": "2021-11-10",
+      "word": "GROUP"
+    },
+    {
+      "date": "2021-11-11",
+      "word": "ROGUE"
+    },
+    {
+      "date": "2021-11-12",
+      "word": "BADLY"
+    },
+    {
+      "date": "2021-11-13",
+      "word": "SMART"
+    },
+    {
+      "date": "2021-11-14",
+      "word": "PITHY"
+    },
+    {
+      "date": "2021-11-15",
+      "word": "GAUDY"
+    },
+    {
+      "date": "2021-11-16",
+      "word": "CHILL"
+    },
+    {
+      "date": "2021-11-17",
+      "word": "HERON"
+    },
+    {
+      "date": "2021-11-18",
+      "word": "VODKA"
+    },
+    {
+      "date": "2021-11-19",
+      "word": "FINER"
+    },
+    {
+      "date": "2021-11-20",
+      "word": "SURER"
+    },
+    {
+      "date": "2021-11-21",
+      "word": "RADIO"
+    },
+    {
+      "date": "2021-11-22",
+      "word": "ROUGE"
+    },
+    {
+      "date": "2021-11-23",
+      "word": "PERCH"
+    },
+    {
+      "date": "2021-11-24",
+      "word": "RETCH"
+    },
+    {
+      "date": "2021-11-25",
+      "word": "WROTE"
+    },
+    {
+      "date": "2021-11-26",
+      "word": "CLOCK"
+    },
+    {
+      "date": "2021-11-27",
+      "word": "TILDE"
+    },
+    {
+      "date": "2021-11-28",
+      "word": "STORE"
+    },
+    {
+      "date": "2021-11-29",
+      "word": "PROVE"
+    },
+    {
+      "date": "2021-11-30",
+      "word": "BRING"
+    },
+    {
+      "date": "2021-12-01",
+      "word": "SOLVE"
+    },
+    {
+      "date": "2021-12-02",
+      "word": "CHEAT"
+    },
+    {
+      "date": "2021-12-03",
+      "word": "GRIME"
+    },
+    {
+      "date": "2021-12-04",
+      "word": "EXULT"
+    },
+    {
+      "date": "2021-12-05",
+      "word": "USHER"
+    },
+    {
+      "date": "2021-12-06",
+      "word": "EPOCH"
+    },
+    {
+      "date": "2021-12-07",
+      "word": "TRIAD"
+    },
+    {
+      "date": "2021-12-08",
+      "word": "BREAK"
+    },
+    {
+      "date": "2021-12-09",
+      "word": "RHINO"
+    },
+    {
+      "date": "2021-12-10",
+      "word": "VIRAL"
+    },
+    {
+      "date": "2021-12-11",
+      "word": "CONIC"
+    },
+    {
+      "date": "2021-12-12",
+      "word": "MASSE"
+    },
+    {
+      "date": "2021-12-13",
+      "word": "SONIC"
+    },
+    {
+      "date": "2021-12-14",
+      "word": "VITAL"
+    },
+    {
+      "date": "2021-12-15",
+      "word": "TRACE"
+    },
+    {
+      "date": "2021-12-16",
+      "word": "USING"
+    },
+    {
+      "date": "2021-12-17",
+      "word": "PEACH"
+    },
+    {
+      "date": "2021-12-18",
+      "word": "CHAMP"
+    },
+    {
+      "date": "2021-12-19",
+      "word": "BATON"
+    },
+    {
+      "date": "2021-12-20",
+      "word": "BRAKE"
+    },
+    {
+      "date": "2021-12-21",
+      "word": "PLUCK"
+    },
+    {
+      "date": "2021-12-22",
+      "word": "CRAZE"
+    },
+    {
+      "date": "2021-12-23",
+      "word": "GRIPE"
+    },
+    {
+      "date": "2021-12-24",
+      "word": "WEARY"
+    },
+    {
+      "date": "2021-12-25",
+      "word": "PICKY"
+    },
+    {
+      "date": "2021-12-26",
+      "word": "ACUTE"
+    },
+    {
+      "date": "2021-12-27",
+      "word": "FERRY"
+    },
+    {
+      "date": "2021-12-28",
+      "word": "ASIDE"
+    },
+    {
+      "date": "2021-12-29",
+      "word": "TAPIR"
+    },
+    {
+      "date": "2021-12-30",
+      "word": "TROLL"
+    },
+    {
+      "date": "2021-12-31",
+      "word": "UNIFY"
+    },
+    {
+      "date": "2022-01-01",
+      "word": "REBUS"
+    },
+    {
+      "date": "2022-01-02",
+      "word": "BOOST"
+    },
+    {
+      "date": "2022-01-03",
+      "word": "TRUSS"
+    },
+    {
+      "date": "2022-01-04",
+      "word": "SIEGE"
+    },
+    {
+      "date": "2022-01-05",
+      "word": "TIGER"
+    },
+    {
+      "date": "2022-01-06",
+      "word": "BANAL"
+    },
+    {
+      "date": "2022-01-07",
+      "word": "SLUMP"
+    },
+    {
+      "date": "2022-01-08",
+      "word": "CRANK"
+    },
+    {
+      "date": "2022-01-09",
+      "word": "GORGE"
+    },
+    {
+      "date": "2022-01-10",
+      "word": "QUERY"
+    },
+    {
+      "date": "2022-01-11",
+      "word": "DRINK"
+    },
+    {
+      "date": "2022-01-12",
+      "word": "FAVOR"
+    },
+    {
+      "date": "2022-01-13",
+      "word": "ABBEY"
+    },
+    {
+      "date": "2022-01-14",
+      "word": "TANGY"
+    },
+    {
+      "date": "2022-01-15",
+      "word": "PANIC"
+    },
+    {
+      "date": "2022-01-16",
+      "word": "SOLAR"
+    },
+    {
+      "date": "2022-01-17",
+      "word": "SHIRE"
+    },
+    {
+      "date": "2022-01-18",
+      "word": "PROXY"
+    },
+    {
+      "date": "2022-01-19",
+      "word": "POINT"
+    },
+    {
+      "date": "2022-01-20",
+      "word": "ROBOT"
+    },
+    {
+      "date": "2022-01-21",
+      "word": "PRICK"
+    },
+    {
+      "date": "2022-01-22",
+      "word": "WINCE"
+    },
+    {
+      "date": "2022-01-23",
+      "word": "CRIMP"
+    },
+    {
+      "date": "2022-01-24",
+      "word": "KNOLL"
+    },
+    {
+      "date": "2022-01-25",
+      "word": "SUGAR"
+    },
+    {
+      "date": "2022-01-26",
+      "word": "WHACK"
+    },
+    {
+      "date": "2022-01-27",
+      "word": "MOUNT"
+    },
+    {
+      "date": "2022-01-28",
+      "word": "PERKY"
+    },
+    {
+      "date": "2022-01-29",
+      "word": "COULD"
+    },
+    {
+      "date": "2022-01-30",
+      "word": "WRUNG"
+    },
+    {
+      "date": "2022-01-31",
+      "word": "LIGHT"
+    },
+    {
+      "date": "2022-02-01",
+      "word": "THOSE"
+    },
+    {
+      "date": "2022-02-02",
+      "word": "MOIST"
+    },
+    {
+      "date": "2022-02-03",
+      "word": "SHARD"
+    },
+    {
+      "date": "2022-02-04",
+      "word": "PLEAT"
+    },
+    {
+      "date": "2022-02-05",
+      "word": "ALOFT"
+    },
+    {
+      "date": "2022-02-06",
+      "word": "SKILL"
+    },
+    {
+      "date": "2022-02-07",
+      "word": "ELDER"
+    },
+    {
+      "date": "2022-02-08",
+      "word": "FRAME"
+    },
+    {
+      "date": "2022-02-09",
+      "word": "HUMOR"
+    },
+    {
+      "date": "2022-02-10",
+      "word": "PAUSE"
+    },
+    {
+      "date": "2022-02-11",
+      "word": "ULCER"
+    },
+    {
+      "date": "2022-02-12",
+      "word": "ULTRA"
+    },
+    {
+      "date": "2022-02-13",
+      "word": "ROBIN"
+    },
+    {
+      "date": "2022-02-14",
+      "word": "CYNIC"
+    },
+    {
+      "date": "2022-02-15",
+      "word": "AROMA"
+    },
+    {
+      "date": "2022-02-16",
+      "word": "CAULK"
+    },
+    {
+      "date": "2022-02-17",
+      "word": "SHAKE"
+    },
+    {
+      "date": "2022-02-18",
+      "word": "DODGE"
+    },
+    {
+      "date": "2022-02-19",
+      "word": "SWILL"
+    },
+    {
+      "date": "2022-02-20",
+      "word": "TACIT"
+    },
+    {
+      "date": "2022-02-21",
+      "word": "OTHER"
+    },
+    {
+      "date": "2022-02-22",
+      "word": "THORN"
+    },
+    {
+      "date": "2022-02-23",
+      "word": "TROVE"
+    },
+    {
+      "date": "2022-02-24",
+      "word": "BLOKE"
+    },
+    {
+      "date": "2022-02-25",
+      "word": "VIVID"
+    },
+    {
+      "date": "2022-02-26",
+      "word": "SPILL"
+    },
+    {
+      "date": "2022-02-27",
+      "word": "CHANT"
+    },
+    {
+      "date": "2022-02-28",
+      "word": "CHOKE"
+    },
+    {
+      "date": "2022-03-01",
+      "word": "RUPEE"
+    },
+    {
+      "date": "2022-03-02",
+      "word": "NASTY"
+    },
+    {
+      "date": "2022-03-03",
+      "word": "MOURN"
+    },
+    {
+      "date": "2022-03-04",
+      "word": "AHEAD"
+    },
+    {
+      "date": "2022-03-05",
+      "word": "BRINE"
+    },
+    {
+      "date": "2022-03-06",
+      "word": "CLOTH"
+    },
+    {
+      "date": "2022-03-07",
+      "word": "HOARD"
+    },
+    {
+      "date": "2022-03-08",
+      "word": "SWEET"
+    },
+    {
+      "date": "2022-03-09",
+      "word": "MONTH"
+    },
+    {
+      "date": "2022-03-10",
+      "word": "LAPSE"
+    },
+    {
+      "date": "2022-03-11",
+      "word": "WATCH"
+    },
+    {
+      "date": "2022-03-12",
+      "word": "TODAY"
+    },
+    {
+      "date": "2022-03-13",
+      "word": "FOCUS"
+    },
+    {
+      "date": "2022-03-14",
+      "word": "SMELT"
+    },
+    {
+      "date": "2022-03-15",
+      "word": "TEASE"
+    },
+    {
+      "date": "2022-03-16",
+      "word": "CATER"
+    },
+    {
+      "date": "2022-03-17",
+      "word": "MOVIE"
+    },
+    {
+      "date": "2022-03-18",
+      "word": "SAUTE"
+    },
+    {
+      "date": "2022-03-19",
+      "word": "ALLOW"
+    },
+    {
+      "date": "2022-03-20",
+      "word": "RENEW"
+    },
+    {
+      "date": "2022-03-21",
+      "word": "THEIR"
+    },
+    {
+      "date": "2022-03-22",
+      "word": "SLOSH"
+    },
+    {
+      "date": "2022-03-23",
+      "word": "PURGE"
+    },
+    {
+      "date": "2022-03-24",
+      "word": "CHEST"
+    },
+    {
+      "date": "2022-03-25",
+      "word": "DEPOT"
+    },
+    {
+      "date": "2022-03-26",
+      "word": "EPOXY"
+    },
+    {
+      "date": "2022-03-27",
+      "word": "NYMPH"
+    },
+    {
+      "date": "2022-03-28",
+      "word": "FOUND"
+    },
+    {
+      "date": "2022-03-29",
+      "word": "SHALL"
+    },
+    {
+      "date": "2022-03-30",
+      "word": "STOVE"
+    },
+    {
+      "date": "2022-03-31",
+      "word": "LOWLY"
+    },
+    {
+      "date": "2022-04-01",
+      "word": "SNOUT"
+    },
+    {
+      "date": "2022-04-02",
+      "word": "TROPE"
+    },
+    {
+      "date": "2022-04-03",
+      "word": "FEWER"
+    },
+    {
+      "date": "2022-04-04",
+      "word": "SHAWL"
+    },
+    {
+      "date": "2022-04-05",
+      "word": "NATAL"
+    },
+    {
+      "date": "2022-04-06",
+      "word": "COMMA"
+    },
+    {
+      "date": "2022-04-07",
+      "word": "FORAY"
+    },
+    {
+      "date": "2022-04-08",
+      "word": "SCARE"
+    },
+    {
+      "date": "2022-04-09",
+      "word": "STAIR"
+    },
+    {
+      "date": "2022-04-10",
+      "word": "BLACK"
+    },
+    {
+      "date": "2022-04-11",
+      "word": "SQUAD"
+    },
+    {
+      "date": "2022-04-12",
+      "word": "ROYAL"
+    },
+    {
+      "date": "2022-04-13",
+      "word": "CHUNK"
+    },
+    {
+      "date": "2022-04-14",
+      "word": "MINCE"
+    },
+    {
+      "date": "2022-04-15",
+      "word": "SHAME"
+    },
+    {
+      "date": "2022-04-16",
+      "word": "CHEEK"
+    },
+    {
+      "date": "2022-04-17",
+      "word": "AMPLE"
+    },
+    {
+      "date": "2022-04-18",
+      "word": "FLAIR"
+    },
+    {
+      "date": "2022-04-19",
+      "word": "FOYER"
+    },
+    {
+      "date": "2022-04-20",
+      "word": "CARGO"
+    },
+    {
+      "date": "2022-04-21",
+      "word": "OXIDE"
+    },
+    {
+      "date": "2022-04-22",
+      "word": "PLANT"
+    },
+    {
+      "date": "2022-04-23",
+      "word": "OLIVE"
+    },
+    {
+      "date": "2022-04-24",
+      "word": "INERT"
+    },
+    {
+      "date": "2022-04-25",
+      "word": "ASKEW"
+    },
+    {
+      "date": "2022-04-26",
+      "word": "HEIST"
+    },
+    {
+      "date": "2022-04-27",
+      "word": "SHOWN"
+    },
+    {
+      "date": "2022-04-28",
+      "word": "ZESTY"
+    },
+    {
+      "date": "2022-04-29",
+      "word": "TRASH"
+    },
+    {
+      "date": "2022-04-30",
+      "word": "LARVA"
+    },
+    {
+      "date": "2022-05-01",
+      "word": "FORGO"
+    },
+    {
+      "date": "2022-05-02",
+      "word": "STORY"
+    },
+    {
+      "date": "2022-05-03",
+      "word": "HAIRY"
+    },
+    {
+      "date": "2022-05-04",
+      "word": "TRAIN"
+    },
+    {
+      "date": "2022-05-05",
+      "word": "HOMER"
+    },
+    {
+      "date": "2022-05-06",
+      "word": "BADGE"
+    },
+    {
+      "date": "2022-05-07",
+      "word": "MIDST"
+    },
+    {
+      "date": "2022-05-08",
+      "word": "CANNY"
+    },
+    {
+      "date": "2022-05-09",
+      "word": "SHINE"
+    },
+    {
+      "date": "2022-05-10",
+      "word": "GECKO"
+    },
+    {
+      "date": "2022-05-11",
+      "word": "FARCE"
+    },
+    {
+      "date": "2022-05-12",
+      "word": "SLUNG"
+    },
+    {
+      "date": "2022-05-13",
+      "word": "TIPSY"
+    },
+    {
+      "date": "2022-05-14",
+      "word": "METAL"
+    },
+    {
+      "date": "2022-05-15",
+      "word": "YIELD"
+    },
+    {
+      "date": "2022-05-16",
+      "word": "DELVE"
+    },
+    {
+      "date": "2022-05-17",
+      "word": "BEING"
+    },
+    {
+      "date": "2022-05-18",
+      "word": "SCOUR"
+    },
+    {
+      "date": "2022-05-19",
+      "word": "GLASS"
+    },
+    {
+      "date": "2022-05-20",
+      "word": "GAMER"
+    },
+    {
+      "date": "2022-05-21",
+      "word": "SCRAP"
+    },
+    {
+      "date": "2022-05-22",
+      "word": "MONEY"
+    },
+    {
+      "date": "2022-05-23",
+      "word": "HINGE"
+    },
+    {
+      "date": "2022-05-24",
+      "word": "ALBUM"
+    },
+    {
+      "date": "2022-05-25",
+      "word": "VOUCH"
+    },
+    {
+      "date": "2022-05-26",
+      "word": "ASSET"
+    },
+    {
+      "date": "2022-05-27",
+      "word": "TIARA"
+    },
+    {
+      "date": "2022-05-28",
+      "word": "CREPT"
+    },
+    {
+      "date": "2022-05-29",
+      "word": "BAYOU"
+    },
+    {
+      "date": "2022-05-30",
+      "word": "ATOLL"
+    },
+    {
+      "date": "2022-05-31",
+      "word": "MANOR"
+    },
+    {
+      "date": "2022-06-01",
+      "word": "CREAK"
+    },
+    {
+      "date": "2022-06-02",
+      "word": "SHOWY"
+    },
+    {
+      "date": "2022-06-03",
+      "word": "PHASE"
+    },
+    {
+      "date": "2022-06-04",
+      "word": "FROTH"
+    },
+    {
+      "date": "2022-06-05",
+      "word": "DEPTH"
+    },
+    {
+      "date": "2022-06-06",
+      "word": "GLOOM"
+    },
+    {
+      "date": "2022-06-07",
+      "word": "FLOOD"
+    },
+    {
+      "date": "2022-06-08",
+      "word": "TRAIT"
+    },
+    {
+      "date": "2022-06-09",
+      "word": "GIRTH"
+    },
+    {
+      "date": "2022-06-10",
+      "word": "PIETY"
+    },
+    {
+      "date": "2022-06-11",
+      "word": "GOOSE"
+    },
+    {
+      "date": "2022-06-12",
+      "word": "FLOAT"
+    },
+    {
+      "date": "2022-06-13",
+      "word": "DONOR"
+    },
+    {
+      "date": "2022-06-14",
+      "word": "ATONE"
+    },
+    {
+      "date": "2022-06-15",
+      "word": "PRIMO"
+    },
+    {
+      "date": "2022-06-16",
+      "word": "APRON"
+    },
+    {
+      "date": "2022-06-17",
+      "word": "BLOWN"
+    },
+    {
+      "date": "2022-06-18",
+      "word": "CACAO"
+    },
+    {
+      "date": "2022-06-19",
+      "word": "LOSER"
+    },
+    {
+      "date": "2022-06-20",
+      "word": "INPUT"
+    },
+    {
+      "date": "2022-06-21",
+      "word": "GLOAT"
+    },
+    {
+      "date": "2022-06-22",
+      "word": "AWFUL"
+    },
+    {
+      "date": "2022-06-23",
+      "word": "BRINK"
+    },
+    {
+      "date": "2022-06-24",
+      "word": "SMITE"
+    },
+    {
+      "date": "2022-06-25",
+      "word": "BEADY"
+    },
+    {
+      "date": "2022-06-26",
+      "word": "RUSTY"
+    },
+    {
+      "date": "2022-06-27",
+      "word": "RETRO"
+    },
+    {
+      "date": "2022-06-28",
+      "word": "DROLL"
+    },
+    {
+      "date": "2022-06-29",
+      "word": "GAWKY"
+    },
+    {
+      "date": "2022-06-30",
+      "word": "HUTCH"
+    },
+    {
+      "date": "2022-07-01",
+      "word": "PINTO"
+    },
+    {
+      "date": "2022-07-02",
+      "word": "EGRET"
+    },
+    {
+      "date": "2022-07-03",
+      "word": "LILAC"
+    },
+    {
+      "date": "2022-07-04",
+      "word": "SEVER"
+    },
+    {
+      "date": "2022-07-05",
+      "word": "FIELD"
+    },
+    {
+      "date": "2022-07-06",
+      "word": "FLUFF"
+    },
+    {
+      "date": "2022-07-07",
+      "word": "AGAPE"
+    },
+    {
+      "date": "2022-07-08",
+      "word": "VOICE"
+    },
+    {
+      "date": "2022-07-09",
+      "word": "STEAD"
+    },
+    {
+      "date": "2022-07-10",
+      "word": "BERTH"
+    },
+    {
+      "date": "2022-07-11",
+      "word": "MADAM"
+    },
+    {
+      "date": "2022-07-12",
+      "word": "NIGHT"
+    },
+    {
+      "date": "2022-07-13",
+      "word": "BLAND"
+    },
+    {
+      "date": "2022-07-14",
+      "word": "LIVER"
+    },
+    {
+      "date": "2022-07-15",
+      "word": "WEDGE"
+    },
+    {
+      "date": "2022-07-16",
+      "word": "ROOMY"
+    },
+    {
+      "date": "2022-07-17",
+      "word": "WACKY"
+    },
+    {
+      "date": "2022-07-18",
+      "word": "FLOCK"
+    },
+    {
+      "date": "2022-07-19",
+      "word": "ANGRY"
+    },
+    {
+      "date": "2022-07-20",
+      "word": "TRITE"
+    },
+    {
+      "date": "2022-07-21",
+      "word": "APHID"
+    },
+    {
+      "date": "2022-07-22",
+      "word": "TRYST"
+    },
+    {
+      "date": "2022-07-23",
+      "word": "MIDGE"
+    },
+    {
+      "date": "2022-07-24",
+      "word": "POWER"
+    },
+    {
+      "date": "2022-07-25",
+      "word": "ELOPE"
+    },
+    {
+      "date": "2022-07-26",
+      "word": "CINCH"
+    },
+    {
+      "date": "2022-07-27",
+      "word": "MOTTO"
+    },
+    {
+      "date": "2022-07-28",
+      "word": "STOMP"
+    },
+    {
+      "date": "2022-07-29",
+      "word": "UPSET"
+    },
+    {
+      "date": "2022-07-30",
+      "word": "BLUFF"
+    },
+    {
+      "date": "2022-07-31",
+      "word": "CRAMP"
+    },
+    {
+      "date": "2022-08-01",
+      "word": "QUART"
+    },
+    {
+      "date": "2022-08-02",
+      "word": "COYLY"
+    },
+    {
+      "date": "2022-08-03",
+      "word": "YOUTH"
+    },
+    {
+      "date": "2022-08-04",
+      "word": "RHYME"
+    },
+    {
+      "date": "2022-08-05",
+      "word": "BUGGY"
+    },
+    {
+      "date": "2022-08-06",
+      "word": "ALIEN"
+    },
+    {
+      "date": "2022-08-07",
+      "word": "SMEAR"
+    },
+    {
+      "date": "2022-08-08",
+      "word": "UNFIT"
+    },
+    {
+      "date": "2022-08-09",
+      "word": "PATTY"
+    },
+    {
+      "date": "2022-08-10",
+      "word": "CLING"
+    },
+    {
+      "date": "2022-08-11",
+      "word": "GLEAN"
+    },
+    {
+      "date": "2022-08-12",
+      "word": "LABEL"
+    },
+    {
+      "date": "2022-08-13",
+      "word": "HUNKY"
+    },
+    {
+      "date": "2022-08-14",
+      "word": "KHAKI"
+    },
+    {
+      "date": "2022-08-15",
+      "word": "POKER"
+    },
+    {
+      "date": "2022-08-16",
+      "word": "GRUEL"
+    },
+    {
+      "date": "2022-08-17",
+      "word": "TWICE"
+    },
+    {
+      "date": "2022-08-18",
+      "word": "TWANG"
+    },
+    {
+      "date": "2022-08-19",
+      "word": "SHRUG"
+    },
+    {
+      "date": "2022-08-20",
+      "word": "TREAT"
+    },
+    {
+      "date": "2022-08-21",
+      "word": "WASTE"
+    },
+    {
+      "date": "2022-08-22",
+      "word": "MERIT"
+    },
+    {
+      "date": "2022-08-23",
+      "word": "WOVEN"
+    },
+    {
+      "date": "2022-08-24",
+      "word": "NEEDY"
+    },
+    {
+      "date": "2022-08-25",
+      "word": "CLOWN"
+    },
+    {
+      "date": "2022-08-26",
+      "word": "IRONY"
+    },
+    {
+      "date": "2022-08-27",
+      "word": "RUDER"
+    },
+    {
+      "date": "2022-08-28",
+      "word": "GAUZE"
+    },
+    {
+      "date": "2022-08-29",
+      "word": "CHIEF"
+    },
+    {
+      "date": "2022-08-30",
+      "word": "ONSET"
+    },
+    {
+      "date": "2022-08-31",
+      "word": "PRIZE"
+    },
+    {
+      "date": "2022-09-01",
+      "word": "FUNGI"
+    },
+    {
+      "date": "2022-09-02",
+      "word": "CHARM"
+    },
+    {
+      "date": "2022-09-03",
+      "word": "GULLY"
+    },
+    {
+      "date": "2022-09-04",
+      "word": "INTER"
+    },
+    {
+      "date": "2022-09-05",
+      "word": "WHOOP"
+    },
+    {
+      "date": "2022-09-06",
+      "word": "TAUNT"
+    },
+    {
+      "date": "2022-09-07",
+      "word": "LEERY"
+    },
+    {
+      "date": "2022-09-08",
+      "word": "CLASS"
+    },
+    {
+      "date": "2022-09-09",
+      "word": "THEME"
+    },
+    {
+      "date": "2022-09-10",
+      "word": "LOFTY"
+    },
+    {
+      "date": "2022-09-11",
+      "word": "TIBIA"
+    },
+    {
+      "date": "2022-09-12",
+      "word": "BOOZE"
+    },
+    {
+      "date": "2022-09-13",
+      "word": "ALPHA"
+    },
+    {
+      "date": "2022-09-14",
+      "word": "THYME"
+    },
+    {
+      "date": "2022-09-15",
+      "word": "DOUBT"
+    },
+    {
+      "date": "2022-09-16",
+      "word": "PARER"
+    },
+    {
+      "date": "2022-09-17",
+      "word": "CHUTE"
+    },
+    {
+      "date": "2022-09-18",
+      "word": "STICK"
+    },
+    {
+      "date": "2022-09-19",
+      "word": "TRICE"
+    },
+    {
+      "date": "2022-09-20",
+      "word": "ALIKE"
+    },
+    {
+      "date": "2022-09-21",
+      "word": "RECAP"
+    },
+    {
+      "date": "2022-09-22",
+      "word": "SAINT"
+    },
+    {
+      "date": "2022-09-23",
+      "word": "GLORY"
+    },
+    {
+      "date": "2022-09-24",
+      "word": "GRATE"
+    },
+    {
+      "date": "2022-09-25",
+      "word": "ADMIT"
+    },
+    {
+      "date": "2022-09-26",
+      "word": "BRISK"
+    },
+    {
+      "date": "2022-09-27",
+      "word": "SOGGY"
+    },
+    {
+      "date": "2022-09-28",
+      "word": "USURP"
+    },
+    {
+      "date": "2022-09-29",
+      "word": "SCALD"
+    },
+    {
+      "date": "2022-09-30",
+      "word": "SCORN"
+    },
+    {
+      "date": "2022-10-01",
+      "word": "LEAVE"
+    },
+    {
+      "date": "2022-10-02",
+      "word": "TWINE"
+    },
+    {
+      "date": "2022-10-03",
+      "word": "STING"
+    },
+    {
+      "date": "2022-10-04",
+      "word": "BOUGH"
+    },
+    {
+      "date": "2022-10-05",
+      "word": "MARSH"
+    },
+    {
+      "date": "2022-10-06",
+      "word": "SLOTH"
+    },
+    {
+      "date": "2022-10-07",
+      "word": "DANDY"
+    },
+    {
+      "date": "2022-10-08",
+      "word": "VIGOR"
+    },
+    {
+      "date": "2022-10-09",
+      "word": "HOWDY"
+    },
+    {
+      "date": "2022-10-10",
+      "word": "ENJOY"
+    },
+    {
+      "date": "2022-10-11",
+      "word": "VALID"
+    },
+    {
+      "date": "2022-10-12",
+      "word": "IONIC"
+    },
+    {
+      "date": "2022-10-13",
+      "word": "EQUAL"
+    },
+    {
+      "date": "2022-10-14",
+      "word": "FLOOR"
+    },
+    {
+      "date": "2022-10-15",
+      "word": "CATCH"
+    },
+    {
+      "date": "2022-10-16",
+      "word": "SPADE"
+    },
+    {
+      "date": "2022-10-17",
+      "word": "STEIN"
+    },
+    {
+      "date": "2022-10-18",
+      "word": "EXIST"
+    },
+    {
+      "date": "2022-10-19",
+      "word": "QUIRK"
+    },
+    {
+      "date": "2022-10-20",
+      "word": "DENIM"
+    },
+    {
+      "date": "2022-10-21",
+      "word": "GROVE"
+    },
+    {
+      "date": "2022-10-22",
+      "word": "SPIEL"
+    },
+    {
+      "date": "2022-10-23",
+      "word": "MUMMY"
+    },
+    {
+      "date": "2022-10-24",
+      "word": "FAULT"
+    },
+    {
+      "date": "2022-10-25",
+      "word": "FOGGY"
+    },
+    {
+      "date": "2022-10-26",
+      "word": "FLOUT"
+    },
+    {
+      "date": "2022-10-27",
+      "word": "CARRY"
+    },
+    {
+      "date": "2022-10-28",
+      "word": "SNEAK"
+    },
+    {
+      "date": "2022-10-29",
+      "word": "LIBEL"
+    },
+    {
+      "date": "2022-10-30",
+      "word": "WALTZ"
+    },
+    {
+      "date": "2022-10-31",
+      "word": "APTLY"
+    },
+    {
+      "date": "2022-11-01",
+      "word": "PINEY"
+    },
+    {
+      "date": "2022-11-02",
+      "word": "INEPT"
+    },
+    {
+      "date": "2022-11-03",
+      "word": "ALOUD"
+    },
+    {
+      "date": "2022-11-04",
+      "word": "PHOTO"
+    },
+    {
+      "date": "2022-11-05",
+      "word": "DREAM"
+    },
+    {
+      "date": "2022-11-06",
+      "word": "STALE"
+    },
+    {
+      "date": "2022-11-07",
+      "word": "BEGIN"
+    },
+    {
+      "date": "2022-11-08",
+      "word": "SPELL"
+    },
+    {
+      "date": "2022-11-09",
+      "word": "RAINY"
+    },
+    {
+      "date": "2022-11-10",
+      "word": "UNITE"
+    },
+    {
+      "date": "2022-11-11",
+      "word": "MEDAL"
+    },
+    {
+      "date": "2022-11-12",
+      "word": "VALET"
+    },
+    {
+      "date": "2022-11-13",
+      "word": "INANE"
+    },
+    {
+      "date": "2022-11-14",
+      "word": "MAPLE"
+    },
+    {
+      "date": "2022-11-15",
+      "word": "SNARL"
+    },
+    {
+      "date": "2022-11-16",
+      "word": "BAKER"
+    },
+    {
+      "date": "2022-11-17",
+      "word": "THERE"
+    },
+    {
+      "date": "2022-11-18",
+      "word": "GLYPH"
+    },
+    {
+      "date": "2022-11-19",
+      "word": "AVERT"
+    },
+    {
+      "date": "2022-11-20",
+      "word": "BRAVE"
+    },
+    {
+      "date": "2022-11-21",
+      "word": "AXIOM"
+    },
+    {
+      "date": "2022-11-22",
+      "word": "PRIME"
+    },
+    {
+      "date": "2022-11-23",
+      "word": "DRIVE"
+    },
+    {
+      "date": "2022-11-24",
+      "word": "FEAST"
+    },
+    {
+      "date": "2022-11-25",
+      "word": "ITCHY"
+    },
+    {
+      "date": "2022-11-26",
+      "word": "CLEAN"
+    },
+    {
+      "date": "2022-11-27",
+      "word": "HAPPY"
+    },
+    {
+      "date": "2022-11-28",
+      "word": "TEPID"
+    },
+    {
+      "date": "2022-11-29",
+      "word": "UNDUE"
+    },
+    {
+      "date": "2022-11-30",
+      "word": "STUDY"
+    },
+    {
+      "date": "2022-12-01",
+      "word": "EJECT"
+    },
+    {
+      "date": "2022-12-02",
+      "word": "CHAFE"
+    },
+    {
+      "date": "2022-12-03",
+      "word": "TORSO"
+    },
+    {
+      "date": "2022-12-04",
+      "word": "ADORE"
+    },
+    {
+      "date": "2022-12-05",
+      "word": "WOKEN"
+    },
+    {
+      "date": "2022-12-06",
+      "word": "AMBER"
+    },
+    {
+      "date": "2022-12-07",
+      "word": "JOUST"
+    },
+    {
+      "date": "2022-12-08",
+      "word": "INFER"
+    },
+    {
+      "date": "2022-12-09",
+      "word": "BRAID"
+    },
+    {
+      "date": "2022-12-10",
+      "word": "KNOCK"
+    },
+    {
+      "date": "2022-12-11",
+      "word": "NAIVE"
+    },
+    {
+      "date": "2022-12-12",
+      "word": "APPLY"
+    },
+    {
+      "date": "2022-12-13",
+      "word": "SPOKE"
+    },
+    {
+      "date": "2022-12-14",
+      "word": "USUAL"
+    },
+    {
+      "date": "2022-12-15",
+      "word": "RIVAL"
+    },
+    {
+      "date": "2022-12-16",
+      "word": "PROBE"
+    },
+    {
+      "date": "2022-12-17",
+      "word": "CHORD"
+    },
+    {
+      "date": "2022-12-18",
+      "word": "TAPER"
+    },
+    {
+      "date": "2022-12-19",
+      "word": "SLATE"
+    },
+    {
+      "date": "2022-12-20",
+      "word": "THIRD"
+    },
+    {
+      "date": "2022-12-21",
+      "word": "LUNAR"
+    },
+    {
+      "date": "2022-12-22",
+      "word": "EXCEL"
+    },
+    {
+      "date": "2022-12-23",
+      "word": "AORTA"
+    },
+    {
+      "date": "2022-12-24",
+      "word": "POISE"
+    },
+    {
+      "date": "2022-12-25",
+      "word": "EXTRA"
+    },
+    {
+      "date": "2022-12-26",
+      "word": "JUDGE"
+    },
+    {
+      "date": "2022-12-27",
+      "word": "CONDO"
+    },
+    {
+      "date": "2022-12-28",
+      "word": "IMPEL"
+    },
+    {
+      "date": "2022-12-29",
+      "word": "HAVOC"
+    },
+    {
+      "date": "2022-12-30",
+      "word": "MOLAR"
+    },
+    {
+      "date": "2022-12-31",
+      "word": "MANLY"
+    },
+    {
+      "date": "2023-01-01",
+      "word": "WHINE"
+    },
+    {
+      "date": "2023-01-02",
+      "word": "SKIRT"
+    },
+    {
+      "date": "2023-01-03",
+      "word": "ANTIC"
+    },
+    {
+      "date": "2023-01-04",
+      "word": "LAYER"
+    },
+    {
+      "date": "2023-01-05",
+      "word": "SLEEK"
+    },
+    {
+      "date": "2023-01-06",
+      "word": "BELIE"
+    },
+    {
+      "date": "2023-01-07",
+      "word": "LEMON"
+    },
+    {
+      "date": "2023-01-08",
+      "word": "OPERA"
+    },
+    {
+      "date": "2023-01-09",
+      "word": "PIXIE"
+    },
+    {
+      "date": "2023-01-10",
+      "word": "GRIMY"
+    },
+    {
+      "date": "2023-01-11",
+      "word": "SEDAN"
+    },
+    {
+      "date": "2023-01-12",
+      "word": "LEAPT"
+    },
+    {
+      "date": "2023-01-13",
+      "word": "HUMAN"
+    },
+    {
+      "date": "2023-01-14",
+      "word": "KOALA"
+    },
+    {
+      "date": "2023-01-15",
+      "word": "SPIRE"
+    },
+    {
+      "date": "2023-01-16",
+      "word": "FROCK"
+    },
+    {
+      "date": "2023-01-17",
+      "word": "ADOPT"
+    },
+    {
+      "date": "2023-01-18",
+      "word": "CHARD"
+    },
+    {
+      "date": "2023-01-19",
+      "word": "MUCKY"
+    },
+    {
+      "date": "2023-01-20",
+      "word": "ALTER"
+    },
+    {
+      "date": "2023-01-21",
+      "word": "BLURB"
+    },
+    {
+      "date": "2023-01-22",
+      "word": "MATEY"
+    },
+    {
+      "date": "2023-01-23",
+      "word": "ELUDE"
+    },
+    {
+      "date": "2023-01-24",
+      "word": "COUNT"
+    },
+    {
+      "date": "2023-01-25",
+      "word": "MAIZE"
+    },
+    {
+      "date": "2023-01-26",
+      "word": "BEEFY"
+    },
+    {
+      "date": "2023-01-27",
+      "word": "WORRY"
+    },
+    {
+      "date": "2023-01-28",
+      "word": "FLIRT"
+    },
+    {
+      "date": "2023-01-29",
+      "word": "FISHY"
+    },
+    {
+      "date": "2023-01-30",
+      "word": "CRAVE"
+    },
+    {
+      "date": "2023-01-31",
+      "word": "CROSS"
+    },
+    {
+      "date": "2023-02-01",
+      "word": "SCOLD"
+    },
+    {
+      "date": "2023-02-02",
+      "word": "SHIRK"
+    },
+    {
+      "date": "2023-02-03",
+      "word": "TASTY"
+    },
+    {
+      "date": "2023-02-04",
+      "word": "UNLIT"
+    },
+    {
+      "date": "2023-02-05",
+      "word": "DANCE"
+    },
+    {
+      "date": "2023-02-06",
+      "word": "NINTH"
+    },
+    {
+      "date": "2023-02-07",
+      "word": "APPLE"
+    },
+    {
+      "date": "2023-02-08",
+      "word": "FLAIL"
+    },
+    {
+      "date": "2023-02-09",
+      "word": "STAGE"
+    },
+    {
+      "date": "2023-02-10",
+      "word": "HEADY"
+    },
+    {
+      "date": "2023-02-11",
+      "word": "DEBUG"
+    },
+    {
+      "date": "2023-02-12",
+      "word": "GIANT"
+    },
+    {
+      "date": "2023-02-13",
+      "word": "USAGE"
+    },
+    {
+      "date": "2023-02-14",
+      "word": "SOUND"
+    },
+    {
+      "date": "2023-02-15",
+      "word": "SALSA"
+    },
+    {
+      "date": "2023-02-16",
+      "word": "MAGIC"
+    },
+    {
+      "date": "2023-02-17",
+      "word": "CACHE"
+    },
+    {
+      "date": "2023-02-18",
+      "word": "AVAIL"
+    },
+    {
+      "date": "2023-02-19",
+      "word": "KIOSK"
+    },
+    {
+      "date": "2023-02-20",
+      "word": "SWEAT"
+    },
+    {
+      "date": "2023-02-21",
+      "word": "RUDDY"
+    },
+    {
+      "date": "2023-02-22",
+      "word": "RIPER"
+    },
+    {
+      "date": "2023-02-23",
+      "word": "VAGUE"
+    },
+    {
+      "date": "2023-02-24",
+      "word": "ARBOR"
+    },
+    {
+      "date": "2023-02-25",
+      "word": "FIFTY"
+    },
+    {
+      "date": "2023-02-26",
+      "word": "SYRUP"
+    },
+    {
+      "date": "2023-02-27",
+      "word": "WORSE"
+    },
+    {
+      "date": "2023-02-28",
+      "word": "POLKA"
+    },
+    {
+      "date": "2023-03-01",
+      "word": "MOOSE"
+    },
+    {
+      "date": "2023-03-02",
+      "word": "ABOVE"
+    },
+    {
+      "date": "2023-03-03",
+      "word": "SQUAT"
+    },
+    {
+      "date": "2023-03-04",
+      "word": "TREND"
+    },
+    {
+      "date": "2023-03-05",
+      "word": "TOXIC"
+    },
+    {
+      "date": "2023-03-06",
+      "word": "PINKY"
+    },
+    {
+      "date": "2023-03-07",
+      "word": "HORSE"
+    },
+    {
+      "date": "2023-03-08",
+      "word": "REGAL"
+    },
+    {
+      "date": "2023-03-09",
+      "word": "WHERE"
+    },
+    {
+      "date": "2023-03-10",
+      "word": "REVEL"
+    },
+    {
+      "date": "2023-03-11",
+      "word": "EMAIL"
+    },
+    {
+      "date": "2023-03-12",
+      "word": "BIRTH"
+    },
+    {
+      "date": "2023-03-13",
+      "word": "BLAME"
+    },
+    {
+      "date": "2023-03-14",
+      "word": "SURLY"
+    },
+    {
+      "date": "2023-03-15",
+      "word": "SWEEP"
+    },
+    {
+      "date": "2023-03-16",
+      "word": "CIDER"
+    },
+    {
+      "date": "2023-03-17",
+      "word": "MEALY"
+    },
+    {
+      "date": "2023-03-18",
+      "word": "YACHT"
+    },
+    {
+      "date": "2023-03-19",
+      "word": "CREDO"
+    },
+    {
+      "date": "2023-03-20",
+      "word": "GLOVE"
+    },
+    {
+      "date": "2023-03-21",
+      "word": "TOUGH"
+    },
+    {
+      "date": "2023-03-22",
+      "word": "DUVET"
+    },
+    {
+      "date": "2023-03-23",
+      "word": "STAID"
+    },
+    {
+      "date": "2023-03-24",
+      "word": "GROUT"
+    },
+    {
+      "date": "2023-03-25",
+      "word": "VOTER"
+    },
+    {
+      "date": "2023-03-26",
+      "word": "UNTIE"
+    },
+    {
+      "date": "2023-03-27",
+      "word": "GUANO"
+    },
+    {
+      "date": "2023-03-28",
+      "word": "HURRY"
+    },
+    {
+      "date": "2023-03-29",
+      "word": "BESET"
+    },
+    {
+      "date": "2023-03-30",
+      "word": "BREAD"
+    },
+    {
+      "date": "2023-03-31",
+      "word": "EVERY"
+    },
+    {
+      "date": "2023-04-01",
+      "word": "MARCH"
+    },
+    {
+      "date": "2023-04-02",
+      "word": "STOCK"
+    },
+    {
+      "date": "2023-04-03",
+      "word": "FLORA"
+    },
+    {
+      "date": "2023-04-04",
+      "word": "RATIO"
+    },
+    {
+      "date": "2023-04-05",
+      "word": "SMASH"
+    },
+    {
+      "date": "2023-04-06",
+      "word": "LEAFY"
+    },
+    {
+      "date": "2023-04-07",
+      "word": "LOCUS"
+    },
+    {
+      "date": "2023-04-08",
+      "word": "LEDGE"
+    },
+    {
+      "date": "2023-04-09",
+      "word": "SNAFU"
+    },
+    {
+      "date": "2023-04-10",
+      "word": "UNDER"
+    },
+    {
+      "date": "2023-04-11",
+      "word": "QUALM"
+    },
+    {
+      "date": "2023-04-12",
+      "word": "BORAX"
+    },
+    {
+      "date": "2023-04-13",
+      "word": "CARAT"
+    },
+    {
+      "date": "2023-04-14",
+      "word": "THIEF"
+    },
+    {
+      "date": "2023-04-15",
+      "word": "AGONY"
+    },
+    {
+      "date": "2023-04-16",
+      "word": "DWELT"
+    },
+    {
+      "date": "2023-04-17",
+      "word": "WHIFF"
+    },
+    {
+      "date": "2023-04-18",
+      "word": "HOUND"
+    },
+    {
+      "date": "2023-04-19",
+      "word": "THUMP"
+    },
+    {
+      "date": "2023-04-20",
+      "word": "PLATE"
+    },
+    {
+      "date": "2023-04-21",
+      "word": "KAYAK"
+    },
+    {
+      "date": "2023-04-22",
+      "word": "BROKE"
+    },
+    {
+      "date": "2023-04-23",
+      "word": "UNZIP"
+    },
+    {
+      "date": "2023-04-24",
+      "word": "DITTO"
+    },
+    {
+      "date": "2023-04-25",
+      "word": "JOKER"
+    },
+    {
+      "date": "2023-04-26",
+      "word": "METRO"
+    },
+    {
+      "date": "2023-04-27",
+      "word": "LOGIC"
+    },
+    {
+      "date": "2023-04-28",
+      "word": "CIRCA"
+    },
+    {
+      "date": "2023-04-29",
+      "word": "CEDAR"
+    },
+    {
+      "date": "2023-04-30",
+      "word": "PLAZA"
+    },
+    {
+      "date": "2023-05-01",
+      "word": "RANGE"
+    },
+    {
+      "date": "2023-05-02",
+      "word": "SULKY"
+    },
+    {
+      "date": "2023-05-03",
+      "word": "HORDE"
+    },
+    {
+      "date": "2023-05-04",
+      "word": "GUPPY"
+    },
+    {
+      "date": "2023-05-05",
+      "word": "BELOW"
+    },
+    {
+      "date": "2023-05-06",
+      "word": "ANGER"
+    },
+    {
+      "date": "2023-05-07",
+      "word": "GHOUL"
+    },
+    {
+      "date": "2023-05-08",
+      "word": "AGLOW"
+    },
+    {
+      "date": "2023-05-09",
+      "word": "COCOA"
+    },
+    {
+      "date": "2023-05-10",
+      "word": "ETHIC"
+    },
+    {
+      "date": "2023-05-11",
+      "word": "BROOM"
+    },
+    {
+      "date": "2023-05-12",
+      "word": "SNACK"
+    },
+    {
+      "date": "2023-05-13",
+      "word": "ACRID"
+    },
+    {
+      "date": "2023-05-14",
+      "word": "SCARF"
+    },
+    {
+      "date": "2023-05-15",
+      "word": "CANOE"
+    },
+    {
+      "date": "2023-05-16",
+      "word": "LATTE"
+    },
+    {
+      "date": "2023-05-17",
+      "word": "PLANK"
+    },
+    {
+      "date": "2023-05-18",
+      "word": "SHORN"
+    },
+    {
+      "date": "2023-05-19",
+      "word": "GRIEF"
+    },
+    {
+      "date": "2023-05-20",
+      "word": "FLASK"
+    },
+    {
+      "date": "2023-05-21",
+      "word": "BRASH"
+    },
+    {
+      "date": "2023-05-22",
+      "word": "IGLOO"
+    },
+    {
+      "date": "2023-05-23",
+      "word": "CLERK"
+    },
+    {
+      "date": "2023-05-24",
+      "word": "UTTER"
+    },
+    {
+      "date": "2023-05-25",
+      "word": "BAGEL"
+    },
+    {
+      "date": "2023-05-26",
+      "word": "SWINE"
+    },
+    {
+      "date": "2023-05-27",
+      "word": "RAMEN"
+    },
+    {
+      "date": "2023-05-28",
+      "word": "SKIMP"
+    },
+    {
+      "date": "2023-05-29",
+      "word": "MOUSE"
+    },
+    {
+      "date": "2023-05-30",
+      "word": "KNEEL"
+    },
+    {
+      "date": "2023-05-31",
+      "word": "AGILE"
+    },
+    {
+      "date": "2023-06-01",
+      "word": "JAZZY"
+    },
+    {
+      "date": "2023-06-02",
+      "word": "HUMID"
+    },
+    {
+      "date": "2023-06-03",
+      "word": "NANNY"
+    },
+    {
+      "date": "2023-06-04",
+      "word": "BEAST"
+    },
+    {
+      "date": "2023-06-05",
+      "word": "ENNUI"
+    },
+    {
+      "date": "2023-06-06",
+      "word": "SCOUT"
+    },
+    {
+      "date": "2023-06-07",
+      "word": "HATER"
+    },
+    {
+      "date": "2023-06-08",
+      "word": "CRUMB"
+    },
+    {
+      "date": "2023-06-09",
+      "word": "BALSA"
+    },
+    {
+      "date": "2023-06-10",
+      "word": "AGAIN"
+    },
+    {
+      "date": "2023-06-11",
+      "word": "GUARD"
+    },
+    {
+      "date": "2023-06-12",
+      "word": "WRONG"
+    },
+    {
+      "date": "2023-06-13",
+      "word": "PLUNK"
+    },
+    {
+      "date": "2023-06-14",
+      "word": "CRIME"
+    },
+    {
+      "date": "2023-06-15",
+      "word": "MAYBE"
+    },
+    {
+      "date": "2023-06-16",
+      "word": "STRAP"
+    },
+    {
+      "date": "2023-06-17",
+      "word": "RANCH"
+    },
+    {
+      "date": "2023-06-18",
+      "word": "SHYLY"
+    },
+    {
+      "date": "2023-06-19",
+      "word": "KAZOO"
+    },
+    {
+      "date": "2023-06-20",
+      "word": "FROST"
+    },
+    {
+      "date": "2023-06-21",
+      "word": "CRANE"
+    },
+    {
+      "date": "2023-06-22",
+      "word": "TASTE"
+    },
+    {
+      "date": "2023-06-23",
+      "word": "COVET"
+    },
+    {
+      "date": "2023-06-24",
+      "word": "GRAND"
+    },
+    {
+      "date": "2023-06-25",
+      "word": "RODEO"
+    },
+    {
+      "date": "2023-06-26",
+      "word": "GUEST"
+    },
+    {
+      "date": "2023-06-27",
+      "word": "ABOUT"
+    },
+    {
+      "date": "2023-06-28",
+      "word": "TRACT"
+    },
+    {
+      "date": "2023-06-29",
+      "word": "DINER"
+    },
+    {
+      "date": "2023-06-30",
+      "word": "STRAW"
+    },
+    {
+      "date": "2023-07-01",
+      "word": "BLEEP"
+    },
+    {
+      "date": "2023-07-02",
+      "word": "MOSSY"
+    },
+    {
+      "date": "2023-07-03",
+      "word": "HOTEL"
+    },
+    {
+      "date": "2023-07-04",
+      "word": "IRATE"
+    },
+    {
+      "date": "2023-07-05",
+      "word": "VENOM"
+    },
+    {
+      "date": "2023-07-06",
+      "word": "WINDY"
+    },
+    {
+      "date": "2023-07-07",
+      "word": "DONUT"
+    },
+    {
+      "date": "2023-07-08",
+      "word": "COWER"
+    },
+    {
+      "date": "2023-07-09",
+      "word": "ENTER"
+    },
+    {
+      "date": "2023-07-10",
+      "word": "FOLLY"
+    },
+    {
+      "date": "2023-07-11",
+      "word": "EARTH"
+    },
+    {
+      "date": "2023-07-12",
+      "word": "WHIRL"
+    },
+    {
+      "date": "2023-07-13",
+      "word": "BARGE"
+    },
+    {
+      "date": "2023-07-14",
+      "word": "FIEND"
+    },
+    {
+      "date": "2023-07-15",
+      "word": "CRONE"
+    },
+    {
+      "date": "2023-07-16",
+      "word": "TOPAZ"
+    },
+    {
+      "date": "2023-07-17",
+      "word": "DROOP"
+    },
+    {
+      "date": "2023-07-18",
+      "word": "FLYER"
+    },
+    {
+      "date": "2023-07-19",
+      "word": "TONIC"
+    },
+    {
+      "date": "2023-07-20",
+      "word": "FLANK"
+    },
+    {
+      "date": "2023-07-21",
+      "word": "BURLY"
+    },
+    {
+      "date": "2023-07-22",
+      "word": "FROZE"
+    },
+    {
+      "date": "2023-07-23",
+      "word": "WHALE"
+    },
+    {
+      "date": "2023-07-24",
+      "word": "HOBBY"
+    },
+    {
+      "date": "2023-07-25",
+      "word": "WHEEL"
+    },
+    {
+      "date": "2023-07-26",
+      "word": "HEART"
+    },
+    {
+      "date": "2023-07-27",
+      "word": "DISCO"
+    },
+    {
+      "date": "2023-07-28",
+      "word": "ETHOS"
+    },
+    {
+      "date": "2023-07-29",
+      "word": "CURLY"
+    },
+    {
+      "date": "2023-07-30",
+      "word": "BATHE"
+    },
+    {
+      "date": "2023-07-31",
+      "word": "STYLE"
+    },
+    {
+      "date": "2023-08-01",
+      "word": "TENTH"
+    },
+    {
+      "date": "2023-08-02",
+      "word": "BEGET"
+    },
+    {
+      "date": "2023-08-03",
+      "word": "PARTY"
+    },
+    {
+      "date": "2023-08-04",
+      "word": "CHART"
+    },
+    {
+      "date": "2023-08-05",
+      "word": "ANODE"
+    },
+    {
+      "date": "2023-08-06",
+      "word": "POLYP"
+    },
+    {
+      "date": "2023-08-07",
+      "word": "BROOK"
+    },
+    {
+      "date": "2023-08-08",
+      "word": "BULLY"
+    },
+    {
+      "date": "2023-08-09",
+      "word": "LOVER"
+    },
+    {
+      "date": "2023-08-10",
+      "word": "EMPTY"
+    },
+    {
+      "date": "2023-08-11",
+      "word": "HELLO"
+    },
+    {
+      "date": "2023-08-12",
+      "word": "QUICK"
+    },
+    {
+      "date": "2023-08-13",
+      "word": "WRATH"
+    },
+    {
+      "date": "2023-08-14",
+      "word": "SNAKY"
+    },
+    {
+      "date": "2023-08-15",
+      "word": "INDEX"
+    },
+    {
+      "date": "2023-08-16",
+      "word": "SCRUB"
+    },
+    {
+      "date": "2023-08-17",
+      "word": "AMISS"
+    },
+    {
+      "date": "2023-08-18",
+      "word": "EXACT"
+    },
+    {
+      "date": "2023-08-19",
+      "word": "MAGMA"
+    },
+    {
+      "date": "2023-08-20",
+      "word": "QUEST"
+    },
+    {
+      "date": "2023-08-21",
+      "word": "BEACH"
+    },
+    {
+      "date": "2023-08-22",
+      "word": "SPICE"
+    },
+    {
+      "date": "2023-08-23",
+      "word": "VERVE"
+    },
+    {
+      "date": "2023-08-24",
+      "word": "WORDY"
+    },
+    {
+      "date": "2023-08-25",
+      "word": "OCEAN"
+    },
+    {
+      "date": "2023-08-26",
+      "word": "CHOIR"
+    },
+    {
+      "date": "2023-08-27",
+      "word": "PEACE"
+    },
+    {
+      "date": "2023-08-28",
+      "word": "WRITE"
+    },
+    {
+      "date": "2023-08-29",
+      "word": "CAPER"
+    },
+    {
+      "date": "2023-08-30",
+      "word": "AUDIO"
+    },
+    {
+      "date": "2023-08-31",
+      "word": "BRIDE"
+    },
+    {
+      "date": "2023-09-01",
+      "word": "SPACE"
+    },
+    {
+      "date": "2023-09-02",
+      "word": "ONION"
+    },
+    {
+      "date": "2023-09-03",
+      "word": "AWAIT"
+    },
+    {
+      "date": "2023-09-04",
+      "word": "GIDDY"
+    },
+    {
+      "date": "2023-09-05",
+      "word": "BIRCH"
+    },
+    {
+      "date": "2023-09-06",
+      "word": "GNASH"
+    },
+    {
+      "date": "2023-09-07",
+      "word": "DWELL"
+    },
+    {
+      "date": "2023-09-08",
+      "word": "ROUSE"
+    },
+    {
+      "date": "2023-09-09",
+      "word": "LUCKY"
+    },
+    {
+      "date": "2023-09-10",
+      "word": "QUOTE"
+    },
+    {
+      "date": "2023-09-11",
+      "word": "OLDER"
+    },
+    {
+      "date": "2023-09-12",
+      "word": "WHISK"
+    },
+    {
+      "date": "2023-09-13",
+      "word": "CLEAR"
+    },
+    {
+      "date": "2023-09-14",
+      "word": "RAYON"
+    },
+    {
+      "date": "2023-09-15",
+      "word": "EXERT"
+    },
+    {
+      "date": "2023-09-16",
+      "word": "ANGEL"
+    },
+    {
+      "date": "2023-09-17",
+      "word": "MUSIC"
+    },
+    {
+      "date": "2023-09-18",
+      "word": "FRANK"
+    },
+    {
+      "date": "2023-09-19",
+      "word": "CLOSE"
+    },
+    {
+      "date": "2023-09-20",
+      "word": "SNARE"
+    },
+    {
+      "date": "2023-09-21",
+      "word": "STONE"
+    },
+    {
+      "date": "2023-09-22",
+      "word": "BRUSH"
+    },
+    {
+      "date": "2023-09-23",
+      "word": "CAROL"
+    },
+    {
+      "date": "2023-09-24",
+      "word": "RIGHT"
+    },
+    {
+      "date": "2023-09-25",
+      "word": "ROCKY"
+    },
+    {
+      "date": "2023-09-26",
+      "word": "LOYAL"
+    },
+    {
+      "date": "2023-09-27",
+      "word": "SMILE"
+    },
+    {
+      "date": "2023-09-28",
+      "word": "COACH"
+    },
+    {
+      "date": "2023-09-29",
+      "word": "AZURE"
+    },
+    {
+      "date": "2023-09-30",
+      "word": "DADDY"
+    },
+    {
+      "date": "2023-10-01",
+      "word": "BERET"
+    },
+    {
+      "date": "2023-10-02",
+      "word": "MERRY"
+    },
+    {
+      "date": "2023-10-03",
+      "word": "WHILE"
+    },
+    {
+      "date": "2023-10-04",
+      "word": "SPURT"
+    },
+    {
+      "date": "2023-10-05",
+      "word": "BUNCH"
+    },
+    {
+      "date": "2023-10-06",
+      "word": "CHIME"
+    },
+    {
+      "date": "2023-10-07",
+      "word": "VIOLA"
+    },
+    {
+      "date": "2023-10-08",
+      "word": "BINGE"
+    },
+    {
+      "date": "2023-10-09",
+      "word": "TRUTH"
+    },
+    {
+      "date": "2023-10-10",
+      "word": "SNAIL"
+    },
+    {
+      "date": "2023-10-11",
+      "word": "SKUNK"
+    },
+    {
+      "date": "2023-10-12",
+      "word": "KNELT"
+    },
+    {
+      "date": "2023-10-13",
+      "word": "UNCLE"
+    },
+    {
+      "date": "2023-10-14",
+      "word": "AGENT"
+    },
+    {
+      "date": "2023-10-15",
+      "word": "LEAKY"
+    },
+    {
+      "date": "2023-10-16",
+      "word": "GRAPH"
+    },
+    {
+      "date": "2023-10-17",
+      "word": "ADULT"
+    },
+    {
+      "date": "2023-10-18",
+      "word": "MERCY"
+    },
+    {
+      "date": "2023-10-19",
+      "word": "SPLAT"
+    },
+    {
+      "date": "2023-10-20",
+      "word": "OCCUR"
+    },
+    {
+      "date": "2023-10-21",
+      "word": "SMIRK"
+    },
+    {
+      "date": "2023-10-22",
+      "word": "GIVEN"
+    },
+    {
+      "date": "2023-10-23",
+      "word": "TEMPO"
+    },
+    {
+      "date": "2023-10-24",
+      "word": "CAUSE"
+    },
+    {
+      "date": "2023-10-25",
+      "word": "RETRY"
+    },
+    {
+      "date": "2023-10-26",
+      "word": "PIQUE"
+    },
+    {
+      "date": "2023-10-27",
+      "word": "NOBLE"
+    },
+    {
+      "date": "2023-10-28",
+      "word": "MASON"
+    },
+    {
+      "date": "2023-10-29",
+      "word": "PHONY"
+    },
+    {
+      "date": "2023-10-30",
+      "word": "GRAIL"
+    },
+    {
+      "date": "2023-10-31",
+      "word": "BLEAK"
+    },
+    {
+      "date": "2023-11-01",
+      "word": "NOISE"
+    },
+    {
+      "date": "2023-11-02",
+      "word": "UNTIL"
+    },
+    {
+      "date": "2023-11-03",
+      "word": "ARDOR"
+    },
+    {
+      "date": "2023-11-04",
+      "word": "MANIA"
+    },
+    {
+      "date": "2023-11-05",
+      "word": "FLARE"
+    },
+    {
+      "date": "2023-11-06",
+      "word": "TRADE"
+    },
+    {
+      "date": "2023-11-07",
+      "word": "LIMIT"
+    },
+    {
+      "date": "2023-11-08",
+      "word": "NINJA"
+    },
+    {
+      "date": "2023-11-09",
+      "word": "GLAZE"
+    },
+    {
+      "date": "2023-11-10",
+      "word": "LEASH"
+    },
+    {
+      "date": "2023-11-11",
+      "word": "ACTOR"
+    },
+    {
+      "date": "2023-11-12",
+      "word": "MEANT"
+    },
+    {
+      "date": "2023-11-13",
+      "word": "GREEN"
+    },
+    {
+      "date": "2023-11-14",
+      "word": "SASSY"
+    },
+    {
+      "date": "2023-11-15",
+      "word": "SIGHT"
+    },
+    {
+      "date": "2023-11-16",
+      "word": "TRUST"
+    },
+    {
+      "date": "2023-11-17",
+      "word": "TARDY"
+    },
+    {
+      "date": "2023-11-18",
+      "word": "THINK"
+    },
+    {
+      "date": "2023-11-19",
+      "word": "QUEUE"
+    },
+    {
+      "date": "2023-11-20",
+      "word": "CANDY"
+    },
+    {
+      "date": "2023-11-21",
+      "word": "PIANO"
+    },
+    {
+      "date": "2023-11-22",
+      "word": "PIXEL"
+    },
+    {
+      "date": "2023-11-23",
+      "word": "QUEEN"
+    },
+    {
+      "date": "2023-11-24",
+      "word": "THROW"
+    },
+    {
+      "date": "2023-11-25",
+      "word": "GUIDE"
+    },
+    {
+      "date": "2023-11-26",
+      "word": "SOLID"
+    },
+    {
+      "date": "2023-11-27",
+      "word": "TAWNY"
+    },
+    {
+      "date": "2023-11-28",
+      "word": "SCOPE"
+    },
+    {
+      "date": "2023-11-29",
+      "word": "SUSHI"
+    },
+    {
+      "date": "2023-11-30",
+      "word": "RESIN"
+    },
+    {
+      "date": "2023-12-01",
+      "word": "TAKEN"
+    },
+    {
+      "date": "2023-12-02",
+      "word": "GENRE"
+    },
+    {
+      "date": "2023-12-03",
+      "word": "ADAPT"
+    },
+    {
+      "date": "2023-12-04",
+      "word": "WORST"
+    },
+    {
+      "date": "2023-12-05",
+      "word": "YOUNG"
+    },
+    {
+      "date": "2023-12-06",
+      "word": "WOMAN"
+    },
+    {
+      "date": "2023-12-07",
+      "word": "SLEEP"
+    },
+    {
+      "date": "2023-12-08",
+      "word": "SHARP"
+    },
+    {
+      "date": "2023-12-09",
+      "word": "SHIFT"
+    },
+    {
+      "date": "2023-12-10",
+      "word": "CHAIN"
+    },
+    {
+      "date": "2023-12-11",
+      "word": "HOUSE"
+    },
+    {
+      "date": "2023-12-12",
+      "word": "THESE"
+    },
+    {
+      "date": "2023-12-13",
+      "word": "SPENT"
+    },
+    {
+      "date": "2023-12-14",
+      "word": "WOULD"
+    },
+    {
+      "date": "2023-12-15",
+      "word": "TOPIC"
+    },
+    {
+      "date": "2023-12-16",
+      "word": "GLOBE"
+    },
+    {
+      "date": "2023-12-17",
+      "word": "BACON"
+    },
+    {
+      "date": "2023-12-18",
+      "word": "FUNNY"
+    },
+    {
+      "date": "2023-12-19",
+      "word": "TABLE"
+    },
+    {
+      "date": "2023-12-20",
+      "word": "SMALL"
+    },
+    {
+      "date": "2023-12-21",
+      "word": "BUILT"
+    },
+    {
+      "date": "2023-12-22",
+      "word": "TOUCH"
+    },
+    {
+      "date": "2023-12-23",
+      "word": "SLOPE"
+    },
+    {
+      "date": "2023-12-24",
+      "word": "GRACE"
+    },
+    {
+      "date": "2023-12-25",
+      "word": "EVOKE"
+    },
+    {
+      "date": "2023-12-26",
+      "word": "PHONE"
+    },
+    {
+      "date": "2023-12-27",
+      "word": "DAISY"
+    },
+    {
+      "date": "2023-12-28",
+      "word": "LEARN"
+    },
+    {
+      "date": "2023-12-29",
+      "word": "CHILD"
+    },
+    {
+      "date": "2023-12-30",
+      "word": "THREE"
+    },
+    {
+      "date": "2023-12-31",
+      "word": "SALTY"
+    },
+    {
+      "date": "2024-01-01",
+      "word": "MURAL"
+    },
+    {
+      "date": "2024-01-02",
+      "word": "AGING"
+    },
+    {
+      "date": "2024-01-03",
+      "word": "TWIRL"
+    },
+    {
+      "date": "2024-01-04",
+      "word": "SCANT"
+    },
+    {
+      "date": "2024-01-05",
+      "word": "LUNGE"
+    },
+    {
+      "date": "2024-01-06",
+      "word": "CABLE"
+    },
+    {
+      "date": "2024-01-07",
+      "word": "STONY"
+    },
+    {
+      "date": "2024-01-08",
+      "word": "FINAL"
+    },
+    {
+      "date": "2024-01-09",
+      "word": "LINER"
+    },
+    {
+      "date": "2024-01-10",
+      "word": "THREW"
+    },
+    {
+      "date": "2024-01-11",
+      "word": "BRIEF"
+    },
+    {
+      "date": "2024-01-12",
+      "word": "ROUTE"
+    },
+    {
+      "date": "2024-01-13",
+      "word": "HEARD"
+    },
+    {
+      "date": "2024-01-14",
+      "word": "DOING"
+    },
+    {
+      "date": "2024-01-15",
+      "word": "LUNCH"
+    },
+    {
+      "date": "2024-01-16",
+      "word": "BLOND"
+    },
+    {
+      "date": "2024-01-17",
+      "word": "COURT"
+    },
+    {
+      "date": "2024-01-18",
+      "word": "STOLE"
+    },
+    {
+      "date": "2024-01-19",
+      "word": "THING"
+    },
+    {
+      "date": "2024-01-20",
+      "word": "LARGE"
+    },
+    {
+      "date": "2024-01-21",
+      "word": "NORTH"
+    },
+    {
+      "date": "2024-01-22",
+      "word": "TWEAK"
+    },
+    {
+      "date": "2024-01-23",
+      "word": "STILL"
+    },
+    {
+      "date": "2024-01-24",
+      "word": "RELIC"
+    },
+    {
+      "date": "2024-01-25",
+      "word": "BLOCK"
+    },
+    {
+      "date": "2024-01-26",
+      "word": "ALOOF"
+    },
+    {
+      "date": "2024-01-27",
+      "word": "SNAKE"
+    },
+    {
+      "date": "2024-01-28",
+      "word": "EMBER"
+    },
+    {
+      "date": "2024-01-29",
+      "word": "LEGGY"
+    },
+    {
+      "date": "2024-01-30",
+      "word": "EXPEL"
+    },
+    {
+      "date": "2024-01-31",
+      "word": "BULKY"
+    },
+    {
+      "date": "2024-02-01",
+      "word": "ALIVE"
+    },
+    {
+      "date": "2024-02-02",
+      "word": "CLEFT"
+    },
+    {
+      "date": "2024-02-03",
+      "word": "MICRO"
+    },
+    {
+      "date": "2024-02-04",
+      "word": "VERGE"
+    },
+    {
+      "date": "2024-02-05",
+      "word": "REPEL"
+    },
+    {
+      "date": "2024-02-06",
+      "word": "WHICH"
+    },
+    {
+      "date": "2024-02-07",
+      "word": "AFTER"
+    },
+    {
+      "date": "2024-02-08",
+      "word": "PLACE"
+    },
+    {
+      "date": "2024-02-09",
+      "word": "STIFF"
+    },
+    {
+      "date": "2024-02-10",
+      "word": "FRIED"
+    },
+    {
+      "date": "2024-02-11",
+      "word": "NEVER"
+    },
+    {
+      "date": "2024-02-12",
+      "word": "PASTA"
+    },
+    {
+      "date": "2024-02-13",
+      "word": "SCRAM"
+    },
+    {
+      "date": "2024-02-14",
+      "word": "TALON"
+    },
+    {
+      "date": "2024-02-15",
+      "word": "ASCOT"
+    },
+    {
+      "date": "2024-02-16",
+      "word": "STASH"
+    },
+    {
+      "date": "2024-02-17",
+      "word": "PSALM"
+    },
+    {
+      "date": "2024-02-18",
+      "word": "RIDGE"
+    },
+    {
+      "date": "2024-02-19",
+      "word": "PRICE"
+    },
+    {
+      "date": "2024-02-20",
+      "word": "MATCH"
+    },
+    {
+      "date": "2024-02-21",
+      "word": "BUILD"
+    },
+    {
+      "date": "2024-02-22",
+      "word": "HEAVY"
+    },
+    {
+      "date": "2024-02-23",
+      "word": "APART"
+    },
+    {
+      "date": "2024-02-24",
+      "word": "PIPER"
+    },
+    {
+      "date": "2024-02-25",
+      "word": "SMITH"
+    },
+    {
+      "date": "2024-02-26",
+      "word": "OFTEN"
+    },
+    {
+      "date": "2024-02-27",
+      "word": "SENSE"
+    },
+    {
+      "date": "2024-02-28",
+      "word": "DEVIL"
+    },
+    {
+      "date": "2024-02-29",
+      "word": "IMAGE"
+    },
+    {
+      "date": "2024-03-01",
+      "word": "FORTY"
+    },
+    {
+      "date": "2024-03-02",
+      "word": "URBAN"
+    },
+    {
+      "date": "2024-03-03",
+      "word": "STATE"
+    },
+    {
+      "date": "2024-03-04",
+      "word": "FLAME"
+    },
+    {
+      "date": "2024-03-05",
+      "word": "HUNCH"
+    },
+    {
+      "date": "2024-03-06",
+      "word": "TEARY"
+    },
+    {
+      "date": "2024-03-07",
+      "word": "CLONE"
+    },
+    {
+      "date": "2024-03-08",
+      "word": "EARLY"
+    },
+    {
+      "date": "2024-03-09",
+      "word": "CHEER"
+    },
+    {
+      "date": "2024-03-10",
+      "word": "GRASP"
+    },
+    {
+      "date": "2024-03-11",
+      "word": "PESKY"
+    },
+    {
+      "date": "2024-03-12",
+      "word": "HEAVE"
+    },
+    {
+      "date": "2024-03-13",
+      "word": "LOCAL"
+    },
+    {
+      "date": "2024-03-14",
+      "word": "SINCE"
+    },
+    {
+      "date": "2024-03-15",
+      "word": "ERUPT"
+    },
+    {
+      "date": "2024-03-16",
+      "word": "TOXIN"
+    },
+    {
+      "date": "2024-03-17",
+      "word": "SNORT"
+    },
+    {
+      "date": "2024-03-18",
+      "word": "SPELT"
+    },
+    {
+      "date": "2024-03-19",
+      "word": "ABIDE"
+    },
+    {
+      "date": "2024-03-20",
+      "word": "LINGO"
+    },
+    {
+      "date": "2024-03-21",
+      "word": "SHADE"
+    },
+    {
+      "date": "2024-03-22",
+      "word": "DECAY"
+    },
+    {
+      "date": "2024-03-23",
+      "word": "RISEN"
+    },
+    {
+      "date": "2024-03-24",
+      "word": "TOWEL"
+    },
+    {
+      "date": "2024-03-25",
+      "word": "SALLY"
+    },
+    {
+      "date": "2024-03-26",
+      "word": "MAYOR"
+    },
+    {
+      "date": "2024-03-27",
+      "word": "STUNG"
+    },
+    {
+      "date": "2024-03-28",
+      "word": "SPEAK"
+    },
+    {
+      "date": "2024-03-29",
+      "word": "REALM"
+    },
+    {
+      "date": "2024-03-30",
+      "word": "FORCE"
+    },
+    {
+      "date": "2024-03-31",
+      "word": "TABOO"
+    },
+    {
+      "date": "2024-04-01",
+      "word": "FROND"
+    },
+    {
+      "date": "2024-04-02",
+      "word": "SERUM"
+    },
+    {
+      "date": "2024-04-03",
+      "word": "PLAIT"
+    },
+    {
+      "date": "2024-04-04",
+      "word": "CLIMB"
+    },
+    {
+      "date": "2024-04-05",
+      "word": "WRIST"
+    },
+    {
+      "date": "2024-04-06",
+      "word": "FINCH"
+    },
+    {
+      "date": "2024-04-07",
+      "word": "VOILA"
+    },
+    {
+      "date": "2024-04-08",
+      "word": "BREED"
+    },
+    {
+      "date": "2024-04-09",
+      "word": "MERGE"
+    },
+    {
+      "date": "2024-04-10",
+      "word": "BROTH"
+    },
+    {
+      "date": "2024-04-11",
+      "word": "LOUSE"
+    },
+    {
+      "date": "2024-04-12",
+      "word": "WHINY"
+    },
+    {
+      "date": "2024-04-13",
+      "word": "STEEL"
+    },
+    {
+      "date": "2024-04-14",
+      "word": "BLIMP"
+    },
+    {
+      "date": "2024-04-15",
+      "word": "EQUIP"
+    },
+    {
+      "date": "2024-04-16",
+      "word": "SHANK"
+    },
+    {
+      "date": "2024-04-17",
+      "word": "TITHE"
+    },
+    {
+      "date": "2024-04-18",
+      "word": "FACET"
+    },
+    {
+      "date": "2024-04-19",
+      "word": "RAISE"
+    },
+    {
+      "date": "2024-04-20",
+      "word": "LUCID"
+    },
+    {
+      "date": "2024-04-21",
+      "word": "JOLLY"
+    },
+    {
+      "date": "2024-04-22",
+      "word": "LASER"
+    },
+    {
+      "date": "2024-04-23",
+      "word": "ROVER"
+    },
+    {
+      "date": "2024-04-24",
+      "word": "OVERT"
+    },
+    {
+      "date": "2024-04-25",
+      "word": "INTRO"
+    },
+    {
+      "date": "2024-04-26",
+      "word": "VAPID"
+    },
+    {
+      "date": "2024-04-27",
+      "word": "GLEAM"
+    },
+    {
+      "date": "2024-04-28",
+      "word": "PRUNE"
+    },
+    {
+      "date": "2024-04-29",
+      "word": "CRAFT"
+    },
+    {
+      "date": "2024-04-30",
+      "word": "PROWL"
+    },
+    {
+      "date": "2024-05-01",
+      "word": "DIARY"
+    },
+    {
+      "date": "2024-05-02",
+      "word": "SLICE"
+    },
+    {
+      "date": "2024-05-03",
+      "word": "EBONY"
+    },
+    {
+      "date": "2024-05-04",
+      "word": "VALUE"
+    },
+    {
+      "date": "2024-05-05",
+      "word": "DECAL"
+    },
+    {
+      "date": "2024-05-06",
+      "word": "SHAVE"
+    },
+    {
+      "date": "2024-05-07",
+      "word": "MUSTY"
+    },
+    {
+      "date": "2024-05-08",
+      "word": "PIOUS"
+    },
+    {
+      "date": "2024-05-09",
+      "word": "JERKY"
+    },
+    {
+      "date": "2024-05-10",
+      "word": "MEDIA"
+    },
+    {
+      "date": "2024-05-11",
+      "word": "TIDAL"
+    },
+    {
+      "date": "2024-05-12",
+      "word": "OUTER"
+    },
+    {
+      "date": "2024-05-13",
+      "word": "CUMIN"
+    },
+    {
+      "date": "2024-05-14",
+      "word": "AMASS"
+    },
+    {
+      "date": "2024-05-15",
+      "word": "PINCH"
+    },
+    {
+      "date": "2024-05-16",
+      "word": "STALL"
+    },
+    {
+      "date": "2024-05-17",
+      "word": "TUTOR"
+    },
+    {
+      "date": "2024-05-18",
+      "word": "BRINY"
+    },
+    {
+      "date": "2024-05-19",
+      "word": "HITCH"
+    },
+    {
+      "date": "2024-05-20",
+      "word": "NICER"
+    },
+    {
+      "date": "2024-05-21",
+      "word": "DINGO"
+    },
+    {
+      "date": "2024-05-22",
+      "word": "EXALT"
+    },
+    {
+      "date": "2024-05-23",
+      "word": "SWISH"
+    },
+    {
+      "date": "2024-05-24",
+      "word": "GLIDE"
+    },
+    {
+      "date": "2024-05-25",
+      "word": "TITAN"
+    },
+    {
+      "date": "2024-05-26",
+      "word": "BEVEL"
+    },
+    {
+      "date": "2024-05-27",
+      "word": "SKIER"
+    },
+    {
+      "date": "2024-05-28",
+      "word": "MINUS"
+    },
+    {
+      "date": "2024-05-29",
+      "word": "PAPAL"
+    },
+    {
+      "date": "2024-05-30",
+      "word": "GUMMY"
+    },
+    {
+      "date": "2024-05-31",
+      "word": "CHAOS"
+    },
+    {
+      "date": "2024-06-01",
+      "word": "BASIN"
+    },
+    {
+      "date": "2024-06-02",
+      "word": "BRAVO"
+    },
+    {
+      "date": "2024-06-03",
+      "word": "STARK"
+    },
+    {
+      "date": "2024-06-04",
+      "word": "GROOM"
+    },
+    {
+      "date": "2024-06-05",
+      "word": "ORGAN"
+    },
+    {
+      "date": "2024-06-06",
+      "word": "ETHER"
+    },
+    {
+      "date": "2024-06-07",
+      "word": "MELON"
+    },
+    {
+      "date": "2024-06-08",
+      "word": "HENCE"
+    },
+    {
+      "date": "2024-06-09",
+      "word": "CROWD"
+    },
+    {
+      "date": "2024-06-10",
+      "word": "MANGA"
+    },
+    {
+      "date": "2024-06-11",
+      "word": "SWUNG"
+    },
+    {
+      "date": "2024-06-12",
+      "word": "DETER"
+    },
+    {
+      "date": "2024-06-13",
+      "word": "ANGST"
+    },
+    {
+      "date": "2024-06-14",
+      "word": "VAULT"
+    },
+    {
+      "date": "2024-06-15",
+      "word": "PROUD"
+    },
+    {
+      "date": "2024-06-16",
+      "word": "GRIND"
+    },
+    {
+      "date": "2024-06-17",
+      "word": "PRIOR"
+    },
+    {
+      "date": "2024-06-18",
+      "word": "COVER"
+    },
+    {
+      "date": "2024-06-19",
+      "word": "TERSE"
+    },
+    {
+      "date": "2024-06-20",
+      "word": "SCENT"
+    },
+    {
+      "date": "2024-06-21",
+      "word": "PAINT"
+    },
+    {
+      "date": "2024-06-22",
+      "word": "EDICT"
+    },
+    {
+      "date": "2024-06-23",
+      "word": "BUGLE"
+    },
+    {
+      "date": "2024-06-24",
+      "word": "DOLLY"
+    },
+    {
+      "date": "2024-06-25",
+      "word": "SAVOR"
+    },
+    {
+      "date": "2024-06-26",
+      "word": "KNEAD"
+    },
+    {
+      "date": "2024-06-27",
+      "word": "ORDER"
+    },
+    {
+      "date": "2024-06-28",
+      "word": "DROVE"
+    },
+    {
+      "date": "2024-06-29",
+      "word": "ZEBRA"
+    },
+    {
+      "date": "2024-06-30",
+      "word": "BUDDY"
+    },
+    {
+      "date": "2024-07-01",
+      "word": "ADAGE"
+    },
+    {
+      "date": "2024-07-02",
+      "word": "INLAY"
+    },
+    {
+      "date": "2024-07-03",
+      "word": "THIGH"
+    },
+    {
+      "date": "2024-07-04",
+      "word": "DEBUT"
+    },
+    {
+      "date": "2024-07-05",
+      "word": "CRUSH"
+    },
+    {
+      "date": "2024-07-06",
+      "word": "SCOFF"
+    },
+    {
+      "date": "2024-07-07",
+      "word": "CANON"
+    },
+    {
+      "date": "2024-07-08",
+      "word": "SHAPE"
+    },
+    {
+      "date": "2024-07-09",
+      "word": "BLARE"
+    },
+    {
+      "date": "2024-07-10",
+      "word": "GAUNT"
+    },
+    {
+      "date": "2024-07-11",
+      "word": "CAMEO"
+    },
+    {
+      "date": "2024-07-12",
+      "word": "JIFFY"
+    },
+    {
+      "date": "2024-07-13",
+      "word": "ENACT"
+    },
+    {
+      "date": "2024-07-14",
+      "word": "VIDEO"
+    },
+    {
+      "date": "2024-07-15",
+      "word": "SWOON"
+    },
+    {
+      "date": "2024-07-16",
+      "word": "DECOY"
+    },
+    {
+      "date": "2024-07-17",
+      "word": "QUITE"
+    },
+    {
+      "date": "2024-07-18",
+      "word": "NERDY"
+    },
+    {
+      "date": "2024-07-19",
+      "word": "REFER"
+    },
+    {
+      "date": "2024-07-20",
+      "word": "SHAFT"
+    },
+    {
+      "date": "2024-07-21",
+      "word": "SPECK"
+    },
+    {
+      "date": "2024-07-22",
+      "word": "CADET"
+    },
+    {
+      "date": "2024-07-23",
+      "word": "PRONG"
+    },
+    {
+      "date": "2024-07-24",
+      "word": "FORTE"
+    },
+    {
+      "date": "2024-07-25",
+      "word": "PORCH"
+    },
+    {
+      "date": "2024-07-26",
+      "word": "AWASH"
+    },
+    {
+      "date": "2024-07-27",
+      "word": "JUICE"
+    },
+    {
+      "date": "2024-07-28",
+      "word": "SMOCK"
+    },
+    {
+      "date": "2024-07-29",
+      "word": "SUPER"
+    },
+    {
+      "date": "2024-07-30",
+      "word": "FERAL"
+    },
+    {
+      "date": "2024-07-31",
+      "word": "PENNE"
+    },
+    {
+      "date": "2024-08-01",
+      "word": "CHALK"
+    },
+    {
+      "date": "2024-08-02",
+      "word": "FLAKE"
+    },
+    {
+      "date": "2024-08-03",
+      "word": "SCALE"
+    },
+    {
+      "date": "2024-08-04",
+      "word": "LOWER"
+    },
+    {
+      "date": "2024-08-05",
+      "word": "ENSUE"
+    },
+    {
+      "date": "2024-08-06",
+      "word": "ANVIL"
+    },
+    {
+      "date": "2024-08-07",
+      "word": "MACAW"
+    },
+    {
+      "date": "2024-08-08",
+      "word": "SAUCY"
+    },
+    {
+      "date": "2024-08-09",
+      "word": "OUNCE"
+    },
+    {
+      "date": "2024-08-10",
+      "word": "MEDIC"
+    },
+    {
+      "date": "2024-08-11",
+      "word": "SCONE"
+    },
+    {
+      "date": "2024-08-12",
+      "word": "SKIFF"
+    },
+    {
+      "date": "2024-08-13",
+      "word": "NEIGH"
+    },
+    {
+      "date": "2024-08-14",
+      "word": "SHORE"
+    },
+    {
+      "date": "2024-08-15",
+      "word": "ACORN"
+    },
+    {
+      "date": "2024-08-16",
+      "word": "BRACE"
+    },
+    {
+      "date": "2024-08-17",
+      "word": "STORM"
+    },
+    {
+      "date": "2024-08-18",
+      "word": "LANKY"
+    },
+    {
+      "date": "2024-08-19",
+      "word": "METER"
+    },
+    {
+      "date": "2024-08-20",
+      "word": "DELAY"
+    },
+    {
+      "date": "2024-08-21",
+      "word": "MULCH"
+    },
+    {
+      "date": "2024-08-22",
+      "word": "BRUTE"
+    },
+    {
+      "date": "2024-08-23",
+      "word": "LEECH"
+    },
+    {
+      "date": "2024-08-24",
+      "word": "FILET"
+    },
+    {
+      "date": "2024-08-25",
+      "word": "SKATE"
+    },
+    {
+      "date": "2024-08-26",
+      "word": "STAKE"
+    },
+    {
+      "date": "2024-08-27",
+      "word": "CROWN"
+    },
+    {
+      "date": "2024-08-28",
+      "word": "LITHE"
+    },
+    {
+      "date": "2024-08-29",
+      "word": "FLUNK"
+    },
+    {
+      "date": "2024-08-30",
+      "word": "KNAVE"
+    },
+    {
+      "date": "2024-08-31",
+      "word": "SPOUT"
+    },
+    {
+      "date": "2024-09-01",
+      "word": "MUSHY"
+    },
+    {
+      "date": "2024-09-02",
+      "word": "CAMEL"
+    },
+    {
+      "date": "2024-09-03",
+      "word": "FAINT"
+    },
+    {
+      "date": "2024-09-04",
+      "word": "STERN"
+    },
+    {
+      "date": "2024-09-05",
+      "word": "WIDEN"
+    },
+    {
+      "date": "2024-09-06",
+      "word": "RERUN"
+    },
+    {
+      "date": "2024-09-07",
+      "word": "OWNER"
+    },
+    {
+      "date": "2024-09-08",
+      "word": "DRAWN"
+    },
+    {
+      "date": "2024-09-09",
+      "word": "DEBIT"
+    },
+    {
+      "date": "2024-09-10",
+      "word": "REBEL"
+    },
+    {
+      "date": "2024-09-11",
+      "word": "AISLE"
+    },
+    {
+      "date": "2024-09-12",
+      "word": "BRASS"
+    },
+    {
+      "date": "2024-09-13",
+      "word": "HARSH"
+    },
+    {
+      "date": "2024-09-14",
+      "word": "BROAD"
+    },
+    {
+      "date": "2024-09-15",
+      "word": "RECUR"
+    },
+    {
+      "date": "2024-09-16",
+      "word": "HONEY"
+    },
+    {
+      "date": "2024-09-17",
+      "word": "BEAUT"
+    },
+    {
+      "date": "2024-09-18",
+      "word": "FULLY"
+    },
+    {
+      "date": "2024-09-19",
+      "word": "PRESS"
+    },
+    {
+      "date": "2024-09-20",
+      "word": "SMOKE"
+    },
+    {
+      "date": "2024-09-21",
+      "word": "SEVEN"
+    },
+    {
+      "date": "2024-09-22",
+      "word": "TEACH"
+    },
+    {
+      "date": "2024-09-23",
+      "word": "STEAM"
+    },
+    {
+      "date": "2024-09-24",
+      "word": "HANDY"
+    },
+    {
+      "date": "2024-09-25",
+      "word": "TORCH"
+    },
+    {
+      "date": "2024-09-26",
+      "word": "THANK"
+    },
+    {
+      "date": "2024-09-27",
+      "word": "FAITH"
+    },
+    {
+      "date": "2024-09-28",
+      "word": "BRAIN"
+    },
+    {
+      "date": "2024-09-29",
+      "word": "RIDER"
+    },
+    {
+      "date": "2024-09-30",
+      "word": "CLOUD"
+    },
+    {
+      "date": "2024-10-01",
+      "word": "MODEM"
+    },
+    {
+      "date": "2024-10-02",
+      "word": "SHELL"
+    },
+    {
+      "date": "2024-10-03",
+      "word": "WAGON"
+    },
+    {
+      "date": "2024-10-04",
+      "word": "TITLE"
+    },
+    {
+      "date": "2024-10-05",
+      "word": "MINER"
+    },
+    {
+      "date": "2024-10-06",
+      "word": "LAGER"
+    },
+    {
+      "date": "2024-10-07",
+      "word": "FLOUR"
+    },
+    {
+      "date": "2024-10-08",
+      "word": "JOINT"
+    },
+    {
+      "date": "2024-10-09",
+      "word": "MOMMY"
+    },
+    {
+      "date": "2024-10-10",
+      "word": "CARVE"
+    },
+    {
+      "date": "2024-10-11",
+      "word": "GUSTY"
+    },
+    {
+      "date": "2024-10-12",
+      "word": "STAIN"
+    },
+    {
+      "date": "2024-10-13",
+      "word": "PRONE"
+    },
+    {
+      "date": "2024-10-14",
+      "word": "GAMUT"
+    },
+    {
+      "date": "2024-10-15",
+      "word": "CORER"
+    },
+    {
+      "date": "2024-10-16",
+      "word": "GRANT"
+    },
+    {
+      "date": "2024-10-17",
+      "word": "HALVE"
+    },
+    {
+      "date": "2024-10-18",
+      "word": "STINT"
+    },
+    {
+      "date": "2024-10-19",
+      "word": "FIBER"
+    },
+    {
+      "date": "2024-10-20",
+      "word": "DICEY"
+    },
+    {
+      "date": "2024-10-21",
+      "word": "SPOON"
+    },
+    {
+      "date": "2024-10-22",
+      "word": "SHOUT"
+    },
+    {
+      "date": "2024-10-23",
+      "word": "GOOFY"
+    },
+    {
+      "date": "2024-10-24",
+      "word": "BOSSY"
+    },
+    {
+      "date": "2024-10-25",
+      "word": "FROWN"
+    },
+    {
+      "date": "2024-10-26",
+      "word": "WREAK"
+    },
+    {
+      "date": "2024-10-27",
+      "word": "SANDY"
+    },
+    {
+      "date": "2024-10-28",
+      "word": "BAWDY"
+    },
+    {
+      "date": "2024-10-29",
+      "word": "TUNIC"
+    },
+    {
+      "date": "2024-10-30",
+      "word": "EASEL"
+    },
+    {
+      "date": "2024-10-31",
+      "word": "WEIRD"
+    },
+    {
+      "date": "2024-11-01",
+      "word": "SIXTH"
+    },
+    {
+      "date": "2024-11-02",
+      "word": "SNOOP"
+    },
+    {
+      "date": "2024-11-03",
+      "word": "BLAZE"
+    },
+    {
+      "date": "2024-11-04",
+      "word": "VINYL"
+    },
+    {
+      "date": "2024-11-05",
+      "word": "OCTET"
+    },
+    {
+      "date": "2024-11-06",
+      "word": "TRULY"
+    },
+    {
+      "date": "2024-11-07",
+      "word": "EVENT"
+    },
+    {
+      "date": "2024-11-08",
+      "word": "READY"
+    },
+    {
+      "date": "2024-11-09",
+      "word": "SWELL"
+    },
+    {
+      "date": "2024-11-10",
+      "word": "INNER"
+    },
+    {
+      "date": "2024-11-11",
+      "word": "STOIC"
+    },
+    {
+      "date": "2024-11-12",
+      "word": "FLOWN"
+    },
+    {
+      "date": "2024-11-13",
+      "word": "PRIMP"
+    },
+    {
+      "date": "2024-11-14",
+      "word": "UVULA"
+    },
+    {
+      "date": "2024-11-15",
+      "word": "TACKY"
+    },
+    {
+      "date": "2024-11-16",
+      "word": "VISOR"
+    },
+    {
+      "date": "2024-11-17",
+      "word": "TALLY"
+    },
+    {
+      "date": "2024-11-18",
+      "word": "FRAIL"
+    },
+    {
+      "date": "2024-11-19",
+      "word": "GOING"
+    },
+    {
+      "date": "2024-11-20",
+      "word": "NICHE"
+    },
+    {
+      "date": "2024-11-21",
+      "word": "SPINE"
+    },
+    {
+      "date": "2024-11-22",
+      "word": "PEARL"
+    },
+    {
+      "date": "2024-11-23",
+      "word": "JELLY"
+    },
+    {
+      "date": "2024-11-24",
+      "word": "TWIST"
+    },
+    {
+      "date": "2024-11-25",
+      "word": "BROWN"
+    },
+    {
+      "date": "2024-11-26",
+      "word": "WITCH"
+    },
+    {
+      "date": "2024-11-27",
+      "word": "SLANG"
+    },
+    {
+      "date": "2024-11-28",
+      "word": "CHOCK"
+    },
+    {
+      "date": "2024-11-29",
+      "word": "HIPPO"
+    },
+    {
+      "date": "2024-11-30",
+      "word": "DOGMA"
+    },
+    {
+      "date": "2024-12-01",
+      "word": "MAUVE"
+    },
+    {
+      "date": "2024-12-02",
+      "word": "GUILE"
+    },
+    {
+      "date": "2024-12-03",
+      "word": "SHAKY"
+    },
+    {
+      "date": "2024-12-04",
+      "word": "CRYPT"
+    },
+    {
+      "date": "2024-12-05",
+      "word": "ENDOW"
+    },
+    {
+      "date": "2024-12-06",
+      "word": "SHOVE"
+    },
+    {
+      "date": "2024-12-07",
+      "word": "HILLY"
+    },
+    {
+      "date": "2024-12-08",
+      "word": "HYENA"
+    },
+    {
+      "date": "2024-12-09",
+      "word": "FLUNG"
+    },
+    {
+      "date": "2024-12-10",
+      "word": "PATIO"
+    },
+    {
+      "date": "2024-12-11",
+      "word": "PLUMB"
+    },
+    {
+      "date": "2024-12-12",
+      "word": "VYING"
+    },
+    {
+      "date": "2024-12-13",
+      "word": "BOXER"
+    },
+    {
+      "date": "2024-12-14",
+      "word": "DROOL"
+    },
+    {
+      "date": "2024-12-15",
+      "word": "FUNKY"
+    },
+    {
+      "date": "2024-12-16",
+      "word": "BOAST"
+    },
+    {
+      "date": "2024-12-17",
+      "word": "SCOWL"
+    },
+    {
+      "date": "2024-12-18",
+      "word": "HEFTY"
+    },
+    {
+      "date": "2024-12-19",
+      "word": "STRAY"
+    },
+    {
+      "date": "2024-12-20",
+      "word": "FLASH"
+    },
+    {
+      "date": "2024-12-21",
+      "word": "BLADE"
+    },
+    {
+      "date": "2024-12-22",
+      "word": "BRAWN"
+    },
+    {
+      "date": "2024-12-23",
+      "word": "SAUNA"
+    },
+    {
+      "date": "2024-12-24",
+      "word": "EAGLE"
+    },
+    {
+      "date": "2024-12-25",
+      "word": "SHARE"
+    },
+    {
+      "date": "2024-12-26",
+      "word": "AFFIX"
+    },
+    {
+      "date": "2024-12-27",
+      "word": "GRAIN"
+    },
+    {
+      "date": "2024-12-28",
+      "word": "DECRY"
+    },
+    {
+      "date": "2024-12-29",
+      "word": "MAMBO"
+    },
+    {
+      "date": "2024-12-30",
+      "word": "STARE"
+    },
+    {
+      "date": "2024-12-31",
+      "word": "LEMUR"
+    },
+    {
+      "date": "2025-01-01",
+      "word": "NERVE"
+    },
+    {
+      "date": "2025-01-02",
+      "word": "CHOSE"
+    },
+    {
+      "date": "2025-01-03",
+      "word": "CHEAP"
+    },
+    {
+      "date": "2025-01-04",
+      "word": "RELAX"
+    },
+    {
+      "date": "2025-01-05",
+      "word": "CYBER"
+    },
+    {
+      "date": "2025-01-06",
+      "word": "SPRIG"
+    },
+    {
+      "date": "2025-01-07",
+      "word": "ATLAS"
+    },
+    {
+      "date": "2025-01-08",
+      "word": "DRAFT"
+    },
+    {
+      "date": "2025-01-09",
+      "word": "WAFER"
+    },
+    {
+      "date": "2025-01-10",
+      "word": "CRAWL"
+    },
+    {
+      "date": "2025-01-11",
+      "word": "DINGY"
+    },
+    {
+      "date": "2025-01-12",
+      "word": "TOTAL"
+    },
+    {
+      "date": "2025-01-13",
+      "word": "CLOAK"
+    },
+    {
+      "date": "2025-01-14",
+      "word": "FANCY"
+    },
+    {
+      "date": "2025-01-15",
+      "word": "KNACK"
+    },
+    {
+      "date": "2025-01-16",
+      "word": "FLINT"
+    },
+    {
+      "date": "2025-01-17",
+      "word": "PROSE"
+    },
+    {
+      "date": "2025-01-18",
+      "word": "SILLY"
+    },
+    {
+      "date": "2025-01-19",
+      "word": "ROWER"
+    },
+    {
+      "date": "2025-01-20",
+      "word": "SQUID"
+    },
+    {
+      "date": "2025-01-21",
+      "word": "ICING"
+    },
+    {
+      "date": "2025-01-22",
+      "word": "REACH"
+    },
+    {
+      "date": "2025-01-23",
+      "word": "UPPER"
+    },
+    {
+      "date": "2025-01-24",
+      "word": "CREPE"
+    },
+    {
+      "date": "2025-01-25",
+      "word": "CRISP"
+    },
+    {
+      "date": "2025-01-26",
+      "word": "SUNNY"
+    },
+    {
+      "date": "2025-01-27",
+      "word": "SHUNT"
+    },
+    {
+      "date": "2025-01-28",
+      "word": "FEVER"
+    },
+    {
+      "date": "2025-01-29",
+      "word": "UDDER"
+    },
+    {
+      "date": "2025-01-30",
+      "word": "FALSE"
+    },
+    {
+      "date": "2025-01-31",
+      "word": "TOAST"
+    },
+    {
+      "date": "2025-02-01",
+      "word": "RIVET"
+    },
+    {
+      "date": "2025-02-02",
+      "word": "CHORE"
+    },
+    {
+      "date": "2025-02-03",
+      "word": "REVUE"
+    },
+    {
+      "date": "2025-02-04",
+      "word": "TOOTH"
+    },
+    {
+      "date": "2025-02-05",
+      "word": "PEDAL"
+    },
+    {
+      "date": "2025-02-06",
+      "word": "PUPIL"
+    },
+    {
+      "date": "2025-02-07",
+      "word": "SWATH"
+    },
+    {
+      "date": "2025-02-08",
+      "word": "STEEP"
+    },
+    {
+      "date": "2025-02-09",
+      "word": "BONUS"
+    },
+    {
+      "date": "2025-02-10",
+      "word": "GOODY"
+    },
+    {
+      "date": "2025-02-11",
+      "word": "SCORE"
+    },
+    {
+      "date": "2025-02-12",
+      "word": "RAPID"
+    },
+    {
+      "date": "2025-02-13",
+      "word": "RUMBA"
+    },
+    {
+      "date": "2025-02-14",
+      "word": "DITTY"
+    },
+    {
+      "date": "2025-02-15",
+      "word": "CROOK"
+    },
+    {
+      "date": "2025-02-16",
+      "word": "SUAVE"
+    },
+    {
+      "date": "2025-02-17",
+      "word": "TRAIL"
+    },
+    {
+      "date": "2025-02-18",
+      "word": "INDIE"
+    },
+    {
+      "date": "2025-02-19",
+      "word": "MADLY"
+    },
+    {
+      "date": "2025-02-20",
+      "word": "ROACH"
+    },
+    {
+      "date": "2025-02-21",
+      "word": "CLOVE"
+    },
+    {
+      "date": "2025-02-22",
+      "word": "CREAM"
+    },
+    {
+      "date": "2025-02-23",
+      "word": "OTTER"
+    },
+    {
+      "date": "2025-02-24",
+      "word": "GLAND"
+    },
+    {
+      "date": "2025-02-25",
+      "word": "DRYER"
+    },
+    {
+      "date": "2025-02-26",
+      "word": "AWARD"
+    },
+    {
+      "date": "2025-02-27",
+      "word": "LODGE"
+    },
+    {
+      "date": "2025-02-28",
+      "word": "FUZZY"
+    },
+    {
+      "date": "2025-03-01",
+      "word": "HOVER"
+    },
+    {
+      "date": "2025-03-02",
+      "word": "DEITY"
+    },
+    {
+      "date": "2025-03-03",
+      "word": "SPEAR"
+    },
+    {
+      "date": "2025-03-04",
+      "word": "CHECK"
+    },
+    {
+      "date": "2025-03-05",
+      "word": "SCRUM"
+    },
+    {
+      "date": "2025-03-06",
+      "word": "ALERT"
+    },
+    {
+      "date": "2025-03-07",
+      "word": "TROOP"
+    },
+    {
+      "date": "2025-03-08",
+      "word": "NAVEL"
+    },
+    {
+      "date": "2025-03-09",
+      "word": "GREED"
+    },
+    {
+      "date": "2025-03-10",
+      "word": "SPITE"
+    },
+    {
+      "date": "2025-03-11",
+      "word": "TRACK"
+    },
+    {
+      "date": "2025-03-12",
+      "word": "MANGO"
+    },
+    {
+      "date": "2025-03-13",
+      "word": "CHASE"
+    },
+    {
+      "date": "2025-03-14",
+      "word": "PIECE"
+    },
+    {
+      "date": "2025-03-15",
+      "word": "LADLE"
+    },
+    {
+      "date": "2025-03-16",
+      "word": "STAMP"
+    },
+    {
+      "date": "2025-03-17",
+      "word": "LASSO"
+    },
+    {
+      "date": "2025-03-18",
+      "word": "TIMER"
+    },
+    {
+      "date": "2025-03-19",
+      "word": "SPARK"
+    },
+    {
+      "date": "2025-03-20",
+      "word": "BASTE"
+    },
+    {
+      "date": "2025-03-21",
+      "word": "NUDGE"
+    },
+    {
+      "date": "2025-03-22",
+      "word": "AMBLE"
+    },
+    {
+      "date": "2025-03-23",
+      "word": "DOPEY"
+    },
+    {
+      "date": "2025-03-24",
+      "word": "ANGLE"
+    },
+    {
+      "date": "2025-03-25",
+      "word": "SHELF"
+    },
+    {
+      "date": "2025-03-26",
+      "word": "ELBOW"
+    },
+    {
+      "date": "2025-03-27",
+      "word": "SHEET"
+    },
+    {
+      "date": "2025-03-28",
+      "word": "VERSE"
+    },
+    {
+      "date": "2025-03-29",
+      "word": "SORRY"
+    },
+    {
+      "date": "2025-03-30",
+      "word": "QUOTA"
+    },
+    {
+      "date": "2025-03-31",
+      "word": "BOOTY"
+    },
+    {
+      "date": "2025-04-01",
+      "word": "JEWEL"
+    },
+    {
+      "date": "2025-04-02",
+      "word": "CURSE"
+    },
+    {
+      "date": "2025-04-03",
+      "word": "SHEAR"
+    },
+    {
+      "date": "2025-04-04",
+      "word": "KRILL"
+    },
+    {
+      "date": "2025-04-05",
+      "word": "FOAMY"
+    },
+    {
+      "date": "2025-04-06",
+      "word": "VILLA"
+    },
+    {
+      "date": "2025-04-07",
+      "word": "HAZEL"
+    },
+    {
+      "date": "2025-04-08",
+      "word": "SPARE"
+    },
+    {
+      "date": "2025-04-09",
+      "word": "WHEAT"
+    },
+    {
+      "date": "2025-04-10",
+      "word": "TURBO"
+    },
+    {
+      "date": "2025-04-11",
+      "word": "ARROW"
+    },
+    {
+      "date": "2025-04-12",
+      "word": "NURSE"
+    },
+    {
+      "date": "2025-04-13",
+      "word": "LAUGH"
+    },
+    {
+      "date": "2025-04-14",
+      "word": "CREST"
+    },
+    {
+      "date": "2025-04-15",
+      "word": "ASHEN"
+    },
+    {
+      "date": "2025-04-16",
+      "word": "MORAL"
+    },
+    {
+      "date": "2025-04-17",
+      "word": "STOOD"
+    },
+    {
+      "date": "2025-04-18",
+      "word": "DIRGE"
+    },
+    {
+      "date": "2025-04-19",
+      "word": "INBOX"
+    },
+    {
+      "date": "2025-04-20",
+      "word": "PATCH"
+    },
+    {
+      "date": "2025-04-21",
+      "word": "SPATE"
+    },
+    {
+      "date": "2025-04-22",
+      "word": "ARTSY"
+    },
+    {
+      "date": "2025-04-23",
+      "word": "OZONE"
+    },
+    {
+      "date": "2025-04-24",
+      "word": "GENIE"
+    },
+    {
+      "date": "2025-04-25",
+      "word": "KNOWN"
+    },
+    {
+      "date": "2025-04-26",
+      "word": "CLASH"
+    },
+    {
+      "date": "2025-04-27",
+      "word": "WEEDY"
+    },
+    {
+      "date": "2025-04-28",
+      "word": "DUMMY"
+    },
+    {
+      "date": "2025-04-29",
+      "word": "BLISS"
+    },
+    {
+      "date": "2025-04-30",
+      "word": "IDLER"
+    },
+    {
+      "date": "2025-05-01",
+      "word": "ADEPT"
+    },
+    {
+      "date": "2025-05-02",
+      "word": "WHOSE"
+    },
+    {
+      "date": "2025-05-03",
+      "word": "PATSY"
+    },
+    {
+      "date": "2025-05-04",
+      "word": "TROUT"
+    },
+    {
+      "date": "2025-05-05",
+      "word": "SHUSH"
+    },
+    {
+      "date": "2025-05-06",
+      "word": "SUITE"
+    },
+    {
+      "date": "2025-05-07",
+      "word": "MACHO"
+    },
+    {
+      "date": "2025-05-08",
+      "word": "BALMY"
+    },
+    {
+      "date": "2025-05-09",
+      "word": "TRIPE"
+    },
+    {
+      "date": "2025-05-10",
+      "word": "YEAST"
+    },
+    {
+      "date": "2025-05-11",
+      "word": "DOWEL"
+    },
+    {
+      "date": "2025-05-12",
+      "word": "BICEP"
+    },
+    {
+      "date": "2025-05-13",
+      "word": "AWARE"
+    },
+    {
+      "date": "2025-05-14",
+      "word": "BONGO"
+    },
+    {
+      "date": "2025-05-15",
+      "word": "EAGER"
+    },
+    {
+      "date": "2025-05-16",
+      "word": "FIFTH"
+    },
+    {
+      "date": "2025-05-17",
+      "word": "GROWN"
+    },
+    {
+      "date": "2025-05-18",
+      "word": "LIVID"
+    },
+    {
+      "date": "2025-05-19",
+      "word": "PITCH"
+    },
+    {
+      "date": "2025-05-20",
+      "word": "BORNE"
+    },
+    {
+      "date": "2025-05-21",
+      "word": "ALARM"
+    },
+    {
+      "date": "2025-05-22",
+      "word": "FOLIO"
+    },
+    {
+      "date": "2025-05-23",
+      "word": "SHUCK"
+    },
+    {
+      "date": "2025-05-24",
+      "word": "SUEDE"
+    },
+    {
+      "date": "2025-05-25",
+      "word": "GRIFT"
+    },
+    {
+      "date": "2025-05-26",
+      "word": "DRONE"
+    },
+    {
+      "date": "2025-05-27",
+      "word": "SPORT"
+    },
+    {
+      "date": "2025-05-28",
+      "word": "POLAR"
+    },
+    {
+      "date": "2025-05-29",
+      "word": "QUASH"
+    },
+    {
+      "date": "2025-05-30",
+      "word": "IDIOM"
+    },
+    {
+      "date": "2025-05-31",
+      "word": "HABIT"
+    },
+    {
+      "date": "2025-06-01",
+      "word": "ROUGH"
+    },
+    {
+      "date": "2025-06-02",
+      "word": "PREEN"
+    },
+    {
+      "date": "2025-06-03",
+      "word": "ADMIN"
+    },
+    {
+      "date": "2025-06-04",
+      "word": "CEASE"
+    },
+    {
+      "date": "2025-06-05",
+      "word": "DATUM"
+    },
+    {
+      "date": "2025-06-06",
+      "word": "EDIFY"
+    },
+    {
+      "date": "2025-06-07",
+      "word": "REUSE"
+    },
+    {
+      "date": "2025-06-08",
+      "word": "LEASE"
+    },
+    {
+      "date": "2025-06-09",
+      "word": "BOARD"
+    },
+    {
+      "date": "2025-06-10",
+      "word": "TAFFY"
+    },
+    {
+      "date": "2025-06-11",
+      "word": "PLAID"
+    },
+    {
+      "date": "2025-06-12",
+      "word": "VIXEN"
+    },
+    {
+      "date": "2025-06-13",
+      "word": "BILGE"
+    },
+    {
+      "date": "2025-06-14",
+      "word": "GHOST"
+    },
+    {
+      "date": "2025-06-15",
+      "word": "QUAIL"
+    },
+    {
+      "date": "2025-06-16",
+      "word": "PETTY"
+    },
+    {
+      "date": "2025-06-17",
+      "word": "PRANK"
+    },
+    {
+      "date": "2025-06-18",
+      "word": "MUNCH"
+    },
+    {
+      "date": "2025-06-19",
+      "word": "CURIO"
+    },
+    {
+      "date": "2025-06-20",
+      "word": "TAUPE"
+    },
+    {
+      "date": "2025-06-21",
+      "word": "GLADE"
+    },
+    {
+      "date": "2025-06-22",
+      "word": "THRUM"
+    },
+    {
+      "date": "2025-06-23",
+      "word": "ODDLY"
+    },
+    {
+      "date": "2025-06-24",
+      "word": "ELITE"
+    },
+    {
+      "date": "2025-06-25",
+      "word": "COMFY"
+    },
+    {
+      "date": "2025-06-26",
+      "word": "OFFER"
+    },
+    {
+      "date": "2025-06-27",
+      "word": "PLAIN"
+    },
+    {
+      "date": "2025-06-28",
+      "word": "STUMP"
+    },
+    {
+      "date": "2025-06-29",
+      "word": "WITTY"
+    },
+    {
+      "date": "2025-06-30",
+      "word": "BLINK"
+    },
+    {
+      "date": "2025-07-01",
+      "word": "MOLDY"
+    },
+    {
+      "date": "2025-07-02",
+      "word": "INCUR"
+    },
+    {
+      "date": "2025-07-03",
+      "word": "POPPY"
+    },
+    {
+      "date": "2025-07-04",
+      "word": "CURVE"
+    },
+    {
+      "date": "2025-07-05",
+      "word": "BALER"
+    },
+    {
+      "date": "2025-07-06",
+      "word": "ATRIA"
+    },
+    {
+      "date": "2025-07-07",
+      "word": "STILT"
+    },
+    {
+      "date": "2025-07-08",
+      "word": "DREAD"
+    },
+    {
+      "date": "2025-07-09",
+      "word": "NOVEL"
+    },
+    {
+      "date": "2025-07-10",
+      "word": "JUMPY"
+    },
+    {
+      "date": "2025-07-11",
+      "word": "BRAND"
+    },
+    {
+      "date": "2025-07-12",
+      "word": "EXILE"
+    },
+    {
+      "date": "2025-07-13",
+      "word": "GNOME"
+    },
+    {
+      "date": "2025-07-14",
+      "word": "UNDID"
+    },
+    {
+      "date": "2025-07-15",
+      "word": "FOIST"
+    },
+    {
+      "date": "2025-07-16",
+      "word": "NERVY"
+    },
+    {
+      "date": "2025-07-17",
+      "word": "MODAL"
+    },
+    {
+      "date": "2025-07-18",
+      "word": "LORIS"
+    },
+    {
+      "date": "2025-07-19",
+      "word": "SWORD"
+    },
+    {
+      "date": "2025-07-20",
+      "word": "BLANK"
+    },
+    {
+      "date": "2025-07-21",
+      "word": "TIZZY"
+    },
+    {
+      "date": "2025-07-22",
+      "word": "BURNT"
+    },
+    {
+      "date": "2025-07-23",
+      "word": "WATER"
+    },
+    {
+      "date": "2025-07-24",
+      "word": "QUAKE"
+    },
+    {
+      "date": "2025-07-25",
+      "word": "GOFER"
+    },
+    {
+      "date": "2025-07-26",
+      "word": "HAUNT"
+    },
+    {
+      "date": "2025-07-27",
+      "word": "WHOLE"
+    },
+    {
+      "date": "2025-07-28",
+      "word": "SAVVY"
+    },
+    {
+      "date": "2025-07-29",
+      "word": "OMEGA"
+    },
+    {
+      "date": "2025-07-30",
+      "word": "ASSAY"
+    },
+    {
+      "date": "2025-07-31",
+      "word": "FRILL"
+    },
+    {
+      "date": "2025-08-01",
+      "word": "BANJO"
+    },
+    {
+      "date": "2025-08-02",
+      "word": "DAUNT"
+    },
+    {
+      "date": "2025-08-03",
+      "word": "LUMPY"
+    },
+    {
+      "date": "2025-08-04",
+      "word": "RIGID"
+    },
+    {
+      "date": "2025-08-05",
+      "word": "STORK"
+    },
+    {
+      "date": "2025-08-06",
+      "word": "GROAN"
+    },
+    {
+      "date": "2025-08-07",
+      "word": "CORAL"
+    },
+    {
+      "date": "2025-08-08",
+      "word": "IMBUE"
+    },
+    {
+      "date": "2025-08-09",
+      "word": "NASAL"
+    },
+    {
+      "date": "2025-08-10",
+      "word": "MINTY"
+    },
+    {
+      "date": "2025-08-11",
+      "word": "SOUTH"
+    },
+    {
+      "date": "2025-08-12",
+      "word": "NOMAD"
+    },
+    {
+      "date": "2025-08-13",
+      "word": "KEFIR"
+    },
+    {
+      "date": "2025-08-14",
+      "word": "KNELL"
+    },
+    {
+      "date": "2025-08-15",
+      "word": "LEVEL"
+    },
+    {
+      "date": "2025-08-16",
+      "word": "MATTE"
+    },
+    {
+      "date": "2025-08-17",
+      "word": "LOUSY"
+    },
+    {
+      "date": "2025-08-18",
+      "word": "ISSUE"
+    },
+    {
+      "date": "2025-08-19",
+      "word": "ROWDY"
+    },
+    {
+      "date": "2025-08-20",
+      "word": "LLAMA"
+    },
+    {
+      "date": "2025-08-21",
+      "word": "EXTOL"
+    },
+    {
+      "date": "2025-08-22",
+      "word": "RATTY"
+    },
+    {
+      "date": "2025-08-23",
+      "word": "UNION"
+    },
+    {
+      "date": "2025-08-24",
+      "word": "SPORE"
+    },
+    {
+      "date": "2025-08-25",
+      "word": "MIRTH"
+    },
+    {
+      "date": "2025-08-26",
+      "word": "ANNEX"
+    },
+    {
+      "date": "2025-08-27",
+      "word": "TOWER"
+    },
+    {
+      "date": "2025-08-28",
+      "word": "SPLIT"
+    },
+    {
+      "date": "2025-08-29",
+      "word": "GRAFT"
+    },
+    {
+      "date": "2025-08-30",
+      "word": "ELATE"
+    },
+    {
+      "date": "2025-08-31",
+      "word": "PETAL"
+    },
+    {
+      "date": "2025-09-01",
+      "word": "LEAST"
+    },
+    {
+      "date": "2025-09-02",
+      "word": "MIGHT"
+    },
+    {
+      "date": "2025-09-03",
+      "word": "FETCH"
+    },
+    {
+      "date": "2025-09-04",
+      "word": "BLEND"
+    },
+    {
+      "date": "2025-09-05",
+      "word": "DRIFT"
+    },
+    {
+      "date": "2025-09-06",
+      "word": "BULGE"
+    },
+    {
+      "date": "2025-09-07",
+      "word": "TENOR"
+    },
+    {
+      "date": "2025-09-08",
+      "word": "CHIRP"
+    },
+    {
+      "date": "2025-09-09",
+      "word": "TRICK"
+    },
+    {
+      "date": "2025-09-10",
+      "word": "POUTY"
+    },
+    {
+      "date": "2025-09-11",
+      "word": "CHAIR"
+    },
+    {
+      "date": "2025-09-12",
+      "word": "THROB"
+    },
+    {
+      "date": "2025-09-13",
+      "word": "NADIR"
+    },
+    {
+      "date": "2025-09-14",
+      "word": "NOISY"
+    },
+    {
+      "date": "2025-09-15",
+      "word": "ALONG"
+    },
+    {
+      "date": "2025-09-16",
+      "word": "LEFTY"
+    },
+    {
+      "date": "2025-09-17",
+      "word": "TEETH"
+    },
+    {
+      "date": "2025-09-18",
+      "word": "KNIFE"
+    },
+    {
+      "date": "2025-09-19",
+      "word": "LATER"
+    },
+    {
+      "date": "2025-09-20",
+      "word": "DEFER"
+    },
+    {
+      "date": "2025-09-21",
+      "word": "COVEN"
+    },
+    {
+      "date": "2025-09-22",
+      "word": "QUILL"
+    },
+    {
+      "date": "2025-09-23",
+      "word": "MOUTH"
+    },
+    {
+      "date": "2025-09-24",
+      "word": "BLUNT"
+    },
+    {
+      "date": "2025-09-25",
+      "word": "DRAPE"
+    },
+    {
+      "date": "2025-09-26",
+      "word": "DALLY"
+    },
+    {
+      "date": "2025-09-27",
+      "word": "FRITZ"
+    },
+    {
+      "date": "2025-09-28",
+      "word": "GOOEY"
+    },
+    {
+      "date": "2025-09-29",
+      "word": "CIVIL"
+    },
+    {
+      "date": "2025-09-30",
+      "word": "GEESE"
+    },
+    {
+      "date": "2025-10-01",
+      "word": "SPOIL"
+    },
+    {
+      "date": "2025-10-02",
+      "word": "WIDTH"
+    },
+    {
+      "date": "2025-10-03",
+      "word": "SPASM"
+    },
+    {
+      "date": "2025-10-04",
+      "word": "RELAY"
+    },
+    {
+      "date": "2025-10-05",
+      "word": "PLANE"
+    },
+    {
+      "date": "2025-10-06",
+      "word": "AMUSE"
+    },
+    {
+      "date": "2025-10-07",
+      "word": "NYLON"
+    },
+    {
+      "date": "2025-10-08",
+      "word": "ANNOY"
+    },
+    {
+      "date": "2025-10-09",
+      "word": "HARDY"
+    },
+    {
+      "date": "2025-10-10",
+      "word": "LEVER"
+    },
+    {
+      "date": "2025-10-11",
+      "word": "STACK"
+    },
+    {
+      "date": "2025-10-12",
+      "word": "WOUND"
+    },
+    {
+      "date": "2025-10-13",
+      "word": "BEARD"
+    },
+    {
+      "date": "2025-10-14",
+      "word": "FORUM"
+    },
+    {
+      "date": "2025-10-15",
+      "word": "SPOOF"
+    },
+    {
+      "date": "2025-10-16",
+      "word": "CATTY"
+    },
+    {
+      "date": "2025-10-17",
+      "word": "GROSS"
+    },
+    {
+      "date": "2025-10-18",
+      "word": "HAVEN"
+    },
+    {
+      "date": "2025-10-19",
+      "word": "IDEAL"
+    },
+    {
+      "date": "2025-10-20",
+      "word": "LIMBO"
+    },
+    {
+      "date": "2025-10-21",
+      "word": "DETOX"
+    },
+    {
+      "date": "2025-10-22",
+      "word": "STUNT"
+    },
+    {
+      "date": "2025-10-23",
+      "word": "DRILL"
+    },
+    {
+      "date": "2025-10-24",
+      "word": "TUBER"
+    },
+    {
+      "date": "2025-10-25",
+      "word": "GAUGE"
+    },
+    {
+      "date": "2025-10-26",
+      "word": "PLUMP"
+    },
+    {
+      "date": "2025-10-27",
+      "word": "FETID"
+    },
+    {
+      "date": "2025-10-28",
+      "word": "HOLLY"
+    },
+    {
+      "date": "2025-10-29",
+      "word": "GLARE"
+    },
+    {
+      "date": "2025-10-30",
+      "word": "LATHE"
+    },
+    {
+      "date": "2025-10-31",
+      "word": "ABHOR"
+    },
+    {
+      "date": "2025-11-01",
+      "word": "MOTEL"
+    },
+    {
+      "date": "2025-11-02",
+      "word": "RABID"
+    },
+    {
+      "date": "2025-11-03",
+      "word": "AWOKE"
+    },
+    {
+      "date": "2025-11-04",
+      "word": "VENUE"
+    },
+    {
+      "date": "2025-11-05",
+      "word": "SHORT"
+    },
+    {
+      "date": "2025-11-06",
+      "word": "GUISE"
+    },
+    {
+      "date": "2025-11-07",
+      "word": "PERIL"
+    },
+    {
+      "date": "2025-11-08",
+      "word": "ARISE"
+    },
+    {
+      "date": "2025-11-09",
+      "word": "FUGUE"
+    },
+    {
+      "date": "2025-11-10",
+      "word": "TABBY"
+    },
+    {
+      "date": "2025-11-11",
+      "word": "GIZMO"
+    },
+    {
+      "date": "2025-11-12",
+      "word": "DEUCE"
+    },
+    {
+      "date": "2025-11-13",
+      "word": "TINGE"
+    },
+    {
+      "date": "2025-11-14",
+      "word": "LURID"
+    },
+    {
+      "date": "2025-11-15",
+      "word": "CLUNG"
+    },
+    {
+      "date": "2025-11-16",
+      "word": "WIELD"
+    },
+    {
+      "date": "2025-11-17",
+      "word": "CLAMP"
+    },
+    {
+      "date": "2025-11-18",
+      "word": "OPINE"
+    },
+    {
+      "date": "2025-11-19",
+      "word": "MAKER"
+    },
+    {
+      "date": "2025-11-20",
+      "word": "GRAVE"
+    },
+    {
+      "date": "2025-11-21",
+      "word": "VOWEL"
+    },
+    {
+      "date": "2025-11-22",
+      "word": "THICK"
+    },
+    {
+      "date": "2025-11-23",
+      "word": "BUNNY"
+    },
+    {
+      "date": "2025-11-24",
+      "word": "DOUGH"
+    },
+    {
+      "date": "2025-11-25",
+      "word": "PLEAD"
+    },
+    {
+      "date": "2025-11-26",
+      "word": "HOVEL"
+    },
+    {
+      "date": "2025-11-27",
+      "word": "REMIT"
+    },
+    {
+      "date": "2025-11-28",
+      "word": "COLIC"
+    },
+    {
+      "date": "2025-11-29",
+      "word": "GRUFF"
+    },
+    {
+      "date": "2025-11-30",
+      "word": "MUGGY"
+    },
+    {
+      "date": "2025-12-01",
+      "word": "LEACH"
+    },
+    {
+      "date": "2025-12-02",
+      "word": "CACTI"
+    },
+    {
+      "date": "2025-12-03",
+      "word": "HASTE"
+    },
+    {
+      "date": "2025-12-04",
+      "word": "TULIP"
+    },
+    {
+      "date": "2025-12-05",
+      "word": "AMONG"
+    },
+    {
+      "date": "2025-12-06",
+      "word": "WAIST"
+    },
+    {
+      "date": "2025-12-07",
+      "word": "FLUTE"
+    },
+    {
+      "date": "2025-12-08",
+      "word": "GRAVY"
+    },
+    {
+      "date": "2025-12-09",
+      "word": "SNIDE"
+    },
+    {
+      "date": "2025-12-10",
+      "word": "ERASE"
+    },
+    {
+      "date": "2025-12-11",
+      "word": "GUESS"
+    },
+    {
+      "date": "2025-12-12",
+      "word": "TRUCK"
+    },
+    {
+      "date": "2025-12-13",
+      "word": "MISER"
+    },
+    {
+      "date": "2025-12-14",
+      "word": "SWING"
+    },
+    {
+      "date": "2025-12-15",
+      "word": "DODGY"
+    },
+    {
+      "date": "2025-12-16",
+      "word": "SEGUE"
+    },
+    {
+      "date": "2025-12-17",
+      "word": "GRASS"
+    },
+    {
+      "date": "2025-12-18",
+      "word": "RUGBY"
+    },
+    {
+      "date": "2025-12-19",
+      "word": "MYRRH"
+    },
+    {
+      "date": "2025-12-20",
+      "word": "WHITE"
+    },
+    {
+      "date": "2025-12-21",
+      "word": "QUILT"
+    },
+    {
+      "date": "2025-12-22",
+      "word": "CONCH"
+    },
+    {
+      "date": "2025-12-23",
+      "word": "GLINT"
+    },
+    {
+      "date": "2025-12-24",
+      "word": "SPOOL"
+    },
+    {
+      "date": "2025-12-25",
+      "word": "PRISM"
+    },
+    {
+      "date": "2025-12-26",
+      "word": "SPEED"
+    },
+    {
+      "date": "2025-12-27",
+      "word": "BATCH"
+    },
+    {
+      "date": "2025-12-28",
+      "word": "ABBOT"
+    },
+    {
+      "date": "2025-12-29",
+      "word": "FRUIT"
+    },
+    {
+      "date": "2025-12-30",
+      "word": "DECOR"
+    },
+    {
+      "date": "2025-12-31",
+      "word": "SIREN"
+    },
+    {
+      "date": "2026-01-01",
+      "word": "FABLE"
+    },
+    {
+      "date": "2026-01-02",
+      "word": "PROOF"
+    },
+    {
+      "date": "2026-01-03",
+      "word": "SITAR"
+    },
+    {
+      "date": "2026-01-04",
+      "word": "POSSE"
+    },
+    {
+      "date": "2026-01-05",
+      "word": "FILLY"
+    },
+    {
+      "date": "2026-01-06",
+      "word": "OOMPH"
+    },
+    {
+      "date": "2026-01-07",
+      "word": "PECAN"
+    },
+    {
+      "date": "2026-01-08",
+      "word": "BLAST"
+    },
+    {
+      "date": "2026-01-09",
+      "word": "EIGHT"
+    },
+    {
+      "date": "2026-01-10",
+      "word": "MANIC"
+    },
+    {
+      "date": "2026-01-11",
+      "word": "QUARK"
+    },
+    {
+      "date": "2026-01-12",
+      "word": "TRIAL"
+    },
+    {
+      "date": "2026-01-13",
+      "word": "GUMBO"
+    },
+    {
+      "date": "2026-01-14",
+      "word": "AVOID"
+    },
+    {
+      "date": "2026-01-15",
+      "word": "CHASM"
+    },
+    {
+      "date": "2026-01-16",
+      "word": "RACER"
+    },
+    {
+      "date": "2026-01-17",
+      "word": "FIERY"
+    },
+    {
+      "date": "2026-01-18",
+      "word": "SUMAC"
+    },
+    {
+      "date": "2026-01-19",
+      "word": "WAXEN"
+    },
+    {
+      "date": "2026-01-20",
+      "word": "SULLY"
+    },
+    {
+      "date": "2026-01-21",
+      "word": "CUBIC"
+    },
+    {
+      "date": "2026-01-22",
+      "word": "CLINK"
+    },
+    {
+      "date": "2026-01-23",
+      "word": "BARON"
+    },
+    {
+      "date": "2026-01-24",
+      "word": "CLIFF"
+    },
+    {
+      "date": "2026-01-25",
+      "word": "STRUT"
+    },
+    {
+      "date": "2026-01-26",
+      "word": "FREAK"
+    },
+    {
+      "date": "2026-01-27",
+      "word": "DUSKY"
+    },
+    {
+      "date": "2026-01-28",
+      "word": "CRUEL"
+    },
+    {
+      "date": "2026-01-29",
+      "word": "FLAKY"
+    },
+    {
+      "date": "2026-01-30",
+      "word": "JUMBO"
+    },
+    {
+      "date": "2026-01-31",
+      "word": "ALLOT"
+    },
+    {
+      "date": "2026-02-01",
+      "word": "SPINY"
+    },
+    {
+      "date": "2026-02-02",
+      "word": "CIGAR"
+    },
+    {
+      "date": "2026-02-03",
+      "word": "WEIGH"
+    },
+    {
+      "date": "2026-02-04",
+      "word": "CHIDE"
+    },
+    {
+      "date": "2026-02-05",
+      "word": "SWOOP"
+    },
+    {
+      "date": "2026-02-06",
+      "word": "GAVEL"
+    },
+    {
+      "date": "2026-02-07",
+      "word": "BLEAT"
+    },
+    {
+      "date": "2026-02-08",
+      "word": "EMBED"
+    },
+    {
+      "date": "2026-02-09",
+      "word": "CELLO"
+    },
+    {
+      "date": "2026-02-10",
+      "word": "SCENE"
+    },
+    {
+      "date": "2026-02-11",
+      "word": "VEGAN"
+    },
+    {
+      "date": "2026-02-12",
+      "word": "SURGE"
+    },
+    {
+      "date": "2026-02-13",
+      "word": "MOOCH"
+    },
+    {
+      "date": "2026-02-14",
+      "word": "BLOOM"
+    },
+    {
+      "date": "2026-02-15",
+      "word": "SKULL"
+    },
+    {
+      "date": "2026-02-16",
+      "word": "ROOST"
+    },
+    {
+      "date": "2026-02-17",
+      "word": "SQUAD"
+    },
+    {
+      "date": "2026-02-18",
+      "word": "MOGUL"
+    },
+    {
+      "date": "2026-02-19",
+      "word": "HOIST"
+    },
+    {
+      "date": "2026-02-20",
+      "word": "STANK"
+    },
+    {
+      "date": "2026-02-21",
+      "word": "AWAKE"
+    },
+    {
+      "date": "2026-02-22",
+      "word": "GUAVA"
+    },
+    {
+      "date": "2026-02-23",
+      "word": "ATTIC"
+    },
+    {
+      "date": "2026-02-24",
+      "word": "BUYER"
+    },
+    {
+      "date": "2026-02-25",
+      "word": "SHRED"
+    },
+    {
+      "date": "2026-02-26",
+      "word": "LANCE"
+    },
+    {
+      "date": "2026-02-27",
+      "word": "DIZZY"
+    },
+    {
+      "date": "2026-02-28",
+      "word": "HYDRA"
+    },
+    {
+      "date": "2026-03-01",
+      "word": "FLUKE"
+    },
+    {
+      "date": "2026-03-02",
+      "word": "SLIME"
+    },
+    {
+      "date": "2026-03-03",
+      "word": "LINEN"
+    },
+    {
+      "date": "2026-03-04",
+      "word": "THEFT"
+    },
+    {
+      "date": "2026-03-05",
+      "word": "SHEEP"
+    },
+    {
+      "date": "2026-03-06",
+      "word": "GUNKY"
+    },
+    {
+      "date": "2026-03-07",
+      "word": "VOGUE"
+    },
+    {
+      "date": "2026-03-08",
+      "word": "LOBBY"
+    },
+    {
+      "date": "2026-03-09",
+      "word": "HASTY"
+    },
+    {
+      "date": "2026-03-10",
+      "word": "SHOAL"
+    },
+    {
+      "date": "2026-03-11",
+      "word": "TEDDY"
+    },
+    {
+      "date": "2026-03-12",
+      "word": "SMELL"
+    },
+    {
+      "date": "2026-03-13",
+      "word": "EATEN"
+    },
+    {
+      "date": "2026-03-14",
+      "word": "ANKLE"
+    },
+    {
+      "date": "2026-03-15",
+      "word": "GRADE"
+    },
+    {
+      "date": "2026-03-16",
+      "word": "DRAMA"
+    },
+    {
+      "date": "2026-03-17",
+      "word": "CLASP"
+    },
+    {
+      "date": "2026-03-18",
+      "word": "AMPLY"
+    },
+    {
+      "date": "2026-03-19",
+      "word": "REHAB"
+    },
+    {
+      "date": "2026-03-20",
+      "word": "OASIS"
+    },
+    {
+      "date": "2026-03-21",
+      "word": "SLICK"
+    },
+    {
+      "date": "2026-03-22",
+      "word": "BASIL"
+    },
+    {
+      "date": "2026-03-23",
+      "word": "SERIF"
+    },
+    {
+      "date": "2026-03-24",
+      "word": "BROOD"
+    },
+    {
+      "date": "2026-03-25",
+      "word": "WISER"
+    },
+    {
+      "date": "2026-03-26",
+      "word": "BEFIT"
+    },
+    {
+      "date": "2026-03-27",
+      "word": "IVORY"
+    },
+    {
+      "date": "2026-03-28",
+      "word": "AFOOT"
+    },
+    {
+      "date": "2026-03-29",
+      "word": "CHUMP"
+    },
+    {
+      "date": "2026-03-30",
+      "word": "COMET"
+    },
+    {
+      "date": "2026-03-31",
+      "word": "SWAMP"
+    },
+    {
+      "date": "2026-04-01",
+      "word": "FIZZY"
+    },
+    {
+      "date": "2026-04-02",
+      "word": "SOBER"
+    },
+    {
+      "date": "2026-04-03",
+      "word": "SINGE"
+    },
+    {
+      "date": "2026-04-04",
+      "word": "SANDY"
+    },
+    {
+      "date": "2026-04-05",
+      "word": "ENVOY"
+    },
+    {
+      "date": "2026-04-06",
+      "word": "SWORN"
+    },
+    {
+      "date": "2026-04-07",
+      "word": "DENSE"
+    },
+    {
+      "date": "2026-04-08",
+      "word": "INLET"
+    },
+    {
+      "date": "2026-04-09",
+      "word": "LADEN"
+    },
+    {
+      "date": "2026-04-10",
+      "word": "CAROM"
+    },
+    {
+      "date": "2026-04-11",
+      "word": "PRUDE"
+    },
+    {
+      "date": "2026-04-12",
+      "word": "ALLEY"
+    },
+    {
+      "date": "2026-04-13",
+      "word": "ELFIN"
+    },
+    {
+      "date": "2026-04-14",
+      "word": "CYCLE"
+    },
+    {
+      "date": "2026-04-15",
+      "word": "BEGUN"
+    },
+    {
+      "date": "2026-04-16",
+      "word": "CUBIT"
+    },
+    {
+      "date": "2026-04-17",
+      "word": "BELLE"
+    },
+    {
+      "date": "2026-04-18",
+      "word": "TOADY"
+    },
+    {
+      "date": "2026-04-19",
+      "word": "STAND"
+    },
+    {
+      "date": "2026-04-20",
+      "word": "WEAVE"
+    },
+    {
+      "date": "2026-04-21",
+      "word": "CLUMP"
+    },
+    {
+      "date": "2026-04-22",
+      "word": "SNORE"
+    },
+    {
+      "date": "2026-04-23",
+      "word": "TWEET"
+    },
+    {
+      "date": "2026-04-24",
+      "word": "DRUNK"
+    },
+    {
+      "date": "2026-04-25",
+      "word": "WOMEN"
+    },
+    {
+      "date": "2026-04-26",
+      "word": "GLOSS"
+    },
+    {
+      "date": "2026-04-27",
+      "word": "EERIE"
+    },
+    {
+      "date": "2026-04-28",
+      "word": "QUACK"
+    },
+    {
+      "date": "2026-04-29",
+      "word": "RURAL"
+    },
+    {
+      "date": "2026-04-30",
+      "word": "CROCK"
+    },
+    {
+      "date": "2026-05-01",
+      "word": "PLUME"
+    },
+    {
+      "date": "2026-05-02",
+      "word": "BRING"
+    },
+    {
+      "date": "2026-05-03",
+      "word": "PUFFY"
+    },
+    {
+      "date": "2026-05-04",
+      "word": "RISER"
+    },
+    {
+      "date": "2026-05-05",
+      "word": "LATCH"
+    }
+  ],
+  "words": [
+    "ABACK",
+    "ABASE",
+    "ABATE",
+    "ABBEY",
+    "ABBOT",
+    "ABHOR",
+    "ABIDE",
+    "ABOUT",
+    "ABOVE",
+    "ABYSS",
+    "ACORN",
+    "ACRID",
+    "ACTOR",
+    "ACUTE",
+    "ADAGE",
+    "ADAPT",
+    "ADEPT",
+    "ADMIN",
+    "ADMIT",
+    "ADOBE",
+    "ADOPT",
+    "ADORE",
+    "ADULT",
+    "AFFIX",
+    "AFOOT",
+    "AFTER",
+    "AGAIN",
+    "AGAPE",
+    "AGATE",
+    "AGENT",
+    "AGILE",
+    "AGING",
+    "AGLOW",
+    "AGONY",
+    "AGREE",
+    "AHEAD",
+    "AISLE",
+    "ALARM",
+    "ALBUM",
+    "ALERT",
+    "ALIEN",
+    "ALIKE",
+    "ALIVE",
+    "ALLEY",
+    "ALLOT",
+    "ALLOW",
+    "ALOFT",
+    "ALONE",
+    "ALONG",
+    "ALOOF",
+    "ALOUD",
+    "ALPHA",
+    "ALTAR",
+    "ALTER",
+    "AMASS",
+    "AMBER",
+    "AMBLE",
+    "AMISS",
+    "AMONG",
+    "AMPLE",
+    "AMPLY",
+    "AMUSE",
+    "ANGEL",
+    "ANGER",
+    "ANGLE",
+    "ANGRY",
+    "ANGST",
+    "ANKLE",
+    "ANNEX",
+    "ANNOY",
+    "ANODE",
+    "ANTIC",
+    "ANVIL",
+    "AORTA",
+    "APART",
+    "APHID",
+    "APPLE",
+    "APPLY",
+    "APRON",
+    "APTLY",
+    "ARBOR",
+    "ARDOR",
+    "ARGUE",
+    "ARISE",
+    "AROMA",
+    "ARROW",
+    "ARTSY",
+    "ASCOT",
+    "ASHEN",
+    "ASIDE",
+    "ASKEW",
+    "ASSAY",
+    "ASSET",
+    "ATLAS",
+    "ATOLL",
+    "ATONE",
+    "ATRIA",
+    "ATTIC",
+    "AUDIO",
+    "AUDIT",
+    "AVAIL",
+    "AVERT",
+    "AVOID",
+    "AWAIT",
+    "AWAKE",
+    "AWARD",
+    "AWARE",
+    "AWASH",
+    "AWFUL",
+    "AWOKE",
+    "AXIOM",
+    "AZURE",
+    "BACON",
+    "BADGE",
+    "BADLY",
+    "BAGEL",
+    "BAKER",
+    "BALER",
+    "BALMY",
+    "BALSA",
+    "BANAL",
+    "BANJO",
+    "BARGE",
+    "BARON",
+    "BASIC",
+    "BASIL",
+    "BASIN",
+    "BASTE",
+    "BATCH",
+    "BATHE",
+    "BATON",
+    "BATTY",
+    "BAWDY",
+    "BAYOU",
+    "BEACH",
+    "BEADY",
+    "BEARD",
+    "BEAST",
+    "BEAUT",
+    "BEEFY",
+    "BEFIT",
+    "BEGET",
+    "BEGIN",
+    "BEGUN",
+    "BEING",
+    "BELCH",
+    "BELIE",
+    "BELLE",
+    "BELLY",
+    "BELOW",
+    "BENCH",
+    "BERET",
+    "BERTH",
+    "BESET",
+    "BEVEL",
+    "BICEP",
+    "BILGE",
+    "BINGE",
+    "BIOME",
+    "BIRCH",
+    "BIRTH",
+    "BLACK",
+    "BLADE",
+    "BLAME",
+    "BLAND",
+    "BLANK",
+    "BLARE",
+    "BLAST",
+    "BLAZE",
+    "BLEAK",
+    "BLEAT",
+    "BLEED",
+    "BLEEP",
+    "BLEND",
+    "BLIMP",
+    "BLINK",
+    "BLISS",
+    "BLOCK",
+    "BLOKE",
+    "BLOND",
+    "BLOOM",
+    "BLOWN",
+    "BLUFF",
+    "BLUNT",
+    "BLURB",
+    "BLURT",
+    "BLUSH",
+    "BOARD",
+    "BOAST",
+    "BONGO",
+    "BONUS",
+    "BOOBY",
+    "BOOST",
+    "BOOTY",
+    "BOOZE",
+    "BOOZY",
+    "BORAX",
+    "BORNE",
+    "BOSSY",
+    "BOUGH",
+    "BOXER",
+    "BRACE",
+    "BRAID",
+    "BRAIN",
+    "BRAKE",
+    "BRAND",
+    "BRASH",
+    "BRASS",
+    "BRAVE",
+    "BRAVO",
+    "BRAWN",
+    "BREAD",
+    "BREAK",
+    "BREED",
+    "BRIAR",
+    "BRIBE",
+    "BRIDE",
+    "BRIEF",
+    "BRINE",
+    "BRING",
+    "BRINK",
+    "BRINY",
+    "BRISK",
+    "BROAD",
+    "BROKE",
+    "BROOD",
+    "BROOK",
+    "BROOM",
+    "BROTH",
+    "BROWN",
+    "BRUSH",
+    "BRUTE",
+    "BUDDY",
+    "BUGGY",
+    "BUGLE",
+    "BUILD",
+    "BUILT",
+    "BULGE",
+    "BULKY",
+    "BULLY",
+    "BUNCH",
+    "BUNNY",
+    "BURLY",
+    "BURNT",
+    "BUYER",
+    "CABLE",
+    "CACAO",
+    "CACHE",
+    "CACTI",
+    "CADET",
+    "CAMEL",
+    "CAMEO",
+    "CANDY",
+    "CANNY",
+    "CANOE",
+    "CANON",
+    "CAPER",
+    "CARAT",
+    "CARGO",
+    "CAROL",
+    "CAROM",
+    "CARRY",
+    "CARVE",
+    "CATCH",
+    "CATER",
+    "CATTY",
+    "CAULK",
+    "CAUSE",
+    "CEASE",
+    "CEDAR",
+    "CELLO",
+    "CHAFE",
+    "CHAIN",
+    "CHAIR",
+    "CHALK",
+    "CHAMP",
+    "CHANT",
+    "CHAOS",
+    "CHARD",
+    "CHARM",
+    "CHART",
+    "CHASE",
+    "CHASM",
+    "CHEAP",
+    "CHEAT",
+    "CHECK",
+    "CHEEK",
+    "CHEER",
+    "CHEST",
+    "CHIDE",
+    "CHIEF",
+    "CHILD",
+    "CHILL",
+    "CHIME",
+    "CHIRP",
+    "CHOCK",
+    "CHOIR",
+    "CHOKE",
+    "CHORD",
+    "CHORE",
+    "CHOSE",
+    "CHUMP",
+    "CHUNK",
+    "CHUTE",
+    "CIDER",
+    "CIGAR",
+    "CINCH",
+    "CIRCA",
+    "CIVIC",
+    "CIVIL",
+    "CLAMP",
+    "CLASH",
+    "CLASP",
+    "CLASS",
+    "CLEAN",
+    "CLEAR",
+    "CLEFT",
+    "CLERK",
+    "CLICK",
+    "CLIFF",
+    "CLIMB",
+    "CLING",
+    "CLINK",
+    "CLOAK",
+    "CLOCK",
+    "CLONE",
+    "CLOSE",
+    "CLOTH",
+    "CLOUD",
+    "CLOVE",
+    "CLOWN",
+    "CLUCK",
+    "CLUMP",
+    "CLUNG",
+    "COACH",
+    "COAST",
+    "COCOA",
+    "COLIC",
+    "COLON",
+    "COMET",
+    "COMFY",
+    "COMMA",
+    "CONCH",
+    "CONDO",
+    "CONIC",
+    "CORAL",
+    "CORER",
+    "CORNY",
+    "COULD",
+    "COUNT",
+    "COURT",
+    "COVEN",
+    "COVER",
+    "COVET",
+    "COWER",
+    "COYLY",
+    "CRAFT",
+    "CRAMP",
+    "CRANE",
+    "CRANK",
+    "CRASS",
+    "CRATE",
+    "CRAVE",
+    "CRAWL",
+    "CRAZE",
+    "CRAZY",
+    "CREAK",
+    "CREAM",
+    "CREDO",
+    "CREPE",
+    "CREPT",
+    "CREST",
+    "CRIME",
+    "CRIMP",
+    "CRISP",
+    "CROAK",
+    "CROCK",
+    "CRONE",
+    "CROOK",
+    "CROSS",
+    "CROWD",
+    "CROWN",
+    "CRUEL",
+    "CRUMB",
+    "CRUSH",
+    "CRUST",
+    "CRYPT",
+    "CUBIC",
+    "CUBIT",
+    "CUMIN",
+    "CURIO",
+    "CURLY",
+    "CURSE",
+    "CURVE",
+    "CYBER",
+    "CYCLE",
+    "CYNIC",
+    "DADDY",
+    "DAISY",
+    "DALLY",
+    "DANCE",
+    "DANDY",
+    "DATUM",
+    "DAUNT",
+    "DEATH",
+    "DEBIT",
+    "DEBUG",
+    "DEBUT",
+    "DECAL",
+    "DECAY",
+    "DECOR",
+    "DECOY",
+    "DECRY",
+    "DEFER",
+    "DEITY",
+    "DELAY",
+    "DELTA",
+    "DELVE",
+    "DENIM",
+    "DENSE",
+    "DEPOT",
+    "DEPTH",
+    "DETER",
+    "DETOX",
+    "DEUCE",
+    "DEVIL",
+    "DIARY",
+    "DICEY",
+    "DIGIT",
+    "DINER",
+    "DINGO",
+    "DINGY",
+    "DIRGE",
+    "DISCO",
+    "DITTO",
+    "DITTY",
+    "DIZZY",
+    "DODGE",
+    "DODGY",
+    "DOGMA",
+    "DOING",
+    "DOLLY",
+    "DONOR",
+    "DONUT",
+    "DOPEY",
+    "DOUBT",
+    "DOUGH",
+    "DOWEL",
+    "DOWRY",
+    "DOZEN",
+    "DRAFT",
+    "DRAIN",
+    "DRAMA",
+    "DRAPE",
+    "DRAWN",
+    "DREAD",
+    "DREAM",
+    "DRIFT",
+    "DRILL",
+    "DRINK",
+    "DRIVE",
+    "DROLL",
+    "DRONE",
+    "DROOL",
+    "DROOP",
+    "DROVE",
+    "DRUNK",
+    "DRYER",
+    "DUCHY",
+    "DUMMY",
+    "DUSKY",
+    "DUTCH",
+    "DUVET",
+    "DWARF",
+    "DWELL",
+    "DWELT",
+    "EAGER",
+    "EAGLE",
+    "EARLY",
+    "EARTH",
+    "EASEL",
+    "EATEN",
+    "EBONY",
+    "EDICT",
+    "EDIFY",
+    "EERIE",
+    "EGRET",
+    "EIGHT",
+    "EJECT",
+    "ELATE",
+    "ELBOW",
+    "ELDER",
+    "ELFIN",
+    "ELITE",
+    "ELOPE",
+    "ELUDE",
+    "EMAIL",
+    "EMBED",
+    "EMBER",
+    "EMPTY",
+    "ENACT",
+    "ENDOW",
+    "ENEMA",
+    "ENJOY",
+    "ENNUI",
+    "ENSUE",
+    "ENTER",
+    "ENVOY",
+    "EPOCH",
+    "EPOXY",
+    "EQUAL",
+    "EQUIP",
+    "ERASE",
+    "ERODE",
+    "ERROR",
+    "ERUPT",
+    "ESSAY",
+    "ETHER",
+    "ETHIC",
+    "ETHOS",
+    "EVADE",
+    "EVENT",
+    "EVERY",
+    "EVOKE",
+    "EXACT",
+    "EXALT",
+    "EXCEL",
+    "EXERT",
+    "EXILE",
+    "EXIST",
+    "EXPEL",
+    "EXTOL",
+    "EXTRA",
+    "EXULT",
+    "FABLE",
+    "FACET",
+    "FAINT",
+    "FAITH",
+    "FALSE",
+    "FANCY",
+    "FARCE",
+    "FAULT",
+    "FAVOR",
+    "FEAST",
+    "FEIGN",
+    "FERAL",
+    "FERRY",
+    "FETCH",
+    "FETID",
+    "FEVER",
+    "FEWER",
+    "FIBER",
+    "FIELD",
+    "FIEND",
+    "FIERY",
+    "FIFTH",
+    "FIFTY",
+    "FILET",
+    "FILLY",
+    "FINAL",
+    "FINCH",
+    "FINER",
+    "FIRST",
+    "FISHY",
+    "FIXER",
+    "FIZZY",
+    "FJORD",
+    "FLAIL",
+    "FLAIR",
+    "FLAKE",
+    "FLAKY",
+    "FLAME",
+    "FLANK",
+    "FLARE",
+    "FLASH",
+    "FLASK",
+    "FLESH",
+    "FLICK",
+    "FLING",
+    "FLINT",
+    "FLIRT",
+    "FLOAT",
+    "FLOCK",
+    "FLOOD",
+    "FLOOR",
+    "FLORA",
+    "FLOSS",
+    "FLOUR",
+    "FLOUT",
+    "FLOWN",
+    "FLUFF",
+    "FLUKE",
+    "FLUME",
+    "FLUNG",
+    "FLUNK",
+    "FLUTE",
+    "FLYER",
+    "FOAMY",
+    "FOCAL",
+    "FOCUS",
+    "FOGGY",
+    "FOIST",
+    "FOLIO",
+    "FOLLY",
+    "FORAY",
+    "FORCE",
+    "FORGE",
+    "FORGO",
+    "FORTE",
+    "FORTH",
+    "FORTY",
+    "FORUM",
+    "FOUND",
+    "FOYER",
+    "FRAIL",
+    "FRAME",
+    "FRANK",
+    "FREAK",
+    "FRESH",
+    "FRIED",
+    "FRILL",
+    "FRITZ",
+    "FROCK",
+    "FROND",
+    "FRONT",
+    "FROST",
+    "FROTH",
+    "FROWN",
+    "FROZE",
+    "FRUIT",
+    "FUGUE",
+    "FULLY",
+    "FUNGI",
+    "FUNKY",
+    "FUNNY",
+    "FUZZY",
+    "GAMER",
+    "GAMMA",
+    "GAMUT",
+    "GAUDY",
+    "GAUGE",
+    "GAUNT",
+    "GAUZE",
+    "GAVEL",
+    "GAWKY",
+    "GECKO",
+    "GEESE",
+    "GENIE",
+    "GENRE",
+    "GHOST",
+    "GHOUL",
+    "GIANT",
+    "GIDDY",
+    "GIRTH",
+    "GIVEN",
+    "GIZMO",
+    "GLADE",
+    "GLAND",
+    "GLARE",
+    "GLASS",
+    "GLAZE",
+    "GLEAM",
+    "GLEAN",
+    "GLIDE",
+    "GLINT",
+    "GLOAT",
+    "GLOBE",
+    "GLOOM",
+    "GLORY",
+    "GLOSS",
+    "GLOVE",
+    "GLYPH",
+    "GNASH",
+    "GNOME",
+    "GOFER",
+    "GOING",
+    "GOLEM",
+    "GONER",
+    "GOODY",
+    "GOOEY",
+    "GOOFY",
+    "GOOSE",
+    "GORGE",
+    "GOUGE",
+    "GRACE",
+    "GRADE",
+    "GRAFT",
+    "GRAIL",
+    "GRAIN",
+    "GRAND",
+    "GRANT",
+    "GRAPH",
+    "GRASP",
+    "GRASS",
+    "GRATE",
+    "GRAVE",
+    "GRAVY",
+    "GREAT",
+    "GREED",
+    "GREEN",
+    "GREET",
+    "GRIEF",
+    "GRIFT",
+    "GRIME",
+    "GRIMY",
+    "GRIND",
+    "GRIPE",
+    "GROAN",
+    "GROIN",
+    "GROOM",
+    "GROSS",
+    "GROUP",
+    "GROUT",
+    "GROVE",
+    "GROWL",
+    "GROWN",
+    "GRUEL",
+    "GRUFF",
+    "GUANO",
+    "GUARD",
+    "GUAVA",
+    "GUESS",
+    "GUEST",
+    "GUIDE",
+    "GUILD",
+    "GUILE",
+    "GUISE",
+    "GULLY",
+    "GUMBO",
+    "GUMMY",
+    "GUNKY",
+    "GUPPY",
+    "GUSTY",
+    "HABIT",
+    "HAIRY",
+    "HALVE",
+    "HANDY",
+    "HAPPY",
+    "HARDY",
+    "HARSH",
+    "HASTE",
+    "HASTY",
+    "HATCH",
+    "HATER",
+    "HAUNT",
+    "HAVEN",
+    "HAVOC",
+    "HAZEL",
+    "HEADY",
+    "HEARD",
+    "HEART",
+    "HEATH",
+    "HEAVE",
+    "HEAVY",
+    "HEFTY",
+    "HEIST",
+    "HELIX",
+    "HELLO",
+    "HENCE",
+    "HERON",
+    "HILLY",
+    "HINGE",
+    "HIPPO",
+    "HITCH",
+    "HOARD",
+    "HOBBY",
+    "HOIST",
+    "HOLLY",
+    "HOMER",
+    "HONEY",
+    "HORDE",
+    "HORSE",
+    "HOTEL",
+    "HOUND",
+    "HOUSE",
+    "HOVEL",
+    "HOVER",
+    "HOWDY",
+    "HUMAN",
+    "HUMID",
+    "HUMOR",
+    "HUMPH",
+    "HUNCH",
+    "HUNKY",
+    "HURRY",
+    "HUTCH",
+    "HYDRA",
+    "HYENA",
+    "HYPER",
+    "ICING",
+    "IDEAL",
+    "IDIOM",
+    "IDLER",
+    "IGLOO",
+    "IMAGE",
+    "IMBUE",
+    "IMPEL",
+    "INANE",
+    "INBOX",
+    "INCUR",
+    "INDEX",
+    "INDIE",
+    "INEPT",
+    "INERT",
+    "INFER",
+    "INLAY",
+    "INLET",
+    "INNER",
+    "INPUT",
+    "INTER",
+    "INTRO",
+    "IONIC",
+    "IRATE",
+    "IRONY",
+    "ISLET",
+    "ISSUE",
+    "ITCHY",
+    "IVORY",
+    "JAUNT",
+    "JAZZY",
+    "JELLY",
+    "JERKY",
+    "JEWEL",
+    "JIFFY",
+    "JOINT",
+    "JOKER",
+    "JOLLY",
+    "JOUST",
+    "JUDGE",
+    "JUICE",
+    "JUMBO",
+    "JUMPY",
+    "KARMA",
+    "KAYAK",
+    "KAZOO",
+    "KEBAB",
+    "KEFIR",
+    "KHAKI",
+    "KIOSK",
+    "KNACK",
+    "KNAVE",
+    "KNEAD",
+    "KNEEL",
+    "KNELL",
+    "KNELT",
+    "KNIFE",
+    "KNOCK",
+    "KNOLL",
+    "KNOWN",
+    "KOALA",
+    "KRILL",
+    "LABEL",
+    "LABOR",
+    "LADEN",
+    "LADLE",
+    "LAGER",
+    "LANCE",
+    "LANKY",
+    "LAPEL",
+    "LAPSE",
+    "LARGE",
+    "LARVA",
+    "LASER",
+    "LASSO",
+    "LATCH",
+    "LATER",
+    "LATHE",
+    "LATTE",
+    "LAUGH",
+    "LAYER",
+    "LEACH",
+    "LEAFY",
+    "LEAKY",
+    "LEAPT",
+    "LEARN",
+    "LEASE",
+    "LEASH",
+    "LEAST",
+    "LEAVE",
+    "LEDGE",
+    "LEECH",
+    "LEERY",
+    "LEFTY",
+    "LEGGY",
+    "LEMON",
+    "LEMUR",
+    "LEVEL",
+    "LEVER",
+    "LIBEL",
+    "LIGHT",
+    "LILAC",
+    "LIMBO",
+    "LIMIT",
+    "LINEN",
+    "LINER",
+    "LINGO",
+    "LITHE",
+    "LIVER",
+    "LIVID",
+    "LLAMA",
+    "LOBBY",
+    "LOCAL",
+    "LOCUS",
+    "LODGE",
+    "LOFTY",
+    "LOGIC",
+    "LOOPY",
+    "LORIS",
+    "LOSER",
+    "LOUSE",
+    "LOUSY",
+    "LOVER",
+    "LOWER",
+    "LOWLY",
+    "LOYAL",
+    "LUCID",
+    "LUCKY",
+    "LUMPY",
+    "LUNAR",
+    "LUNCH",
+    "LUNGE",
+    "LURID",
+    "LUSTY",
+    "LYING",
+    "MACAW",
+    "MACHO",
+    "MADAM",
+    "MADLY",
+    "MAGIC",
+    "MAGMA",
+    "MAIZE",
+    "MAJOR",
+    "MAKER",
+    "MAMBO",
+    "MANGA",
+    "MANGO",
+    "MANIA",
+    "MANIC",
+    "MANLY",
+    "MANOR",
+    "MAPLE",
+    "MARCH",
+    "MARRY",
+    "MARSH",
+    "MASON",
+    "MASSE",
+    "MATCH",
+    "MATEY",
+    "MATTE",
+    "MAUVE",
+    "MAXIM",
+    "MAYBE",
+    "MAYOR",
+    "MEALY",
+    "MEANT",
+    "MEDAL",
+    "MEDIA",
+    "MEDIC",
+    "MELON",
+    "MERCY",
+    "MERGE",
+    "MERIT",
+    "MERRY",
+    "METAL",
+    "METER",
+    "METRO",
+    "MICRO",
+    "MIDGE",
+    "MIDST",
+    "MIGHT",
+    "MIMIC",
+    "MINCE",
+    "MINER",
+    "MINTY",
+    "MINUS",
+    "MIRTH",
+    "MISER",
+    "MODAL",
+    "MODEL",
+    "MODEM",
+    "MOGUL",
+    "MOIST",
+    "MOLAR",
+    "MOLDY",
+    "MOMMY",
+    "MONEY",
+    "MONTH",
+    "MOOCH",
+    "MOOSE",
+    "MORAL",
+    "MOSSY",
+    "MOTEL",
+    "MOTOR",
+    "MOTTO",
+    "MOULT",
+    "MOUNT",
+    "MOURN",
+    "MOUSE",
+    "MOUTH",
+    "MOVIE",
+    "MUCKY",
+    "MUGGY",
+    "MULCH",
+    "MUMMY",
+    "MUNCH",
+    "MURAL",
+    "MUSHY",
+    "MUSIC",
+    "MUSTY",
+    "MYRRH",
+    "NADIR",
+    "NAIVE",
+    "NANNY",
+    "NASAL",
+    "NASTY",
+    "NATAL",
+    "NAVAL",
+    "NAVEL",
+    "NEEDY",
+    "NEIGH",
+    "NERDY",
+    "NERVE",
+    "NERVY",
+    "NEVER",
+    "NICER",
+    "NICHE",
+    "NIGHT",
+    "NINJA",
+    "NINTH",
+    "NOBLE",
+    "NOISE",
+    "NOISY",
+    "NOMAD",
+    "NORTH",
+    "NOVEL",
+    "NUDGE",
+    "NURSE",
+    "NYLON",
+    "NYMPH",
+    "OASIS",
+    "OCCUR",
+    "OCEAN",
+    "OCTET",
+    "ODDLY",
+    "OFFAL",
+    "OFFER",
+    "OFTEN",
+    "OLDER",
+    "OLIVE",
+    "OMEGA",
+    "ONION",
+    "ONSET",
+    "OOMPH",
+    "OPERA",
+    "OPINE",
+    "ORDER",
+    "ORGAN",
+    "OTHER",
+    "OTTER",
+    "OUGHT",
+    "OUNCE",
+    "OUTDO",
+    "OUTER",
+    "OVERT",
+    "OWNER",
+    "OXIDE",
+    "OZONE",
+    "PAINT",
+    "PANEL",
+    "PANIC",
+    "PAPAL",
+    "PAPER",
+    "PARER",
+    "PARRY",
+    "PARTY",
+    "PASTA",
+    "PATCH",
+    "PATIO",
+    "PATSY",
+    "PATTY",
+    "PAUSE",
+    "PEACE",
+    "PEACH",
+    "PEARL",
+    "PECAN",
+    "PEDAL",
+    "PENNE",
+    "PERCH",
+    "PERIL",
+    "PERKY",
+    "PESKY",
+    "PETAL",
+    "PETTY",
+    "PHASE",
+    "PHONE",
+    "PHONY",
+    "PHOTO",
+    "PIANO",
+    "PICKY",
+    "PIECE",
+    "PIETY",
+    "PILOT",
+    "PINCH",
+    "PINEY",
+    "PINKY",
+    "PINTO",
+    "PIOUS",
+    "PIPER",
+    "PIQUE",
+    "PITCH",
+    "PITHY",
+    "PIXEL",
+    "PIXIE",
+    "PLACE",
+    "PLAID",
+    "PLAIN",
+    "PLAIT",
+    "PLANE",
+    "PLANK",
+    "PLANT",
+    "PLATE",
+    "PLAZA",
+    "PLEAD",
+    "PLEAT",
+    "PLUCK",
+    "PLUMB",
+    "PLUME",
+    "PLUMP",
+    "PLUNK",
+    "POINT",
+    "POISE",
+    "POKER",
+    "POLAR",
+    "POLKA",
+    "POLYP",
+    "POPPY",
+    "PORCH",
+    "POSSE",
+    "POUND",
+    "POUTY",
+    "POWER",
+    "PRANK",
+    "PREEN",
+    "PRESS",
+    "PRICE",
+    "PRICK",
+    "PRIDE",
+    "PRIME",
+    "PRIMO",
+    "PRIMP",
+    "PRINT",
+    "PRIOR",
+    "PRISM",
+    "PRIZE",
+    "PROBE",
+    "PRONE",
+    "PRONG",
+    "PROOF",
+    "PROSE",
+    "PROUD",
+    "PROVE",
+    "PROWL",
+    "PROXY",
+    "PRUDE",
+    "PRUNE",
+    "PSALM",
+    "PUFFY",
+    "PULPY",
+    "PUPIL",
+    "PURGE",
+    "QUACK",
+    "QUAIL",
+    "QUAKE",
+    "QUALM",
+    "QUARK",
+    "QUART",
+    "QUASH",
+    "QUEEN",
+    "QUERY",
+    "QUEST",
+    "QUEUE",
+    "QUICK",
+    "QUIET",
+    "QUILL",
+    "QUILT",
+    "QUIRK",
+    "QUITE",
+    "QUOTA",
+    "QUOTE",
+    "RABID",
+    "RACER",
+    "RADIO",
+    "RAINY",
+    "RAISE",
+    "RAMEN",
+    "RANCH",
+    "RANGE",
+    "RAPID",
+    "RATIO",
+    "RATTY",
+    "RAYON",
+    "REACH",
+    "REACT",
+    "READY",
+    "REALM",
+    "REBEL",
+    "REBUS",
+    "REBUT",
+    "RECAP",
+    "RECUR",
+    "REFER",
+    "REGAL",
+    "REHAB",
+    "RELAX",
+    "RELAY",
+    "RELIC",
+    "REMIT",
+    "RENEW",
+    "REPAY",
+    "REPEL",
+    "RERUN",
+    "RESIN",
+    "RETCH",
+    "RETRO",
+    "RETRY",
+    "REUSE",
+    "REVEL",
+    "REVUE",
+    "RHINO",
+    "RHYME",
+    "RIDER",
+    "RIDGE",
+    "RIGHT",
+    "RIGID",
+    "RIPER",
+    "RISEN",
+    "RISER",
+    "RIVAL",
+    "RIVET",
+    "ROACH",
+    "ROBIN",
+    "ROBOT",
+    "ROCKY",
+    "RODEO",
+    "ROGUE",
+    "ROOMY",
+    "ROOST",
+    "ROUGE",
+    "ROUGH",
+    "ROUND",
+    "ROUSE",
+    "ROUTE",
+    "ROVER",
+    "ROWDY",
+    "ROWER",
+    "ROYAL",
+    "RUDDY",
+    "RUDER",
+    "RUGBY",
+    "RUMBA",
+    "RUPEE",
+    "RURAL",
+    "RUSTY",
+    "SAINT",
+    "SALAD",
+    "SALLY",
+    "SALSA",
+    "SALTY",
+    "SANDY",
+    "SASSY",
+    "SAUCY",
+    "SAUNA",
+    "SAUTE",
+    "SAVOR",
+    "SAVVY",
+    "SCALD",
+    "SCALE",
+    "SCANT",
+    "SCARE",
+    "SCARF",
+    "SCENE",
+    "SCENT",
+    "SCOFF",
+    "SCOLD",
+    "SCONE",
+    "SCOPE",
+    "SCORE",
+    "SCORN",
+    "SCOUR",
+    "SCOUT",
+    "SCOWL",
+    "SCRAM",
+    "SCRAP",
+    "SCRUB",
+    "SCRUM",
+    "SEDAN",
+    "SEEDY",
+    "SEGUE",
+    "SENSE",
+    "SERIF",
+    "SERUM",
+    "SERVE",
+    "SEVEN",
+    "SEVER",
+    "SHADE",
+    "SHAFT",
+    "SHAKE",
+    "SHAKY",
+    "SHALL",
+    "SHAME",
+    "SHANK",
+    "SHAPE",
+    "SHARD",
+    "SHARE",
+    "SHARP",
+    "SHAVE",
+    "SHAWL",
+    "SHEAR",
+    "SHEEP",
+    "SHEET",
+    "SHELF",
+    "SHELL",
+    "SHIFT",
+    "SHINE",
+    "SHIRE",
+    "SHIRK",
+    "SHOAL",
+    "SHORE",
+    "SHORN",
+    "SHORT",
+    "SHOUT",
+    "SHOVE",
+    "SHOWN",
+    "SHOWY",
+    "SHRED",
+    "SHRUB",
+    "SHRUG",
+    "SHUCK",
+    "SHUNT",
+    "SHUSH",
+    "SHYLY",
+    "SIEGE",
+    "SIGHT",
+    "SILLY",
+    "SINCE",
+    "SINGE",
+    "SIREN",
+    "SISSY",
+    "SITAR",
+    "SIXTH",
+    "SKATE",
+    "SKIER",
+    "SKIFF",
+    "SKILL",
+    "SKIMP",
+    "SKIRT",
+    "SKULL",
+    "SKUNK",
+    "SLANG",
+    "SLATE",
+    "SLEEK",
+    "SLEEP",
+    "SLICE",
+    "SLICK",
+    "SLIME",
+    "SLOPE",
+    "SLOSH",
+    "SLOTH",
+    "SLUMP",
+    "SLUNG",
+    "SMALL",
+    "SMART",
+    "SMASH",
+    "SMEAR",
+    "SMELL",
+    "SMELT",
+    "SMILE",
+    "SMIRK",
+    "SMITE",
+    "SMITH",
+    "SMOCK",
+    "SMOKE",
+    "SNACK",
+    "SNAFU",
+    "SNAIL",
+    "SNAKE",
+    "SNAKY",
+    "SNARE",
+    "SNARL",
+    "SNEAK",
+    "SNIDE",
+    "SNOOP",
+    "SNORE",
+    "SNORT",
+    "SNOUT",
+    "SOBER",
+    "SOGGY",
+    "SOLAR",
+    "SOLID",
+    "SOLVE",
+    "SONIC",
+    "SORRY",
+    "SOUND",
+    "SOUTH",
+    "SOWER",
+    "SPACE",
+    "SPADE",
+    "SPARE",
+    "SPARK",
+    "SPASM",
+    "SPATE",
+    "SPEAK",
+    "SPEAR",
+    "SPECK",
+    "SPEED",
+    "SPELL",
+    "SPELT",
+    "SPEND",
+    "SPENT",
+    "SPICE",
+    "SPICY",
+    "SPIEL",
+    "SPIKE",
+    "SPILL",
+    "SPINE",
+    "SPINY",
+    "SPIRE",
+    "SPITE",
+    "SPLAT",
+    "SPLIT",
+    "SPOIL",
+    "SPOKE",
+    "SPOOF",
+    "SPOOL",
+    "SPOON",
+    "SPORE",
+    "SPORT",
+    "SPOUT",
+    "SPRAY",
+    "SPRIG",
+    "SPURT",
+    "SQUAD",
+    "SQUAT",
+    "SQUID",
+    "STACK",
+    "STAFF",
+    "STAGE",
+    "STAID",
+    "STAIN",
+    "STAIR",
+    "STAKE",
+    "STALE",
+    "STALL",
+    "STAMP",
+    "STAND",
+    "STANK",
+    "STARE",
+    "STARK",
+    "START",
+    "STASH",
+    "STATE",
+    "STEAD",
+    "STEAM",
+    "STEED",
+    "STEEL",
+    "STEEP",
+    "STEIN",
+    "STERN",
+    "STICK",
+    "STIFF",
+    "STILL",
+    "STILT",
+    "STING",
+    "STINK",
+    "STINT",
+    "STOCK",
+    "STOIC",
+    "STOLE",
+    "STOMP",
+    "STONE",
+    "STONY",
+    "STOOD",
+    "STOOL",
+    "STORE",
+    "STORK",
+    "STORM",
+    "STORY",
+    "STOUT",
+    "STOVE",
+    "STRAP",
+    "STRAW",
+    "STRAY",
+    "STRUT",
+    "STUDY",
+    "STUMP",
+    "STUNG",
+    "STUNT",
+    "STYLE",
+    "SUAVE",
+    "SUEDE",
+    "SUGAR",
+    "SUITE",
+    "SULKY",
+    "SULLY",
+    "SUMAC",
+    "SUNNY",
+    "SUPER",
+    "SURER",
+    "SURGE",
+    "SURLY",
+    "SUSHI",
+    "SWAMP",
+    "SWATH",
+    "SWEAT",
+    "SWEEP",
+    "SWEET",
+    "SWELL",
+    "SWILL",
+    "SWINE",
+    "SWING",
+    "SWIRL",
+    "SWISH",
+    "SWOON",
+    "SWOOP",
+    "SWORD",
+    "SWORN",
+    "SWUNG",
+    "SYRUP",
+    "TABBY",
+    "TABLE",
+    "TABOO",
+    "TACIT",
+    "TACKY",
+    "TAFFY",
+    "TAKEN",
+    "TALLY",
+    "TALON",
+    "TANGY",
+    "TAPER",
+    "TAPIR",
+    "TARDY",
+    "TASTE",
+    "TASTY",
+    "TAUNT",
+    "TAUPE",
+    "TAWNY",
+    "TEACH",
+    "TEARY",
+    "TEASE",
+    "TEDDY",
+    "TEETH",
+    "TEMPO",
+    "TENOR",
+    "TENTH",
+    "TEPID",
+    "TERSE",
+    "THANK",
+    "THEFT",
+    "THEIR",
+    "THEME",
+    "THERE",
+    "THESE",
+    "THICK",
+    "THIEF",
+    "THIGH",
+    "THING",
+    "THINK",
+    "THIRD",
+    "THORN",
+    "THOSE",
+    "THREE",
+    "THREW",
+    "THROB",
+    "THROW",
+    "THRUM",
+    "THUMB",
+    "THUMP",
+    "THYME",
+    "TIARA",
+    "TIBIA",
+    "TIDAL",
+    "TIGER",
+    "TILDE",
+    "TIMER",
+    "TINGE",
+    "TIPSY",
+    "TITAN",
+    "TITHE",
+    "TITLE",
+    "TIZZY",
+    "TOADY",
+    "TOAST",
+    "TODAY",
+    "TONIC",
+    "TOOTH",
+    "TOPAZ",
+    "TOPIC",
+    "TORCH",
+    "TORSO",
+    "TOTAL",
+    "TOTEM",
+    "TOUCH",
+    "TOUGH",
+    "TOWEL",
+    "TOWER",
+    "TOXIC",
+    "TOXIN",
+    "TRACE",
+    "TRACK",
+    "TRACT",
+    "TRADE",
+    "TRAIL",
+    "TRAIN",
+    "TRAIT",
+    "TRASH",
+    "TRAWL",
+    "TREAT",
+    "TREND",
+    "TRIAD",
+    "TRIAL",
+    "TRICE",
+    "TRICK",
+    "TRIPE",
+    "TRITE",
+    "TROLL",
+    "TROOP",
+    "TROPE",
+    "TROUT",
+    "TROVE",
+    "TRUCK",
+    "TRULY",
+    "TRUSS",
+    "TRUST",
+    "TRUTH",
+    "TRYST",
+    "TUBER",
+    "TULIP",
+    "TUNIC",
+    "TURBO",
+    "TUTOR",
+    "TWANG",
+    "TWEAK",
+    "TWEED",
+    "TWEET",
+    "TWICE",
+    "TWINE",
+    "TWIRL",
+    "TWIST",
+    "UDDER",
+    "ULCER",
+    "ULTRA",
+    "UNCLE",
+    "UNDER",
+    "UNDID",
+    "UNDUE",
+    "UNFED",
+    "UNFIT",
+    "UNIFY",
+    "UNION",
+    "UNITE",
+    "UNLIT",
+    "UNMET",
+    "UNTIE",
+    "UNTIL",
+    "UNZIP",
+    "UPPER",
+    "UPSET",
+    "URBAN",
+    "USAGE",
+    "USHER",
+    "USING",
+    "USUAL",
+    "USURP",
+    "UTTER",
+    "UVULA",
+    "VAGUE",
+    "VALET",
+    "VALID",
+    "VALUE",
+    "VAPID",
+    "VAULT",
+    "VEGAN",
+    "VENOM",
+    "VENUE",
+    "VERGE",
+    "VERSE",
+    "VERVE",
+    "VIDEO",
+    "VIGOR",
+    "VILLA",
+    "VINYL",
+    "VIOLA",
+    "VIRAL",
+    "VISOR",
+    "VITAL",
+    "VIVID",
+    "VIXEN",
+    "VODKA",
+    "VOGUE",
+    "VOICE",
+    "VOILA",
+    "VOTER",
+    "VOUCH",
+    "VOWEL",
+    "VYING",
+    "WACKY",
+    "WAFER",
+    "WAGON",
+    "WAIST",
+    "WALTZ",
+    "WASTE",
+    "WATCH",
+    "WATER",
+    "WAXEN",
+    "WEARY",
+    "WEAVE",
+    "WEDGE",
+    "WEEDY",
+    "WEIGH",
+    "WEIRD",
+    "WHACK",
+    "WHALE",
+    "WHEAT",
+    "WHEEL",
+    "WHELP",
+    "WHERE",
+    "WHICH",
+    "WHIFF",
+    "WHILE",
+    "WHINE",
+    "WHINY",
+    "WHIRL",
+    "WHISK",
+    "WHITE",
+    "WHOLE",
+    "WHOOP",
+    "WHOSE",
+    "WIDEN",
+    "WIDTH",
+    "WIELD",
+    "WINCE",
+    "WINDY",
+    "WISER",
+    "WITCH",
+    "WITTY",
+    "WOKEN",
+    "WOMAN",
+    "WOMEN",
+    "WOOER",
+    "WORDY",
+    "WORLD",
+    "WORRY",
+    "WORSE",
+    "WORST",
+    "WOULD",
+    "WOUND",
+    "WOVEN",
+    "WRATH",
+    "WREAK",
+    "WRIST",
+    "WRITE",
+    "WRONG",
+    "WROTE",
+    "WRUNG",
+    "YACHT",
+    "YEARN",
+    "YEAST",
+    "YIELD",
+    "YOUNG",
+    "YOUTH",
+    "ZEBRA",
+    "ZESTY"
+  ]
+}
