@@ -2,8 +2,8 @@
 "use strict";
 if (window.WordBot?.destroy) window.WordBot.destroy();
 
-const VERSION="6.3";
-const CFG={opening:"salet",candidateOnlyAt:6,typingMode:"verified-raf",framesPerKey:4,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
+const VERSION="6.5";
+const CFG={opening:"salet",candidateOnlyAt:3,lateCandidateOnlyAt:2,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
 const URLS={
  guesses:"https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt",
  past:"https://raw.githubusercontent.com/eithan/wordlelist/main/words.txt",
@@ -117,7 +117,7 @@ function workerMain(){
    let entropy=0,expected=0;
    for(const n of buckets){if(!n)continue;const p=n/total;entropy-=p*Math.log2(p);expected+=n*n/total;}
    const candidate=d.candidates.has(g.join(","));
-   const points=entropy*100-expected*.35-worst*.08+(candidate?.025:0);
+   const points=entropy*d.weights.entropyWeight-expected*d.weights.expectedWeight-worst*d.weights.worstWeight+(candidate?d.weights.candidateBonus:0);
    out.push({chars:Array.from(g),entropy,worst,expectedRemaining:expected,candidate,points});
    if(gi%100===0)self.postMessage({type:"progress",id:d.id,done:gi,total:d.guesses.length});
   }
@@ -143,7 +143,7 @@ function evalOne(guess,pool){
  let entropy=0,expected=0;
  for(const n of buckets)if(n){const p=n/pool.length;entropy-=p*Math.log2(p);expected+=n*n/pool.length;}
  const candidate=pool.some(a=>a.word===guess.word);
- return {word:guess.word,entropy,worst,expectedRemaining:expected,candidate,points:entropy*100-expected*.35-worst*.08+(candidate?.025:0)};
+ return {word:guess.word,entropy,worst,expectedRemaining:expected,candidate,points:entropy*CFG.entropyWeight-expected*CFG.expectedWeight-worst*CFG.worstWeight+(candidate?CFG.candidateBonus:0)};
 }
 async function evalSliced(guesses,pool){
  const out=[];let i=0;
@@ -156,19 +156,20 @@ async function evalSliced(guesses,pool){
  }
  out.sort((a,b)=>b.points-a.points);return out.slice(0,12);
 }
+function candidateThreshold(rows){return rows.length>=CFG.lateGameFromRow?CFG.lateCandidateOnlyAt:CFG.candidateOnlyAt;}
 function rankGuesses(pool,rows){
  if(!pool.length)return Promise.resolve([]);
  if(pool.length===1)return Promise.resolve([{word:pool[0].word,entropy:0,worst:1,expectedRemaining:1,candidate:true,points:Infinity}]);
  let options=hardMode?dictionary.filter(w=>matchesHardMode(w,rows)):dictionary;
  const used=new Set(rows.map(r=>r.word));options=options.filter(w=>!used.has(w.word));
- if(pool.length<=CFG.candidateOnlyAt)options=options.filter(w=>pool.some(a=>a.word===w.word));
+ if(pool.length<=candidateThreshold(rows))options=options.filter(w=>pool.some(a=>a.word===w.word));
  if(!options.length)return Promise.resolve([]);
  if(!worker)return evalSliced(options,pool);
  const id=++jobId,candidatesSet=new Set(pool.map(w=>Array.from(w.chars).join(",")));
  return new Promise((resolve,reject)=>{
   const timeout=setTimeout(()=>{pending.delete(id);reject(Error("Worker timed out; unsafe synchronous fallback disabled."));},45000);
   pending.set(id,{resolve,reject,timeout});
-  worker.postMessage({type:"rank",id,guesses:options.map(w=>Array.from(w.chars)),pool:pool.map(w=>Array.from(w.chars)),candidates:candidatesSet,endgame:pool.length<=25});
+  worker.postMessage({type:"rank",id,guesses:options.map(w=>Array.from(w.chars)),pool:pool.map(w=>Array.from(w.chars)),candidates:candidatesSet,weights:{entropyWeight:CFG.entropyWeight,expectedWeight:CFG.expectedWeight,worstWeight:CFG.worstWeight,candidateBonus:CFG.candidateBonus}});
  });
 }
 async function calculateSuggestion(){
@@ -283,7 +284,7 @@ async function waitForBoardChange(before){
 }
 async function submitGuess(word){
  const before=JSON.stringify(readBoard()||[]);
- if(candidates.length<=CFG.candidateOnlyAt&&!candidates.some(x=>x.word===word))throw Error("SAFETY BLOCK: "+word.toUpperCase()+" is not a surviving answer.");
+ if(candidates.length<=candidateThreshold(history)&&!candidates.some(x=>x.word===word))throw Error("SAFETY BLOCK: "+word.toUpperCase()+" is not a surviving answer.");
  if(history.some(r=>r.word===word))throw Error("SAFETY BLOCK: refusing repeated guess "+word.toUpperCase()+".");
  nextGuess=word;setNext(word);setStatus("Typing "+word.toUpperCase()+" · verifying every key");
  await typeWord(word);
@@ -331,7 +332,7 @@ async function benchmark(options={}){
   }
   const result={distribution,average:solved?total/solved:0,solved,losses:limit-solved,failures};
   console.table({"1/6":distribution[1],"2/6":distribution[2],"3/6":distribution[3],"4/6":distribution[4],"5/6":distribution[5],"6/6":distribution[6],losses:result.losses});
-  console.log("WordBot Diamond v6 benchmark",result);
+  console.log("WordBot Diamond v6.5 benchmark",result);
   setStatus("Benchmark complete · "+solved+"/"+limit+" · avg "+result.average.toFixed(3));return result;
  }finally{busy=false;}
 }
@@ -357,14 +358,14 @@ style.textContent=[
 ].join("");document.head.appendChild(style);
 const hud=document.createElement("section");hud.id="wordbot-v6";
 hud.innerHTML=[
-'<header id="wb-drag"><span>💎 WORDBOT DIAMOND v6.3</span><span id="wb-close" style="cursor:pointer">×</span></header>',
+'<header id="wb-drag"><span>💎 WORDBOT DIAMOND v6.5</span><span id="wb-close" style="cursor:pointer">×</span></header>',
 '<main><div class="muted">Surviving answer candidates</div><div id="wb-count" style="font-size:22px;font-weight:850">—</div>',
 '<button id="wb-expand">Show candidates</button><div class="list" id="wb-candidates"></div>',
 '<div class="muted" style="margin-top:10px">NEXT GUESS</div><div class="next" id="wb-next">SALET</div>',
 '<div class="muted" id="wb-status">Loading dictionaries…</div>',
 '<div style="margin-top:8px"><button class="primary" id="wb-step">Step</button><button id="wb-auto">Auto-Solve</button><button id="wb-bench">Benchmark</button></div>',
 '<label style="margin-top:8px"><input type="checkbox" id="wb-hard"> Hard Mode</label>',
-'<label style="margin-top:6px"><input type="checkbox" id="wb-paced"> Verify every key (4-frame pacing)</label>',
+'<label style="margin-top:6px"><input type="checkbox" id="wb-paced"> Verify every key (2-frame pacing)</label>',
 '<div style="font-weight:800;margin-top:12px">Top guesses</div><div id="wb-rankings"></div><button id="wb-tests">Run regression tests</button></main>'
 ].join("");document.body.appendChild(hud);
 hud.querySelector("#wb-expand").onclick=()=>{const x=hud.querySelector("#wb-candidates");x.style.display=x.style.display==="block"?"none":"block";};
@@ -389,15 +390,15 @@ window.WordBot={
  get rankings(){return rankings.map(x=>({...x}));},get hardMode(){return hardMode;},
  set hardMode(v){hardMode=!!v;hud.querySelector("#wb-hard").checked=hardMode;},
  get typingMode(){return "verified-raf";},
- set typingMode(v){if(v!=="verified-raf")throw Error("v6.3 uses verified typing.");CFG.typingMode=v;},
+ set typingMode(v){if(v!=="verified-raf")throw Error("v6.5 uses verified typing.");CFG.typingMode=v;},
  destroy(){
   destroyed=true;observer?.disconnect();clearTimeout(scanTimer);
   for(const j of pending.values()){clearTimeout(j.timeout);j.reject(Error("WordBot destroyed."));}pending.clear();
   worker?.terminate();if(workerURL)URL.revokeObjectURL(workerURL);hud.remove();style.remove();delete window.WordBot;
-  console.log("WordBot Diamond v6 stopped.");
+  console.log("WordBot Diamond v6.5 stopped.");
  }
 };
 render();
-syncBoard().then(()=>{setStatus("v6 ready · "+candidates.length+" answers · "+(worker?"Worker search":"Worker unavailable"));console.log("%c💎 WORDBOT DIAMOND v6.3 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .selfTest(), .destroy()");})
+syncBoard().then(()=>{setStatus("v6.5 ready · "+candidates.length+" answers · "+(worker?"Worker search":"Worker unavailable"));console.log("%c💎 WORDBOT DIAMOND v6.5 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .selfTest(), .destroy()");})
 .catch(e=>setStatus("Startup: "+e.message));
-})().catch(e=>console.error("WordBot Diamond v6.3 failed:",e));
+})().catch(e=>console.error("WordBot Diamond v6.5 failed:",e));
