@@ -554,6 +554,29 @@ async function benchmarkOpenings(options={}){
  results.sort((a,b)=>(b.winRate-a.winRate)||((a.average??99)-(b.average??99)));console.table(results);return results;
 }
 
+async function calibrate(options={}){
+ if(busy)throw Error("Wait for current action to finish.");busy=true;
+ const samples=Math.max(10,Math.min(200,Number(options.samples)||40)),rowsToTest=[1,2,3,4],observations=[];
+ try{
+  for(let i=0;i<samples;i++){
+   const target=answers[(i*97)%answers.length];let pool=answers.slice(),rows=[];
+   for(const turn of rowsToTest){
+    const opening=turn===1?byWord.get(CFG.opening):null;
+    if(turn===1&&opening){const code=scoreCode(opening,target);if(code!==242){rows.push({word:opening.word,code,pattern:decode(code)});pool=pool.filter(a=>matches(a,rows));}}
+    if(turn>1&&pool.length>1){
+     const ranked=pool.map(g=>evalOne(g,pool)).sort((a,b)=>b.points-a.points).slice(0,12);
+     for(const guess of ranked){const buckets=new Map();for(const answer of pool){const code=scoreCode(byWord.get(guess.word),answer);buckets.set(code,(buckets.get(code)||0)+1);}let expected=0,worst=0;for(const n of buckets.values()){expected+=n*n/pool.length;worst=Math.max(worst,n);}observations.push({predicted:guess.expectedRemaining,actual:expected,worst,score:guess.points,candidates:pool.length});}
+    }
+    if(turn>1&&pool.length>1){const ranked=evalOne(byWord.get(CFG.opening),pool);const code=scoreCode(byWord.get(CFG.opening),target);if(code!==242){rows.push({word:CFG.opening,code,pattern:decode(code)});pool=pool.filter(a=>matches(a,rows));}}
+   }
+   if(i%5===0){setStatus("Scoring calibration "+(i+1)+"/"+samples);await sleep(0);}
+  }
+ }finally{busy=false;}
+ const mae=observations.length?observations.reduce((s,x)=>s+Math.abs(x.predicted-x.actual),0)/observations.length:0;
+ const result={samples,observations:observations.length,meanAbsoluteError:mae,interpretation:"Compares predicted expected remaining candidates with exact feedback-partition results for sampled candidate states.",completedAt:new Date().toISOString()};
+ console.log("WordBot scoring calibration",result);return result;
+}
+
 function selfTest(){
  const assert=(condition,message)=>{if(!condition)throw Error(message);};
  const tests=[],check=(name,fn)=>{try{fn();tests.push({test:name,pass:true});}catch(e){tests.push({test:name,pass:false,error:e.message});}};
@@ -607,7 +630,7 @@ createWorker();
 observer=new MutationObserver(()=>{clearTimeout(scanTimer);scanTimer=setTimeout(()=>{if(!busy&&!destroyed)syncBoard().catch(e=>setStatus(e.message));},350);});
 observer.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});
 window.WordBot={
- version:VERSION,site:{...SITE},config:CFG,decisionLog,diagnose,benchmarkOpenings,
+ version:VERSION,site:{...SITE},config:CFG,decisionLog,diagnose,benchmarkOpenings,calibrate,
  get lastBenchmark(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-last-benchmark-v1")||"null");}catch(e){return null;}},
  get benchmarkHistory(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-benchmark-history-v1")||"[]");}catch(e){return []; }},get fullAccuracy(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null");}catch(e){return null;}},get searchWorkers(){return workers.length;},answerBook:{date:answerBook.date,count:answerWords.length,scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,benchmarkSpeed,selfTest,pressKey,typeWord,
  score:(g,a)=>decode(scoreCode(byWord.get(g),byWord.get(a))),
@@ -625,7 +648,7 @@ window.WordBot={
 };
 render();
 try{renderBenchmark(JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null"));}catch(e){renderBenchmark(null);}
-syncBoard().then(()=>{setStatus("v8.5 ready · "+SITE.label+(SITE.date?" · "+SITE.date:"")+" · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v8.5 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkOpenings({limit:150}), .benchmarkSpeed({durationMs:49000}), .diagnose(), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
+syncBoard().then(()=>{setStatus("v8.5 ready · "+SITE.label+(SITE.date?" · "+SITE.date:"")+" · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v8.5 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkOpenings({limit:150}), .calibrate({samples:40}), .benchmarkSpeed({durationMs:49000}), .diagnose(), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
 })
 .catch(e=>setStatus("Startup: "+e.message));
 })().catch(e=>console.error("WordBot Diamond v6.5 failed:",e));
