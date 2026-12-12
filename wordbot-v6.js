@@ -451,10 +451,10 @@ async function typeWord(word,mode=CFG.typingMode){
   await waitFrames();pressKey("BACKSPACE");current=(activeRowLetters()||"").replace(/[^a-z]/g,"");
   if(current.length===5)throw Error("Could not clear the active row.");
  }
- // Click all five on-screen letter keys synchronously in one JS task.
- // Linkaiwu uses plain text buttons; NYT uses button[data-key].
- const letterButtons=[];
- for(const ch of word){
+ // Click each on-screen key separately and wait for React to render it.
+ // This prevents NYT from batching all five letter updates into one frame.
+ for(let i=0;i<word.length;i++){
+  const ch=word[i];
   let button=null;
   if(SITE.id==="linkaiwu-archive"){
    button=[...document.querySelectorAll("button")].find(x=>
@@ -467,10 +467,11 @@ async function typeWord(word,mode=CFG.typingMode){
    );
   }
   if(!button)throw Error("Could not find on-screen key "+ch.toUpperCase()+" for "+SITE.label+".");
-  letterButtons.push(button);
+  button.click();
+  if(!await waitForPrefix(word.slice(0,i+1))){
+   throw Error("Keyboard did not accept "+ch.toUpperCase()+" at position "+(i+1)+". Enter was not sent.");
+  }
  }
- for(const button of letterButtons)button.click();
- if(!await waitForPrefix(word))throw Error("The keyboard did not accept the full word "+word.toUpperCase()+". Enter was not sent.");
  if((activeRowLetters()||"").replace(/[^a-z]/g,"")!==word)throw Error("Typed row verification failed; Enter was not sent.");
  await waitFrames();pressKey("ENTER");
  await waitFrames();
