@@ -117,7 +117,7 @@ function workerMain(){
    let entropy=0,expected=0;
    for(const n of buckets){if(!n)continue;const p=n/total;entropy-=p*Math.log2(p);expected+=n*n/total;}
    const candidate=d.candidates.has(g.join(","));
-   const points=d.endgame?entropy*100-worst*.8-expected*.15+(candidate?.02:0):entropy*100+(candidate?.02:0);
+   const points=entropy*100-expected*.35-worst*.08+(candidate?.025:0);
    out.push({chars:Array.from(g),entropy,worst,expectedRemaining:expected,candidate,points});
    if(gi%100===0)self.postMessage({type:"progress",id:d.id,done:gi,total:d.guesses.length});
   }
@@ -143,7 +143,7 @@ function evalOne(guess,pool){
  let entropy=0,expected=0;
  for(const n of buckets)if(n){const p=n/pool.length;entropy-=p*Math.log2(p);expected+=n*n/pool.length;}
  const candidate=pool.some(a=>a.word===guess.word);
- return {word:guess.word,entropy,worst,expectedRemaining:expected,candidate,points:pool.length<=25?entropy*100-worst*.8-expected*.15+(candidate?.02:0):entropy*100+(candidate?.02:0)};
+ return {word:guess.word,entropy,worst,expectedRemaining:expected,candidate,points:entropy*100-expected*.35-worst*.08+(candidate?.025:0)};
 }
 async function evalSliced(guesses,pool){
  const out=[];let i=0;
