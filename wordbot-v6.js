@@ -2,7 +2,7 @@
 "use strict";
 if (window.WordBot?.destroy) window.WordBot.destroy();
 
-const VERSION="7.1";
+const VERSION="8.0";
 const CFG={opening:"salet",candidateOnlyAt:0,lateCandidateOnlyAt:0,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,searchDepth:Infinity,searchTimeMs:5000,searchRootTopK:18,exactCandidateLimit:36,workerCount:2,strategy:"balanced",averageWeight:0.7,worstWeighting:0.3,openingBookEnabled:true,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
 const URLS={
  guesses:"https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt",
@@ -249,11 +249,27 @@ function tileElements(){
  return choices.sort((a,b)=>b.filter(el=>tilePattern(el)!=="?").length-a.filter(el=>tilePattern(el)!=="?").length)[0]||null;
 }
 function tilePattern(el){
- const raw=[el.getAttribute("data-state"),el.getAttribute("data-status"),el.getAttribute("aria-label"),el.className,el.parentElement?.className].filter(Boolean).join(" ").toLowerCase();
- if(raw.includes("correct")||raw.includes("green"))return "G";
- if(raw.includes("present")||raw.includes("yellow"))return "Y";
- if(raw.includes("absent")||raw.includes("gray")||raw.includes("grey"))return "B";
+ const parts=[];
+ for(let n=el,depth=0;n&&depth<3;n=n.parentElement,depth++)parts.push(n.getAttribute?.("data-state"),n.getAttribute?.("data-status"),n.getAttribute?.("aria-label"),n.getAttribute?.("title"),n.className);
+ const raw=parts.filter(x=>typeof x==="string").join(" ").toLowerCase();
+ if(/correct|green|match/.test(raw))return "G";
+ if(/present|yellow|misplaced/.test(raw))return "Y";
+ if(/absent|gray|grey|not.in.word/.test(raw))return "B";
+ try{
+  const s=getComputedStyle(el),p=el.parentElement?getComputedStyle(el.parentElement):null;
+  const colors=[s.backgroundColor,s.color,s.borderColor,p?.backgroundColor].filter(Boolean).join(" ").replace(/\s+/g,"");
+  if(/rgb\(83,141,78\)|rgb\(106,170,100\)|#538d4e|#6aaa64/i.test(colors))return "G";
+  if(/rgb\(181,159,59\)|rgb\(201,180,88\)|#b59f3b|#c9b458/i.test(colors))return "Y";
+  if(/rgb\(58,58,60\)|rgb\(120,124,126\)|#3a3a3c|#787c7e/i.test(colors))return "B";
+ }catch{}
  return "?";
+}
+function diagnose(){
+ const selectors=["[data-testid=tile]","[role=gridcell]",".game-tile",".tile",".letter-tile",".cell"];
+ const counts=Object.fromEntries(selectors.map(s=>[s,document.querySelectorAll(s).length]));
+ const groups=selectors.map(selector=>({selector,count:document.querySelectorAll(selector).length,sample:[...document.querySelectorAll(selector)].slice(0,8).map(el=>({tag:el.tagName,text:(el.textContent||"").trim().slice(0,8),state:el.getAttribute("data-state"),status:el.getAttribute("data-status"),aria:el.getAttribute("aria-label"),class:String(el.className||"").slice(0,100),pattern:tilePattern(el)}))}));
+ const rows=readBoard();const result={version:VERSION,site:{...SITE},url:location.href,counts,bodyText:(document.body.innerText||"").slice(0,500),groups,boardDetected:!!rows,rows:rows?.length??null};
+ console.group("WordBot 8.0 diagnostics");console.log(result);console.groupEnd();return result;
 }
 function readBoard(){
  const tiles=tileElements();if(!tiles||tiles.length!==30)return null;
@@ -305,8 +321,9 @@ function pressKey(key){
  const b=[...document.querySelectorAll("button[data-key]")].find(x=>x.getAttribute("data-key")===target);
  if(b){b.click();return true;}
  const value=upper==="ENTER"?"Enter":upper==="BACKSPACE"?"Backspace":String(key).toLowerCase();
- document.dispatchEvent(new KeyboardEvent("keydown",{key:value,bubbles:true,cancelable:true}));
- document.dispatchEvent(new KeyboardEvent("keyup",{key:value,bubbles:true,cancelable:true}));
+ const eventTarget=document.activeElement||document.body||document;
+ for(const target of new Set([eventTarget,document,window])){try{target.dispatchEvent(new KeyboardEvent("keydown",{key:value,code:value.length===1?"Key"+value.toUpperCase():value,bubbles:true,cancelable:true,composed:true}));}catch{}}
+ for(const target of new Set([eventTarget,document,window])){try{target.dispatchEvent(new KeyboardEvent("keyup",{key:value,code:value.length===1?"Key"+value.toUpperCase():value,bubbles:true,cancelable:true,composed:true}));}catch{}}
  return true;
 }
 function activeRowLetters(){
@@ -516,7 +533,7 @@ style.textContent=[
 ].join("");document.head.appendChild(style);
 const hud=document.createElement("section");hud.id="wordbot-v6";
 hud.innerHTML=[
-'<header id="wb-drag"><span>💎 WORDBOT DIAMOND v7.0</span><span id="wb-close" style="cursor:pointer">×</span></header>',
+'<header id="wb-drag"><span>💎 WORDBOT DIAMOND v8.0</span><span id="wb-close" style="cursor:pointer">×</span></header>',
 '<main><div class="muted">Surviving answer candidates</div><div id="wb-count" style="font-size:22px;font-weight:850">—</div>',
 '<button id="wb-expand">Show candidates</button><div class="list" id="wb-candidates"></div>',
 '<div class="muted" style="margin-top:10px">NEXT GUESS</div><div class="next" id="wb-next">SALET</div>',
@@ -543,7 +560,7 @@ createWorker();
 observer=new MutationObserver(()=>{clearTimeout(scanTimer);scanTimer=setTimeout(()=>{if(!busy&&!destroyed)syncBoard().catch(e=>setStatus(e.message));},350);});
 observer.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});
 window.WordBot={
- version:VERSION,site:{...SITE},config:CFG,decisionLog,
+ version:VERSION,site:{...SITE},config:CFG,decisionLog,diagnose,
  get lastBenchmark(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-last-benchmark-v1")||"null");}catch(e){return null;}},
  get benchmarkHistory(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-benchmark-history-v1")||"[]");}catch(e){return []; }},get fullAccuracy(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null");}catch(e){return null;}},get searchWorkers(){return workers.length;},answerBook:{date:answerBook.date,count:answerWords.length,scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,benchmarkSpeed,selfTest,pressKey,typeWord,
  score:(g,a)=>decode(scoreCode(byWord.get(g),byWord.get(a))),
@@ -556,12 +573,12 @@ window.WordBot={
   destroyed=true;observer?.disconnect();clearTimeout(scanTimer);
   for(const j of pending.values()){clearTimeout(j.timeout);j.reject(Error("WordBot destroyed."));}pending.clear();
   workers.forEach(w=>w.terminate());workers=[];if(workerURL)URL.revokeObjectURL(workerURL);hud.remove();style.remove();delete window.WordBot;
-  console.log("WordBot Diamond v6.5 stopped.");
+  console.log("WordBot Diamond v8.0 stopped.");
  }
 };
 render();
 try{renderBenchmark(JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null"));}catch(e){renderBenchmark(null);}
-syncBoard().then(()=>{setStatus("v7.1 ready · "+SITE.label+(SITE.date?" · "+SITE.date:"")+" · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v7.0 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkSpeed({durationMs:49000}), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
+syncBoard().then(()=>{setStatus("v8.0 ready · "+SITE.label+(SITE.date?" · "+SITE.date:"")+" · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v8.0 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkSpeed({durationMs:49000}), .diagnose(), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
 })
 .catch(e=>setStatus("Startup: "+e.message));
 })().catch(e=>console.error("WordBot Diamond v6.5 failed:",e));
