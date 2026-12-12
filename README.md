@@ -12,7 +12,7 @@ NYT Wordle browser-console helper. The primary v6 build is [wordbot-v6.js](./wor
 - Exact duplicate-aware Wordle feedback scoring.
 - Strict answer-candidate filtering. Zero candidates is reported as a contradiction; the solver never falls back to the full guess dictionary.
 - Candidate firewall: with six or fewer surviving answers, only a surviving answer can be submitted.
-- Exhaustive worker-based guess scoring keeps heavy calculations off the UI thread.
+- Exhaustive worker-based guess scoring keeps heavy calculations off the UI thread, with an RAF-sliced fallback if Workers are unavailable.
 - RAF typing: burst mode enters all letters in one animation frame and submits on the next; paced mode enters one key per frame.
 - Board-change detection replaces the old fixed 2.3-second delay.
 - Hard Mode checks green positions, yellow exclusions, minimum letter counts, and duplicate-letter upper bounds.
