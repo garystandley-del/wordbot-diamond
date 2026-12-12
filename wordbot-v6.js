@@ -2,7 +2,7 @@
 "use strict";
 if (window.WordBot?.destroy) window.WordBot.destroy();
 
-const VERSION="8.1";
+const VERSION="8.2";
 const CFG={opening:"salet",candidateOnlyAt:0,lateCandidateOnlyAt:0,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,searchDepth:Infinity,searchTimeMs:5000,searchRootTopK:18,exactCandidateLimit:36,workerCount:2,strategy:"balanced",averageWeight:0.7,worstWeighting:0.3,openingBookEnabled:true,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
 const URLS={
  guesses:"https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt",
@@ -277,7 +277,7 @@ function diagnose(){
  const counts=Object.fromEntries(selectors.map(s=>[s,document.querySelectorAll(s).length]));
  const groups=selectors.map(selector=>({selector,count:document.querySelectorAll(selector).length,sample:[...document.querySelectorAll(selector)].slice(0,8).map(el=>({tag:el.tagName,text:(el.textContent||"").trim().slice(0,8),state:el.getAttribute("data-state"),status:el.getAttribute("data-status"),aria:el.getAttribute("aria-label"),class:String(el.className||"").slice(0,100),pattern:tilePattern(el)}))}));
  const rows=readBoard();const result={version:VERSION,site:{...SITE},url:location.href,counts,bodyText:(document.body.innerText||"").slice(0,500),groups,boardDetected:!!rows,rows:rows?.length??null};
- console.group("WordBot 8.1 diagnostics");console.log(result);console.groupEnd();return result;
+ console.group("WordBot 8.2 diagnostics");console.log(result);console.groupEnd();return result;
 }
 function readBoard(){
  const tiles=tileElements();if(!tiles||tiles.length!==30)return null;
@@ -326,6 +326,18 @@ async function syncBoard(){
 }
 function pressKey(key){
  const upper=String(key).toUpperCase(),aliases={ENTER:"↵",BACKSPACE:"←"},target=aliases[upper]||String(key).toLowerCase();
+ // Linkaiwu uses ordinary text buttons (e.g. <button>G</button>), not data-key buttons.
+ if(SITE.id==="linkaiwu-archive"){
+  const label=upper==="ENTER"?/^(enter|↵|⏎)$/i:upper==="BACKSPACE"?/^(backspace|delete|del|←|⌫|⌧)$/i:/^[A-Z]$/.test(upper)?new RegExp("^"+upper+"$","i"):null;
+  if(label){
+   const keyButton=[...document.querySelectorAll("button")].find(x=>{
+    const text=(x.textContent||"").trim();
+    const aria=(x.getAttribute("aria-label")||"").trim();
+    return label.test(text)||label.test(aria);
+   });
+   if(keyButton){keyButton.click();return true;}
+  }
+ }
  const b=[...document.querySelectorAll("button[data-key]")].find(x=>x.getAttribute("data-key")===target);
  if(b){b.click();return true;}
  const value=upper==="ENTER"?"Enter":upper==="BACKSPACE"?"Backspace":String(key).toLowerCase();
@@ -541,7 +553,7 @@ style.textContent=[
 ].join("");document.head.appendChild(style);
 const hud=document.createElement("section");hud.id="wordbot-v6";
 hud.innerHTML=[
-'<header id="wb-drag"><span>💎 WORDBOT DIAMOND v8.1</span><span id="wb-close" style="cursor:pointer">×</span></header>',
+'<header id="wb-drag"><span>💎 WORDBOT DIAMOND v8.2</span><span id="wb-close" style="cursor:pointer">×</span></header>',
 '<main><div class="muted">Surviving answer candidates</div><div id="wb-count" style="font-size:22px;font-weight:850">—</div>',
 '<button id="wb-expand">Show candidates</button><div class="list" id="wb-candidates"></div>',
 '<div class="muted" style="margin-top:10px">NEXT GUESS</div><div class="next" id="wb-next">SALET</div>',
@@ -581,12 +593,12 @@ window.WordBot={
   destroyed=true;observer?.disconnect();clearTimeout(scanTimer);
   for(const j of pending.values()){clearTimeout(j.timeout);j.reject(Error("WordBot destroyed."));}pending.clear();
   workers.forEach(w=>w.terminate());workers=[];if(workerURL)URL.revokeObjectURL(workerURL);hud.remove();style.remove();delete window.WordBot;
-  console.log("WordBot Diamond v8.1 stopped.");
+  console.log("WordBot Diamond v8.2 stopped.");
  }
 };
 render();
 try{renderBenchmark(JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null"));}catch(e){renderBenchmark(null);}
-syncBoard().then(()=>{setStatus("v8.1 ready · "+SITE.label+(SITE.date?" · "+SITE.date:"")+" · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v8.1 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkSpeed({durationMs:49000}), .diagnose(), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
+syncBoard().then(()=>{setStatus("v8.2 ready · "+SITE.label+(SITE.date?" · "+SITE.date:"")+" · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v8.2 READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkSpeed({durationMs:49000}), .diagnose(), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
 })
 .catch(e=>setStatus("Startup: "+e.message));
 })().catch(e=>console.error("WordBot Diamond v6.5 failed:",e));
