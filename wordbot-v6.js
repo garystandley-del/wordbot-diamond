@@ -1,4 +1,4 @@
-(() => {
+(async () => {
 "use strict";
 if (window.WordBot?.destroy) window.WordBot.destroy();
 
