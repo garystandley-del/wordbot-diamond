@@ -2,7 +2,7 @@
 "use strict";
 if (window.WordBot?.destroy) window.WordBot.destroy();
 
-const VERSION="8.6 beta";
+const VERSION="8.6 alpha";
 const CFG={opening:"salet",candidateOnlyAt:0,lateCandidateOnlyAt:0,lateGameFromRow:4,entropyWeight:100,expectedWeight:0.45,worstWeight:0.25,candidateBonus:0.15,searchDepth:Infinity,searchTimeMs:5000,searchRootTopK:18,exactCandidateLimit:8,workerCount:2,strategy:"balanced",averageWeight:0.7,worstWeighting:0.3,openingBookEnabled:true,typingMode:"verified-raf",framesPerKey:2,waitMs:20000,keyTimeoutMs:1200,keyRetries:3};
 const URLS={
  guesses:"https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt",
@@ -673,12 +673,12 @@ window.WordBot={
   destroyed=true;observer?.disconnect();clearTimeout(scanTimer);
   for(const j of pending.values()){clearTimeout(j.timeout);j.reject(Error("WordBot destroyed."));}pending.clear();
   workers.forEach(w=>w.terminate());workers=[];if(workerURL)URL.revokeObjectURL(workerURL);hud.remove();style.remove();delete window.WordBot;
-  console.log("WordBot Diamond v8.6 beta stopped.");
+  console.log("WordBot Diamond v8.6 alpha stopped.");
  }
 };
 render();
 try{renderBenchmark(JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null"));}catch(e){renderBenchmark(null);}
-syncBoard().then(()=>{setStatus("v8.6 beta ready · "+SITE.label+(SITE.date?" · "+SITE.date:"")+" · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v8.6 beta READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkOpenings({limit:150}), .calibrate({samples:40}), .benchmarkSpeed({durationMs:49000}), .diagnose(), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
+syncBoard().then(()=>{setStatus("v8.6 alpha ready · "+SITE.label+(SITE.date?" · "+SITE.date:"")+" · "+candidates.length+" answers · "+(workers.length?workers.length+" search workers":"Worker fallback"));console.log("%c💎 WORDBOT DIAMOND v8.6 alpha READY","font-size:22px;color:#00caff;font-weight:bold");console.log("WordBot.suggest(), .step(), .autoSolve(), .benchmark(), .benchmarkOpenings({limit:150}), .calibrate({samples:40}), .benchmarkSpeed({durationMs:49000}), .diagnose(), .lastBenchmark, .benchmarkHistory, .selfTest(), .decisionHistory, .destroy()");
 })
 .catch(e=>setStatus("Startup: "+e.message));
 })().catch(e=>console.error("WordBot Diamond v6.5 failed:",e));
