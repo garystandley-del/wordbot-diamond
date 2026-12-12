@@ -177,8 +177,9 @@ async function calculateSuggestion(){
  if(candidates.length===1)return candidates[0].word;
  rankings=await rankGuesses(candidates,history);
  if(!rankings.length)throw Error("No legal unused guess remains.");
- const best=rankings[0].points,tied=rankings.filter(x=>Math.abs(x.points-best)<1e-6);
- return tied[Math.floor(Math.random()*tied.length)].word;
+ // Always use the exact first-ranked entry so the big suggestion,
+ // top ranking row, Step and Auto-Solve all use the same word.
+ return rankings[0].word;
 }
 async function suggest(){
  const sig=JSON.stringify(history);
