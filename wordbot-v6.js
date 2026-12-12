@@ -164,7 +164,7 @@ function workerMain(){
    out.push({chars:Array.from(g),entropy,worst,expectedRemaining:expected,candidate,points,searchDepth:1,expectedTurns:null,worstTurns:null,searchComplete:false,matrixIndex:gi});
    if(gi%100===0)self.postMessage({type:"progress",id:d.id,part:d.part,done:gi,total:d.guesses.length});
   }
-  out.sort((a,b)=>b.points-a.points);
+  out.sort((a,b)=>a.worst-b.worst||b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining||b.points-a.points);
   const canSearch=total<=d.exactCandidateLimit&&d.searchDepth>=2&&!d.hardMode;
   const legalGuesses=d.legalGuesses;
   if(canSearch){
@@ -192,7 +192,7 @@ function workerMain(){
    if(root.length&&root.every(x=>x.searchComplete&&x.searchDepth===root[0].searchDepth)){
     for(const item of root)item.points=10000-item.searchMetric;
    }
-   out.sort((a,b)=>b.points-a.points);
+   out.sort((a,b)=>a.worst-b.worst||b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining||b.points-a.points);
   }
   self.postMessage({type:"ranked",id:d.id,part:d.part,results:out.slice(0,10).map(({matrixIndex,...item})=>item),searched:canSearch});
  };
@@ -202,7 +202,7 @@ function workerMain(){
  if(m.type==="ranked"){
   j.results.push(...m.results.map(x=>({...x,word:x.chars.map(c=>String.fromCharCode(97+c)).join("")})));
   j.remaining--;
-  if(j.remaining===0){pending.delete(m.id);clearTimeout(j.timeout);j.results.sort((a,b)=>b.points-a.points);j.resolve(j.results.slice(0,10));}
+  if(j.remaining===0){pending.delete(m.id);clearTimeout(j.timeout);j.results.sort((a,b)=>a.worst-b.worst||b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining||b.points-a.points);j.resolve(j.results.slice(0,10));}
  }
 }
 function createWorker(){
@@ -227,7 +227,7 @@ async function evalSliced(guesses,pool){
   setStatus("RAF fallback search "+i+"/"+guesses.length);
   await raf();
  }
- out.sort((a,b)=>b.points-a.points);return out.slice(0,12);
+ out.sort((a,b)=>a.worst-b.worst||b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining||b.points-a.points);return out.slice(0,12);
 }
 function candidateThreshold(rows){return rows.length>=CFG.lateGameFromRow?CFG.lateCandidateOnlyAt:CFG.candidateOnlyAt;}
 function rankGuesses(pool,rows){
