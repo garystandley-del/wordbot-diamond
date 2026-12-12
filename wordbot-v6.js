@@ -391,8 +391,9 @@ async function benchmark(options={}){
  }finally{CFG.searchDepth=originalDepth;busy=false;}
 }
 function selfTest(){
+ const assert=(condition,message)=>{if(!condition)throw Error(message);};
  const tests=[],check=(name,fn)=>{try{fn();tests.push({test:name,pass:true});}catch(e){tests.push({test:name,pass:false,error:e.message});}};
- check("duplicate-letter feedback",()=>{const g=byWord.get("allee"),a=byWord.get("apple");if(g&&a)assert(decode(scoreCode(g,a))==="GYBYG","Expected GYBYG for ALLEE vs APPLE.");});
+ check("duplicate-letter feedback",()=>{const g=record("allee"),a=record("apple");assert(decode(scoreCode(g,a))==="GYBYG","Expected GYBYG for ALLEE vs APPLE.");});
  check("feedback encode/decode",()=>{for(const p of ["GGGGG","BBBBB","GYBYG","YYBBB"])assert(decode(encode(p))===p,"Round-trip failed: "+p);});
  check("candidate exhaustion stays empty",()=>{const impossible=[{word:"zzzzz",pattern:"GGGGG",code:242}];assert(filterCandidates(impossible).length===0,"Impossible row did not exhaust answers.");});
  check("opening word exists",()=>assert(byWord.has(CFG.opening),"SALET unavailable."));
