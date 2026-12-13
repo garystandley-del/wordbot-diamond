@@ -406,7 +406,7 @@ function renderBenchmark(result){
  const rate=result.upgraded?.winRate??result.winRate??0;
  const avg=result.upgraded?.average??result.averageGuessesPerGame;
  const rows=dist.map((count,i)=>i===0?'<div class="accuracy-row"><span>Not solved</span><b>'+count+' ('+(total?count/total*100:0).toFixed(1)+'%)</b></div>':count?'<div class="accuracy-row"><span>'+i+' guesses</span><b>'+count+' ('+(total?count/total*100:0).toFixed(1)+'%)</b></div>':'').join('');
- n.innerHTML='<div class="accuracy-head"><b>'+rate.toFixed(2)+'% solved</b><span>'+wins+'/'+total+' wins</span></div><div class="accuracy-bar"><i style="width:'+Math.max(0,Math.min(100,rate))+'%"></i></div><div class="accuracy-row"><span>Average guesses (wins)</span><b>'+(Number.isFinite(avg)?avg.toFixed(3):'—')+'</b></div>'+rows+'<div class="muted" style="margin-top:5px">Dataset: '+(result.datasetCount||total)+' downloaded answers · '+(result.elapsedMs/1000).toFixed(1)+'s · '+(result.saved?'saved locally':'not saved')+'</div>';
+ n.innerHTML='<div class="accuracy-head"><b>'+rate.toFixed(2)+'% solved</b><span>'+wins+'/'+total+' wins</span></div><div class="accuracy-bar"><i style="width:'+Math.max(0,Math.min(100,rate))+'%"></i></div><div class="accuracy-row"><span>Average guesses (wins only)</span><b>'+(Number.isFinite(avg)?avg.toFixed(3):'—')+'</b></div>'+(result.upgraded?.averageWithLossPenalty!=null?'<div class="accuracy-row"><span>Average incl. losses (7 guesses each)</span><b>'+result.upgraded.averageWithLossPenalty.toFixed(3)+'</b></div>':'')+rows+'<div class="muted" style="margin-top:5px">Dataset: '+(result.datasetCount||total)+' downloaded answers · '+(result.elapsedMs/1000).toFixed(1)+'s · '+(result.saved?'saved locally':'not saved')+'</div>';
 }
 function setNext(s){const n=hud?.querySelector("#wb-next");if(n)n.textContent=(s||"—").toUpperCase();}
 function renderRankings(rows){
@@ -585,7 +585,7 @@ async function benchmark(options={}){
    else{distribution[0]++;failures.push(target.word);}
    if(i%10===0){setStatus(label+" benchmark "+(i+1)+"/"+limit+" · "+(solved/Math.max(1,i+1)*100).toFixed(1)+"% solved so far");await sleep(0);}
   }
-  return {label,beamEnabled,answerCount:limit,distribution,average:solved?total/solved:0,winRate:solved/limit*100,solved,sixPlusLosses:distribution[0],rankCount,searchMsPerTurn:rankCount?searchMs/rankCount:0,searchMs,failures};
+  return {label,beamEnabled,answerCount:limit,distribution,average:solved?total/solved:0,totalGuessesSolved:total,averageWithLossPenalty:(total+failures.length*7)/limit,lossPenalty:7,winRate:solved/limit*100,solved,sixPlusLosses:distribution[0],rankCount,searchMsPerTurn:rankCount?searchMs/rankCount:0,searchMs,failures};
  }
  try{
   const baseline=await runPass("8.6 baseline (beam OFF)",false);
