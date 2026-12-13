@@ -48,7 +48,10 @@ function record(word){
  return {word,chars,mask,positions,answer:answerSet.has(word),historical:historicalSet.has(word)};
 }
 const dictionary=guessWords.map(record),answers=answerWords.map(record);
-const byWord=new Map(dictionary.concat(answers).map(x=>[x.word,x]));
+// Every known answer must also be available as a legal guess, even if an older
+// accepted-guess dictionary omitted it. Keep the original dictionary for reference.
+const guessDictionary=[...new Map(dictionary.concat(answers).map(x=>[x.word,x])).values()];
+const byWord=new Map(guessDictionary.map(x=>[x.word,x]));
 if(!byWord.has(CFG.opening))throw Error("SALET is missing from the valid guess list.");
 
 function rawScoreCode(g,a){
@@ -256,7 +259,7 @@ function evalOne(guess,pool){
  for(const n of buckets)if(n){const p=n/pool.length;entropy-=p*Math.log2(p);expected+=n*n/pool.length;}
  const candidate=pool.some(a=>a.word===guess.word);
  const adaptive=pool.length<=10?{entropyWeight:42,expectedWeight:1.15,worstWeight:0.8}:pool.length<=40?{entropyWeight:70,expectedWeight:0.75,worstWeight:0.45}:CFG;
- return {word:guess.word,entropy,worst,expectedRemaining:expected,candidate,efficiency:guess.historical?1:0,duplicateLetters:new Set(guess.word).size<5,points:entropy*adaptive.entropyWeight-expected*adaptive.expectedWeight-worst*adaptive.worstWeight+(candidate?CFG.candidateBonus:0)};
+ return {word:guess.word,entropy,worst,expectedRemaining:expected,candidate,efficiency:guess.answer?1:0,duplicateLetters:new Set(guess.word).size<5,points:entropy*adaptive.entropyWeight-expected*adaptive.expectedWeight-worst*adaptive.worstWeight+(candidate?CFG.candidateBonus:0)};
 }
 async function evalSliced(guesses,pool,rows=[]){
  const out=[];let i=0;
@@ -273,7 +276,7 @@ function candidateThreshold(rows){return rows.length>=CFG.lateGameFromRow?CFG.la
 function rankGuesses(pool,rows){
  if(!pool.length)return Promise.resolve([]);
  if(pool.length===1)return Promise.resolve([{word:pool[0].word,entropy:0,worst:1,expectedRemaining:1,candidate:true,points:Infinity}]);
- let options=hardMode?dictionary.filter(w=>matchesHardMode(w,rows)):dictionary;
+ let options=hardMode?guessDictionary.filter(w=>matchesHardMode(w,rows)):guessDictionary;
  const used=new Set(rows.map(r=>r.word));options=options.filter(w=>!used.has(w.word));
  // If the remaining answer count fits in the remaining turns, candidate-only
  // guesses guarantee a win: test one remaining answer per turn.
@@ -287,7 +290,7 @@ function rankGuesses(pool,rows){
  return new Promise((resolve,reject)=>{
   const timeout=setTimeout(()=>{pending.delete(id);reject(Error("Search exceeded its time limit; no guess was submitted."));},Math.max(CFG.searchTimeMs,CFG.beamSearchTimeMs)+5000);
   pending.set(id,{resolve,reject,timeout,parts,remaining:parts,results:[],turnsLeft:6-rows.length});
-  for(let i=0;i<parts;i++)workers[i].postMessage({type:"rank",id,part:i,guesses:shards[i],pool:pool.map(w=>Array.from(w.chars)),candidateKeys:new Set(pool.map(w=>w.word)),weights:{entropyWeight:CFG.entropyWeight,expectedWeight:CFG.expectedWeight,worstWeight:CFG.worstWeight,candidateBonus:CFG.candidateBonus},usedLettersMask:rows.reduce((mask,r)=>{for(const c of r.word)mask|=1<<(c.charCodeAt(0)-97);return mask;},0),turnsLeft:6-rows.length,answerKeys:historicalSet,legalGuesses:options.map(w=>Array.from(w.chars)),hardMode,searchDepth:CFG.searchDepth,timeBudgetMs:beamTier?CFG.beamSearchTimeMs:CFG.searchTimeMs,searchRootTopK:CFG.searchRootTopK,exactCandidateLimit:CFG.exactCandidateLimit,beamLookaheadEnabled:CFG.beamLookaheadEnabled,beamCandidateLimit:CFG.beamCandidateLimit,beamRootTopK:CFG.beamRootTopK,beamEntropyRoots:CFG.beamEntropyRoots,strategy:CFG.strategy,averageWeight:CFG.averageWeight,worstWeighting:CFG.worstWeighting});
+  for(let i=0;i<parts;i++)workers[i].postMessage({type:"rank",id,part:i,guesses:shards[i],pool:pool.map(w=>Array.from(w.chars)),candidateKeys:new Set(pool.map(w=>w.word)),weights:{entropyWeight:CFG.entropyWeight,expectedWeight:CFG.expectedWeight,worstWeight:CFG.worstWeight,candidateBonus:CFG.candidateBonus},usedLettersMask:rows.reduce((mask,r)=>{for(const c of r.word)mask|=1<<(c.charCodeAt(0)-97);return mask;},0),turnsLeft:6-rows.length,answerKeys:answerSet,legalGuesses:options.map(w=>Array.from(w.chars)),hardMode,searchDepth:CFG.searchDepth,timeBudgetMs:beamTier?CFG.beamSearchTimeMs:CFG.searchTimeMs,searchRootTopK:CFG.searchRootTopK,exactCandidateLimit:CFG.exactCandidateLimit,beamLookaheadEnabled:CFG.beamLookaheadEnabled,beamCandidateLimit:CFG.beamCandidateLimit,beamRootTopK:CFG.beamRootTopK,beamEntropyRoots:CFG.beamEntropyRoots,strategy:CFG.strategy,averageWeight:CFG.averageWeight,worstWeighting:CFG.worstWeighting});
  });
 }
 function strategyCoach(){
@@ -296,7 +299,7 @@ function strategyCoach(){
  if(!n)return {available:false,message:"No candidates remain; check the tile feedback."};
  if(n>80)return {available:false,message:"Strategy Coach activates with 3–80 remaining candidates. Current: "+n+"."};
  const used=new Set(history.map(r=>r.word));
- let legal=(hardMode?dictionary.filter(w=>matchesHardMode(w,history)):dictionary).filter(w=>!used.has(w.word));
+ let legal=(hardMode?guessDictionary.filter(w=>matchesHardMode(w,history)):guessDictionary).filter(w=>!used.has(w.word));
  if(turnsLeft<=1)legal=legal.filter(w=>candidates.some(a=>a.word===w.word));
  if(!legal.length)return {available:false,message:"No legal unused guesses are available."};
  const scored=legal.map(g=>{
@@ -630,7 +633,7 @@ async function benchmarkSpeed(options={}){
     else{
      const ranked=[];
      const used=new Set(rows.map(r=>r.word));
-     let options=dictionary.filter(w=>!used.has(w.word));
+     let options=guessDictionary.filter(w=>!used.has(w.word));
      // Evaluate all legal guesses, including information-only words, on every move.
      for(const g of options)ranked.push(evalOne(g,pool));
      ranked.sort((a,b)=>rankCompare(a,b,6-rows.length));
@@ -718,6 +721,8 @@ function selfTest(){
  check("EFF breaks only strategic ties",()=>{const a={entropy:2,expectedRemaining:2,worst:2,efficiency:1,points:0,candidate:false},b={entropy:2,expectedRemaining:2,worst:2,efficiency:0,points:999,candidate:false};assert(rankCompare(a,b,6)<0,"EFF did not beat points when W/H/E were tied.");});
  check("lookahead ranking is separate from heuristic Points",()=>{const a={searchMetric:1,expectedTurns:1,worstTurns:1,entropy:2,expectedRemaining:1,worst:1,efficiency:0,points:12,candidate:false},b={searchMetric:2,expectedTurns:2,worstTurns:2,entropy:2,expectedRemaining:1,worst:1,efficiency:0,points:9999,candidate:false};assert(rankCompare(a,b,6)<0,"Lookahead metric did not outrank inflated heuristic Points.");assert(a.points===12&&b.points===9999,"Lookahead ranking mutated heuristic Points.");});
  check("historical answers are included in active pool",()=>{assert(historicalSet.has("sappy"),"SAPPY missing from historical archive.");assert(answerSet.has("sappy"),"Historical SAPPY missing from active answer pool.");});
+ check("every possible answer is available as a guess",()=>{for(const answer of answers)assert(guessDictionary.some(g=>g.word===answer.word),"Answer missing from legal guess pool: "+answer.word);});
+ check("answer efficiency recognises all possible answers",()=>{const g=byWord.get(answerWords[0]);assert(g.answer&&evalOne(g,[g]).efficiency===1,"Possible answer was not given answer efficiency.");});
  check("current answer stays in active pool",()=>{assert(answerSet.has("agave"),"Current answer AGAVE missing.");assert(!historicalSet.has("agave"),"Current answer was incorrectly marked historical.");});
   check("8.7 advanced metrics are bounded",()=>{const pool=["catch","hatch","match","watch"].map(record),guess=record("watch"),m=advancedMetrics(guess,pool,[]);for(const k of ["pair","snd","bal","cert"])assert(Number.isFinite(m[k])&&m[k]>=0&&m[k]<=100,"Invalid "+k+" metric.");assert(m.snd>0,"Same-ending distinction did not detect a separated pair.");assert(m.cov===5&&m.rep===0,"Letter coverage/repetition incorrect.");});
  check("opening word exists",()=>assert(byWord.has(CFG.opening),"SALET unavailable."));
