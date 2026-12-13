@@ -512,8 +512,18 @@ async function typeWord(word,mode=CFG.typingMode){
   }
   if(!button)throw Error("Could not find on-screen key "+ch.toUpperCase()+" for "+SITE.label+".");
   button.click();
-  if(!await waitForPrefix(word.slice(0,i+1))){
-   throw Error("Keyboard did not accept "+ch.toUpperCase()+" at position "+(i+1)+". Enter was not sent.");
+  const expected=word.slice(0,i+1);
+  if(!await waitForPrefix(expected)){
+   // NYT can ignore a synthetic on-screen click; retry as a keyboard event.
+   if(SITE.id==="nyt"){
+    const target=document.activeElement||document.body||document;
+    for(const type of ["keydown","keyup"]){
+     try{target.dispatchEvent(new KeyboardEvent(type,{key:ch,code:"Key"+ch.toUpperCase(),bubbles:true,cancelable:true,composed:true}));}catch{}
+    }
+   }
+   if(!await waitForPrefix(expected)){
+    throw Error("Keyboard did not accept "+ch.toUpperCase()+" at position "+(i+1)+". Enter was not sent.");
+   }
   }
  }
  if((activeRowLetters()||"").replace(/[^a-z]/g,"")!==word)throw Error("Typed row verification failed; Enter was not sent.");
