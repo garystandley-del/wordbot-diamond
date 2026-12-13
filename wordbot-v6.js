@@ -272,7 +272,10 @@ function rankGuesses(pool,rows){
  if(pool.length===1)return Promise.resolve([{word:pool[0].word,entropy:0,worst:1,expectedRemaining:1,candidate:true,points:Infinity}]);
  let options=hardMode?dictionary.filter(w=>matchesHardMode(w,rows)):dictionary;
  const used=new Set(rows.map(r=>r.word));options=options.filter(w=>!used.has(w.word));
- if(pool.length<=candidateThreshold(rows))options=options.filter(w=>pool.some(a=>a.word===w.word));
+ // If the remaining answer count fits in the remaining turns, candidate-only
+ // guesses guarantee a win: test one remaining answer per turn.
+ const turnsLeft=6-rows.length;
+ if(pool.length<=turnsLeft||pool.length<=candidateThreshold(rows))options=options.filter(w=>pool.some(a=>a.word===w.word));
  if(!options.length)return Promise.resolve([]);
  if(!workers.length)return evalSliced(options,pool,rows);
  const beamTier=CFG.beamLookaheadEnabled&&pool.length>CFG.exactCandidateLimit&&pool.length<=CFG.beamCandidateLimit;
