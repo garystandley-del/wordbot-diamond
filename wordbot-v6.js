@@ -208,10 +208,7 @@ function workerMain(){
    }
    // Only compare lookahead metrics when every beam root completed; otherwise retain the one-ply ordering.
    if(beamSearch&&!root.every(x=>x.searchMetric!=null)){for(const item of root)delete item.searchMetric;}
-   // Never mix heuristic scores with lookahead metrics on different scales.
-   if(root.length&&root.every(x=>x.searchComplete&&x.searchDepth===root[0].searchDepth)){
-    for(const item of root)item.points=10000-item.searchMetric;
-   }
+   // Keep heuristic Points unchanged; lookahead has its own searchMetric and turn fields.
    out.sort((a,b)=>rankCompare(a,b,d.turnsLeft));
   }
   self.postMessage({type:"ranked",id:d.id,part:d.part,results:out.slice(0,10).map(({matrixIndex,...item})=>item),searched:canSearch});
@@ -229,7 +226,7 @@ function createWorker(){
  try{workerURL=URL.createObjectURL(new Blob(["("+workerMain.toString()+")()"],{type:"text/javascript"}));const count=Math.max(1,Math.min(4,CFG.workerCount|0));for(let i=0;i<count;i++){const w=new Worker(workerURL);w.onmessage=onWorkerMessage;w.onerror=()=>setStatus("A search worker failed; retry the search.");workers.push(w);}}
  catch(e){workers.forEach(w=>w.terminate());workers=[];console.warn("Workers unavailable",e);}
 }
-function rankCompare(a,b,turnsLeft){if(turnsLeft>=4)return b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining||a.worst-b.worst||b.efficiency-a.efficiency||b.points-a.points;if(turnsLeft===3)return a.expectedRemaining-b.expectedRemaining||a.worst-b.worst||b.entropy-a.entropy||b.efficiency-a.efficiency||b.points-a.points;return a.worst-b.worst||a.expectedRemaining-b.expectedRemaining||Number(b.candidate)-Number(a.candidate)||b.entropy-a.entropy||b.efficiency-a.efficiency||b.points-a.points;}
+function rankCompare(a,b,turnsLeft){if(a.searchMetric!=null&&b.searchMetric!=null)return a.searchMetric-b.searchMetric||b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining;if(turnsLeft>=4)return b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining||a.worst-b.worst||b.efficiency-a.efficiency||b.points-a.points;if(turnsLeft===3)return a.expectedRemaining-b.expectedRemaining||a.worst-b.worst||b.entropy-a.entropy||b.efficiency-a.efficiency||b.points-a.points;return a.worst-b.worst||a.expectedRemaining-b.expectedRemaining||Number(b.candidate)-Number(a.candidate)||b.entropy-a.entropy||b.efficiency-a.efficiency||b.points-a.points;}
 function evalOne(guess,pool){
  const buckets=new Uint32Array(243);let worst=0;
  for(const answer of pool){const n=++buckets[scoreCode(guess,answer)];if(n>worst)worst=n;}
@@ -395,7 +392,7 @@ function renderBenchmark(result){
 function setNext(s){const n=hud?.querySelector("#wb-next");if(n)n.textContent=(s||"—").toUpperCase();}
 function renderRankings(rows){
  const n=hud?.querySelector("#wb-rankings");if(!n)return;
- n.innerHTML=rows.map((r,i)=>'<div class="rank"><b>'+(i+1)+". "+r.word.toUpperCase()+(r.candidate?" ✓":"")+'</b><span>'+r.points.toFixed(2)+" pts · H "+r.entropy.toFixed(2)+" · E "+r.expectedRemaining.toFixed(2)+" · W "+r.worst+" · EFF "+(r.efficiency??0)+(r.duplicateLetters?" · DUP":"")+(r.searchComplete?" · "+r.expectedTurns.toFixed(2)+" turns":"")+'</span></div>').join("")||'<span class="muted">No rankings</span>';
+ n.innerHTML=rows.map((r,i)=>'<div class="rank"><b>'+(i+1)+". "+r.word.toUpperCase()+(r.candidate?" ✓":"")+'</b><span>'+(r.searchMetric!=null?"LOOKAHEAD "+r.expectedTurns.toFixed(2)+" avg / "+r.worstTurns+" worst · ":"")+r.points.toFixed(2)+" pts · H "+r.entropy.toFixed(2)+" · E "+r.expectedRemaining.toFixed(2)+" · W "+r.worst+" · EFF "+(r.efficiency??0)+(r.duplicateLetters?" · DUP":"")+'</span></div>').join("")||'<span class="muted">No rankings</span>';
 }
 function render(){
  const count=hud?.querySelector("#wb-count"),list=hud?.querySelector("#wb-candidates");
@@ -684,6 +681,7 @@ function selfTest(){
  check("adaptive ranking prefers entropy early",()=>{const a={entropy:2,expectedRemaining:3,worst:3,efficiency:0,points:1,candidate:false},b={entropy:1,expectedRemaining:1,worst:1,efficiency:1,points:99,candidate:true};assert(rankCompare(a,b,6)<0,"Early-game ranking did not prioritise entropy over EFF.");});
  check("adaptive ranking prioritises worst late",()=>{const a={entropy:1,expectedRemaining:2,worst:1,efficiency:0,points:0,candidate:false},b={entropy:3,expectedRemaining:2,worst:2,efficiency:1,points:99,candidate:true};assert(rankCompare(a,b,2)<0,"Late-game ranking did not prioritise worst case over EFF.");});
  check("EFF breaks only strategic ties",()=>{const a={entropy:2,expectedRemaining:2,worst:2,efficiency:1,points:0,candidate:false},b={entropy:2,expectedRemaining:2,worst:2,efficiency:0,points:999,candidate:false};assert(rankCompare(a,b,6)<0,"EFF did not beat points when W/H/E were tied.");});
+ check("lookahead ranking is separate from heuristic Points",()=>{const a={searchMetric:1,expectedTurns:1,worstTurns:1,entropy:2,expectedRemaining:1,worst:1,efficiency:0,points:12,candidate:false},b={searchMetric:2,expectedTurns:2,worstTurns:2,entropy:2,expectedRemaining:1,worst:1,efficiency:0,points:9999,candidate:false};assert(rankCompare(a,b,6)<0,"Lookahead metric did not outrank inflated heuristic Points.");assert(a.points===12&&b.points===9999,"Lookahead ranking mutated heuristic Points.");});
  check("historical answers stay outside active pool",()=>{assert(historicalSet.has("sappy"),"SAPPY missing from historical archive.");assert(!answerSet.has("sappy"),"Historical-only SAPPY leaked into active answer pool.");});
  check("current answer stays in active pool",()=>{assert(answerSet.has("agave"),"Current answer AGAVE missing.");assert(!historicalSet.has("agave"),"Current answer was incorrectly marked historical.");});
   check("opening word exists",()=>assert(byWord.has(CFG.opening),"SALET unavailable."));
