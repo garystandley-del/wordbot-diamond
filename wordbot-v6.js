@@ -139,7 +139,7 @@ function matchesHardMode(item,rows){
 function workerMain(){
  const P=[1,3,9,27,81];
  function score(g,a){let c0=0,c1=0,c2=0,code=0;for(let i=0;i<5;i++){if(g[i]===a[i])code+=2*P[i];else if(a[i]<9)c0+=1<<(a[i]*3);else if(a[i]<18)c1+=1<<((a[i]-9)*3);else c2+=1<<((a[i]-18)*3);}for(let i=0;i<5;i++){if(g[i]===a[i])continue;const x=g[i],lane=x<9?0:x<18?1:2,shift=(x-(lane===0?0:lane===1?9:18))*3,v=lane===0?c0:lane===1?c1:c2;if(((v>>>shift)&7)!==0){code+=P[i];if(lane===0)c0-=1<<shift;else if(lane===1)c1-=1<<shift;else c2-=1<<shift;}}return code;}
- function rankCompare(a,b,turnsLeft){if(a.searchMetric!=null&&b.searchMetric!=null)return a.searchMetric-b.searchMetric||b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining;if(turnsLeft>=4)return b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining||a.worst-b.worst||b.efficiency-a.efficiency||b.points-a.points;if(turnsLeft===3)return a.expectedRemaining-b.expectedRemaining||a.worst-b.worst||b.entropy-a.entropy||b.efficiency-a.efficiency||b.points-a.points;return a.worst-b.worst||a.expectedRemaining-b.expectedRemaining||Number(b.candidate)-Number(a.candidate)||b.entropy-a.entropy||b.efficiency-a.efficiency||b.points-a.points;}
+ function rankCompare(a,b,turnsLeft){if(a.searchMetric!=null&&b.searchMetric!=null)return a.searchMetric-b.searchMetric||b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining||((b.frequency||0)-(a.frequency||0));if(turnsLeft>=4)return b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining||a.worst-b.worst||((b.frequency||0)-(a.frequency||0))||b.efficiency-a.efficiency||b.points-a.points;if(turnsLeft===3)return a.expectedRemaining-b.expectedRemaining||a.worst-b.worst||b.entropy-a.entropy||((b.frequency||0)-(a.frequency||0))||b.efficiency-a.efficiency||b.points-a.points;return a.worst-b.worst||a.expectedRemaining-b.expectedRemaining||Number(b.candidate)-Number(a.candidate)||b.entropy-a.entropy||((b.frequency||0)-(a.frequency||0))||b.efficiency-a.efficiency||b.points-a.points;}
  function advancedStats(g,pool,matrix,offset,usedMask){
   const n=pool.length,buckets=new Uint32Array(243),letters=[...new Set(g)],suffixTotals=[new Map(),new Map(),new Map()],suffixSame=[new Map(),new Map(),new Map()];let worst=0,gray=0,abs=0,isolated=0,groups=0,collisions=0,entropy=0,suffixTotal=0,suffixCollisions=0;
   for(let i=0;i<n;i++){const code=matrix[offset+i],size=++buckets[code];if(size>worst)worst=size;for(let p=0;p<5;p++)if(Math.floor(code/P[p])%3===0)gray++;for(const letter of letters){let positive=false;for(let p=0;p<5;p++)if(g[p]===letter&&Math.floor(code/P[p])%3!==0){positive=true;break;}if(!positive)abs++;}for(let k=2;k<=4;k++){const suffix=pool[i].slice(5-k).join(""),idx=k-2,key=suffix+"|"+code;const t=suffixTotals[idx],q=suffixSame[idx];t.set(suffix,(t.get(suffix)||0)+1);q.set(key,(q.get(key)||0)+1);}}
@@ -147,6 +147,7 @@ function workerMain(){
   for(let idx=0;idx<3;idx++){const weight=idx===0?1:idx===1?2:4;for(const count of suffixTotals[idx].values())suffixTotal+=weight*count*(count-1)/2;for(const count of suffixSame[idx].values())suffixCollisions+=weight*count*(count-1)/2;}
   const totalPairs=n*(n-1)/2,uniqueLetters=letters.length;return {pair:totalPairs?100*(1-collisions/totalPairs):100,snd:suffixTotal?100*(1-suffixCollisions/suffixTotal):0,iso:isolated,bal:n>1&&groups>1?100*entropy/Math.log2(Math.min(n,243)):0,coll:collisions,cov:uniqueLetters,rep:5-uniqueLetters,uniq:groups,split:n?100*(1-worst/n):0,cert:n?100*isolated/n:0,gry:n?gray/n:0,abs:n?abs/n:0,newLetters:letters.filter(c=>!(usedMask&(1<<c))).length};
  }
+ function frequencyScore(g,pool){const overall=new Uint16Array(26),positions=Array.from({length:5},()=>new Uint16Array(26));for(const a of pool){const seen=new Set();for(let i=0;i<5;i++){const c=a[i];positions[i][c]++;if(!seen.has(c)){overall[c]++;seen.add(c);}}}let score=0,used=new Set();for(let i=0;i<5;i++){const c=g[i];if(!used.has(c)){score+=overall[c]/pool.length;used.add(c);}score+=positions[i][c]/pool.length;}return pool.length?score/10:0;}
  function partitions(pool,guess){const map=new Map();for(const a of pool){const code=score(guess,a);let group=map.get(code);if(!group)map.set(code,group=[]);group.push(a);}return map;}
  function partitionsFromMatrix(pool,matrix,offset){const map=new Map();for(let i=0;i<pool.length;i++){const code=matrix[offset+i];let group=map.get(code);if(!group)map.set(code,group=[]);group.push(pool[i]);}return map;}
  function solve(pool,depth,deadline,memo,mode,avgWeight,worstWeighting,legalGuesses){
@@ -175,10 +176,10 @@ function workerMain(){
    const g=d.guesses[gi],offset=gi*total;buckets.fill(0);let worst=0;
    for(let ai=0;ai<total;ai++){const code=score(g,d.pool[ai]);matrix[offset+ai]=code;const n=++buckets[code];if(n>worst)worst=n;}
    let entropy=0,expected=0;for(const n of buckets)if(n){const p=n/total;entropy-=p*Math.log2(p);expected+=n*n/total;}
-   const candidate=d.candidateKeys.has(g.join(""));
+   const candidate=d.candidateKeys.has(g.join("")),frequency=frequencyScore(g,d.pool);
    const adaptive=total<=10?{entropyWeight:42,expectedWeight:1.15,worstWeight:0.8}:total<=40?{entropyWeight:70,expectedWeight:0.75,worstWeight:0.45}:d.weights;
    const points=entropy*adaptive.entropyWeight-expected*adaptive.expectedWeight-worst*adaptive.worstWeight+(candidate?d.weights.candidateBonus:0);
-   out.push({chars:Array.from(g),entropy,worst,expectedRemaining:expected,candidate,efficiency:d.answerKeys.has(g.join(""))?1:0,points,duplicateLetters:new Set(g).size<5,searchDepth:1,expectedTurns:null,worstTurns:null,searchComplete:false,matrixIndex:gi});
+   out.push({chars:Array.from(g),entropy,worst,expectedRemaining:expected,frequency,candidate,efficiency:d.answerKeys.has(g.join(""))?1:0,points,duplicateLetters:new Set(g).size<5,searchDepth:1,expectedTurns:null,worstTurns:null,searchComplete:false,matrixIndex:gi});
    if(gi%100===0)self.postMessage({type:"progress",id:d.id,part:d.part,done:gi,total:d.guesses.length});
   }
   out.sort((a,b)=>rankCompare(a,b,d.turnsLeft));
@@ -240,7 +241,7 @@ function createWorker(){
  try{workerURL=URL.createObjectURL(new Blob(["("+workerMain.toString()+")()"],{type:"text/javascript"}));const count=Math.max(1,Math.min(4,CFG.workerCount|0));for(let i=0;i<count;i++){const w=new Worker(workerURL);w.onmessage=onWorkerMessage;w.onerror=()=>setStatus("A search worker failed; retry the search.");workers.push(w);}}
  catch(e){workers.forEach(w=>w.terminate());workers=[];console.warn("Workers unavailable",e);}
 }
-function rankCompare(a,b,turnsLeft){if(a.searchMetric!=null&&b.searchMetric!=null)return a.searchMetric-b.searchMetric||b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining;if(turnsLeft>=4)return b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining||a.worst-b.worst||b.efficiency-a.efficiency||b.points-a.points;if(turnsLeft===3)return a.expectedRemaining-b.expectedRemaining||a.worst-b.worst||b.entropy-a.entropy||b.efficiency-a.efficiency||b.points-a.points;return a.worst-b.worst||a.expectedRemaining-b.expectedRemaining||Number(b.candidate)-Number(a.candidate)||b.entropy-a.entropy||b.efficiency-a.efficiency||b.points-a.points;}
+function rankCompare(a,b,turnsLeft){if(a.searchMetric!=null&&b.searchMetric!=null)return a.searchMetric-b.searchMetric||b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining||((b.frequency||0)-(a.frequency||0));if(turnsLeft>=4)return b.entropy-a.entropy||a.expectedRemaining-b.expectedRemaining||a.worst-b.worst||((b.frequency||0)-(a.frequency||0))||b.efficiency-a.efficiency||b.points-a.points;if(turnsLeft===3)return a.expectedRemaining-b.expectedRemaining||a.worst-b.worst||b.entropy-a.entropy||((b.frequency||0)-(a.frequency||0))||b.efficiency-a.efficiency||b.points-a.points;return a.worst-b.worst||a.expectedRemaining-b.expectedRemaining||Number(b.candidate)-Number(a.candidate)||b.entropy-a.entropy||((b.frequency||0)-(a.frequency||0))||b.efficiency-a.efficiency||b.points-a.points;}
 function advancedMetrics(guess,pool,rows=[]){
  const n=pool.length,buckets=new Uint32Array(243),codes=new Uint8Array(n);let worst=0,entropy=0,grayTiles=0,absentLetters=0;
  const letters=[...new Set(guess.word)],usedMask=rows.reduce((mask,r)=>{for(const c of r.word)mask|=1<<(c.charCodeAt(0)-97);return mask;},0);
@@ -253,13 +254,14 @@ function advancedMetrics(guess,pool,rows=[]){
  return {pair,snd:suffixTotal?100*(1-suffixCollisions/suffixTotal):0,iso:isolated,bal,coll:collisions,cov:uniqueLetters,rep:5-uniqueLetters,uniq:groups,split:n?100*(1-worst/n):0,cert:n?100*isolated/n:0,gry:n?grayTiles/n:0,abs:n?absentLetters/n:0,newLetters:letters.filter(c=>!(usedMask&(1<<(c.charCodeAt(0)-97)))).length};
 }
 function evalOne(guess,pool){
+ const overall=new Uint16Array(26),positions=Array.from({length:5},()=>new Uint16Array(26));for(const a of pool){const seen=new Set();for(let i=0;i<5;i++){const c=a.chars[i];positions[i][c]++;if(!seen.has(c)){overall[c]++;seen.add(c);}}}let frequency=0;const usedLetters=new Set();for(let i=0;i<5;i++){const c=guess.chars[i];if(!usedLetters.has(c)){frequency+=overall[c]/pool.length;usedLetters.add(c);}frequency+=positions[i][c]/pool.length;}frequency=pool.length?frequency/10:0;
  const buckets=new Uint32Array(243);let worst=0;
  for(const answer of pool){const n=++buckets[scoreCode(guess,answer)];if(n>worst)worst=n;}
  let entropy=0,expected=0;
  for(const n of buckets)if(n){const p=n/pool.length;entropy-=p*Math.log2(p);expected+=n*n/pool.length;}
  const candidate=pool.some(a=>a.word===guess.word);
  const adaptive=pool.length<=10?{entropyWeight:42,expectedWeight:1.15,worstWeight:0.8}:pool.length<=40?{entropyWeight:70,expectedWeight:0.75,worstWeight:0.45}:CFG;
- return {word:guess.word,entropy,worst,expectedRemaining:expected,candidate,efficiency:guess.answer?1:0,duplicateLetters:new Set(guess.word).size<5,points:entropy*adaptive.entropyWeight-expected*adaptive.expectedWeight-worst*adaptive.worstWeight+(candidate?CFG.candidateBonus:0)};
+ return {word:guess.word,entropy,worst,expectedRemaining:expected,frequency,candidate,efficiency:guess.answer?1:0,duplicateLetters:new Set(guess.word).size<5,points:entropy*adaptive.entropyWeight-expected*adaptive.expectedWeight-worst*adaptive.worstWeight+(candidate?CFG.candidateBonus:0)};
 }
 async function evalSliced(guesses,pool,rows=[]){
  const out=[];let i=0;
@@ -775,7 +777,7 @@ createWorker();
 observer=new MutationObserver(()=>{clearTimeout(scanTimer);scanTimer=setTimeout(()=>{if(!busy&&!destroyed)syncBoard().catch(e=>setStatus(e.message));},350);});
 observer.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});
 window.WordBot={
- version:VERSION,site:{...SITE},config:CFG,stats:{PAIR:"distinguished answer-pair percentage",SND:"weighted same-ending pair distinction",ISO:"singleton feedback groups",BAL:"normalised feedback entropy",COLL:"colliding answer-pair count",UNIQ:"unique feedback patterns",SPLIT:"largest-group reduction",COV:"distinct letters tested",REP:"repeated letter count",GRY:"average grey tiles",ABS:"average confirmed absent letters",NEW:"previously untested letters",CERT:"percentage of answers isolated by feedback",DEPTH:"lookahead expected/worst turns"},decisionLog,diagnose,benchmarkOpenings,calibrate,
+ version:VERSION,site:{...SITE},config:CFG,stats:{FREQ:"small frequency tie-break from remaining-answer letter and position frequencies",PAIR:"distinguished answer-pair percentage",SND:"weighted same-ending pair distinction",ISO:"singleton feedback groups",BAL:"normalised feedback entropy",COLL:"colliding answer-pair count",UNIQ:"unique feedback patterns",SPLIT:"largest-group reduction",COV:"distinct letters tested",REP:"repeated letter count",GRY:"average grey tiles",ABS:"average confirmed absent letters",NEW:"previously untested letters",CERT:"percentage of answers isolated by feedback",DEPTH:"lookahead expected/worst turns"},decisionLog,diagnose,benchmarkOpenings,calibrate,
  get lastBenchmark(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-last-benchmark-v1")||"null");}catch(e){return null;}},
  get benchmarkHistory(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-benchmark-history-v1")||"[]");}catch(e){return []; }},get fullAccuracy(){try{return JSON.parse(localStorage.getItem("wordbot-diamond-full-accuracy-v1")||"null");}catch(e){return null;}},get searchWorkers(){return workers.length;},answerBook:{date:answerBook.date,count:answerWords.length,historicalCount:historicalSet.size,historicalCoverage:{from:"2021-06-19",through:"2026-12-11"},scheduled:answerBook.scheduled},suggest,step,autoSolve,syncBoard,benchmark,benchmarkSpeed,selfTest,strategyCoach,pressKey,typeWord,
  score:(g,a)=>decode(scoreCode(byWord.get(g),byWord.get(a))),
