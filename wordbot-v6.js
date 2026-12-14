@@ -55,7 +55,8 @@ function record(word){
 const dictionary=guessWords.map(record),answers=answerWords.map(record);
 // Every known answer must also be available as a legal guess, even if an older
 // accepted-guess dictionary omitted it. Keep the original dictionary for reference.
-const guessDictionary=[...new Map(dictionary.concat(answers).map(x=>[x.word,x])).values()];
+// Restrict information-only guesses to the popularity-ranked accepted-word list. Keep every live answer legal, plus the configured opening.
+const guessDictionary=[...new Map(dictionary.filter(x=>popularityRankByWord.has(x.word)||x.word===CFG.opening).concat(answers).map(x=>[x.word,x])).values()];
 const byWord=new Map(guessDictionary.map(x=>[x.word,x]));
 if(!byWord.has(CFG.opening))throw Error("SALET is missing from the valid guess list.");
 
@@ -776,6 +777,7 @@ function selfTest(){
  check("lookahead ranking is separate from heuristic Points",()=>{const a={searchMetric:1,expectedTurns:1,worstTurns:1,entropy:2,expectedRemaining:1,worst:1,efficiency:0,points:12,candidate:false},b={searchMetric:2,expectedTurns:2,worstTurns:2,entropy:2,expectedRemaining:1,worst:1,efficiency:0,points:9999,candidate:false};assert(rankCompare(a,b,6)<0,"Lookahead metric did not outrank inflated heuristic Points.");assert(a.points===12&&b.points===9999,"Lookahead ranking mutated heuristic Points.");});
  check("historical answers are included in active pool",()=>{assert(historicalSet.has("sappy"),"SAPPY missing from historical archive.");assert(answerSet.has("sappy"),"Historical SAPPY missing from active answer pool.");});
  check("every possible answer is available as a guess",()=>{for(const answer of answers)assert(guessDictionary.some(g=>g.word===answer.word),"Answer missing from legal guess pool: "+answer.word);});
+ check("obscure non-answer guesses are filtered",()=>{assert(!guessDictionary.some(g=>g.word==="thagi"),"THAGI should not be selected as an information-only guess.");assert(guessDictionary.some(g=>g.word==="salet"),"SALET opening missing.");});
  check("answer efficiency recognises all possible answers",()=>{const g=byWord.get(answerWords[0]);assert(g.answer&&evalOne(g,[g]).efficiency===1,"Possible answer was not given answer efficiency.");});
  check("current answer stays in active pool",()=>{assert(answerSet.has("agave"),"Current answer AGAVE missing.");assert(!historicalSet.has("agave"),"Current answer was incorrectly marked historical.");});
   check("8.7 advanced metrics are bounded",()=>{const pool=["catch","hatch","match","watch"].map(record),guess=record("watch"),m=advancedMetrics(guess,pool,[]);for(const k of ["pair","snd","bal","cert"])assert(Number.isFinite(m[k])&&m[k]>=0&&m[k]<=100,"Invalid "+k+" metric.");assert(m.snd>0,"Same-ending distinction did not detect a separated pair.");assert(m.cov===5&&m.rep===0,"Letter coverage/repetition incorrect.");});
