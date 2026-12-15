@@ -19,8 +19,8 @@ The script creates a draggable control panel. It reads the board, filters possib
 - Worker-based ranking, bounded beam lookahead, and time-limited recursive search.
 - Decision transparency: ranked guesses include entropy, expected remaining candidates, worst bucket, and additional split/coverage metrics.
 - Strategy Coach for positions with a manageable candidate pool.
-- Opening benchmark across a shared answer sample.
-- Full answer-set accuracy comparison and local benchmark history.
+- Opening benchmark across the full active answer set by default; sample limits are opt-in.
+- Full answer-set accuracy comparison and uncapped local benchmark/decision history (subject to browser storage quota).
 - Historical answer archive merged into the active candidate pool.
 - Verified key-by-key typing; the script checks each character before submitting.
 
@@ -29,10 +29,10 @@ The script creates a draggable control panel. It reads the board, filters possib
 Use **Run Diamond ELO Arena** in the panel, or run:
 
 ```js
-WordBot.benchmarkOpenings({ limit: 150, applyBest: true })
+WordBot.benchmarkOpenings({ applyBest: true })
 ```
 
-The Arena benchmarks a set of opening words against the same sampled answers.
+The Arena benchmarks a set of opening words against the same answer set. By default it uses every answer in the active dataset; pass `limit` only when you deliberately want a smaller sample.
 
 - **Word ELO** starts at 1500 for each word. Pairwise results update ratings using win rate and average guesses including a loss penalty.
 - **System ELO** starts at 1500 and updates from the solver's aggregate benchmark performance.
@@ -56,8 +56,8 @@ WordBot.elo.reset()
 - `WordBot.suggest()` — get the current recommended guess.
 - `WordBot.step()` — enter the next recommended guess.
 - `WordBot.autoSolve()` — run the solver.
-- `WordBot.benchmarkOpenings({ limit: 150 })` — compare opening words and update ELO.
-- `WordBot.benchmark({ limit: 100 })` — compare the configured strategy with the previous baseline.
+- `WordBot.benchmarkOpenings()` — compare opening words across the full active answer set and update ELO. Use `{ limit: 500 }` for a deliberate smaller sample.
+- `WordBot.benchmark()` — compare the configured strategy across the full active answer set. Use `{ limit: 500 }` for a deliberate smaller sample.
 - `WordBot.benchmarkSpeed({ durationMs: 49000 })` — measure full-game throughput.
 - `WordBot.calibrate({ samples: 40 })` — inspect score calibration.
 - `WordBot.strategyCoach()` — inspect the current position's strategic recommendation.
@@ -80,8 +80,8 @@ The `CFG` object near the top of the script controls:
 
 - The v8.7 beta source passed a JavaScript syntax parse check after this update.
 - Built-in regression checks are available through `WordBot.selfTest()`; a live NYT session test was not performed as part of this update.
-- Opening ELO is based on the words and answer sample actually benchmarked in that browser profile. Increase the sample size for more stable comparisons.
-- Lookahead is bounded and time-limited; it is not a proof of globally optimal Wordle play.
+- Benchmarks use the complete active answer set by default. Explicit `limit` options allow smaller diagnostic runs. Full local histories can eventually encounter browser localStorage quota limits; export or reset browser data if storage fills.
+- Search timeouts, worker budgets, beam widths, and top-K ranking remain configurable compute safeguards; they are not historical-statistics caps. Removing them entirely could freeze the page. Lookahead is not a proof of globally optimal Wordle play.
 - The active answer pool and historical archive are maintained data sources, not an official NYT guarantee.
 - Synthetic keyboard input can be blocked by a site's interface. The solver verifies typed characters and stops rather than submitting an incomplete row.
 
