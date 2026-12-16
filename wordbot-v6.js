@@ -256,7 +256,7 @@ function workerMain(){
    for(const item of root){
     if(performance.now()>deadline)break;
     let bestMetrics=null,bestDepth=1;
-    for(let depth=2;depth<=(beamSearch?(total<=d.beamDeepCandidateLimit?3:2):Math.min(Number.isFinite(d.searchDepth)?d.searchDepth:total+1,total+1,64));depth++){
+    for(let depth=2;depth<=(beamSearch?(d.experimentalFullEntropySearch?2:(total<=d.beamDeepCandidateLimit?3:2)):Math.min(Number.isFinite(d.searchDepth)?d.searchDepth:total+1,total+1,64));depth++){
      try{
       const parts=partitionsFromMatrix(d.pool,matrix,item.matrixIndex*total);let avg=1,worst=1;const rootWeight=d.priorWeights?.reduce((sum,x)=>sum+x,0)||total;
       for(const group of parts.values()){
