@@ -630,14 +630,16 @@ async function autoSolve(){
 }
 
 // Every simulated game owns its own rows and candidate pool; live state is untouched.
+let benchmarkStopRequested=false;
 async function benchmark(options={}){
- if(busy)throw Error("Wait for current action to finish.");busy=true;
- const limit=Math.max(1,Math.min(answers.length,Number(options.limit)>0?Math.floor(Number(options.limit)):answers.length));
+ if(busy)throw Error("Wait for current action to finish.");busy=true;benchmarkStopRequested=false;
+ const limit=Math.max(1,Math.min(answers.length,Number(options.limit)>0?Math.floor(Number(options.limit)):10));
  const originalDepth=CFG.searchDepth,originalBeam=CFG.beamLookaheadEnabled,originalPrior=CFG.historicalPriorEnabled,started=performance.now();
  async function runPass(label,beamEnabled,priorEnabled){
   CFG.searchDepth=originalDepth;CFG.beamLookaheadEnabled=beamEnabled;CFG.historicalPriorEnabled=priorEnabled;
-  const distribution=Array(7).fill(0),failures=[];let total=0,solved=0,rankCount=0,searchMs=0;
+  const distribution=Array(7).fill(0),failures=[];let total=0,solved=0,rankCount=0,searchMs=0,completed=0;
   for(let i=0;i<limit;i++){
+   if(benchmarkStopRequested)break;
    const target=answers[Math.floor(i*answers.length/limit)];let rows=[],pool=answers.slice(),solvedAt=0;
    for(let turn=1;turn<=6;turn++){
     let guess;
@@ -652,24 +654,23 @@ async function benchmark(options={}){
    }
    if(solvedAt){distribution[solvedAt]++;total+=solvedAt;solved++;}
    else{distribution[0]++;failures.push(target.word);}
-   if(i%10===0){setStatus(label+" benchmark "+(i+1)+"/"+limit+" · "+(solved/Math.max(1,i+1)*100).toFixed(1)+"% solved so far");await sleep(0);}
+   completed=i+1;setStatus(label+" · "+completed+"/"+limit+" · "+(solved/Math.max(1,completed)*100).toFixed(1)+"% solved");await sleep(0);
   }
-  return {label,beamEnabled,answerCount:limit,distribution,average:solved?total/solved:0,totalGuessesSolved:total,averageWithLossPenalty:(total+failures.length*7)/limit,lossPenalty:7,winRate:solved/limit*100,solved,sixPlusLosses:distribution[0],rankCount,searchMsPerTurn:rankCount?searchMs/rankCount:0,searchMs,failures};
+  return {label,beamEnabled,answerCount:completed,requestedCount:limit,completed,stopped:benchmarkStopRequested,distribution,average:solved?total/solved:0,totalGuessesSolved:total,averageWithLossPenalty:completed?(total+failures.length*7)/completed:0,lossPenalty:7,winRate:completed?solved/completed*100:0,solved,sixPlusLosses:distribution[0],rankCount,searchMsPerTurn:rankCount?searchMs/rankCount:0,searchMs,failures};
  }
  try{
-  const baseline=await runPass("No prior · beam OFF",false,false);
-  const upgraded=await runPass("No prior · beam ON",true,false);
-  const priorBaseline=await runPass("Historical prior · beam OFF",false,true);
-  const priorBeam=await runPass("Historical prior · beam ON",true,true);
-  const variants=[baseline,upgraded,priorBaseline,priorBeam].sort((a,b)=>(b.winRate-a.winRate)||(a.averageWithLossPenalty-b.averageWithLossPenalty)||(a.searchMsPerTurn-b.searchMsPerTurn));
-  const result={version:VERSION,mode:"four-way paired strategy comparison",datasetCount:answers.length,sampleCount:limit,elapsedMs:Math.round(performance.now()-started),baseline,upgraded,priorBaseline,priorBeam,variants:variants.map(x=>({label:x.label,average:x.average,winRate:x.winRate,distribution:x.distribution,searchMsPerTurn:x.searchMsPerTurn})),deltaAverage:upgraded.average-baseline.average,deltaSixPlusLosses:upgraded.sixPlusLosses-baseline.sixPlusLosses,deltaSearchMsPerTurn:upgraded.searchMsPerTurn-baseline.searchMsPerTurn,completedAt:new Date().toISOString()};
+  const passes=[];
+  for(const [label,beam,prior] of [["No prior · beam OFF",false,false],["No prior · beam ON",true,false],["Historical prior · beam OFF",false,true],["Historical prior · beam ON",true,true]]){const pass=await runPass(label,beam,prior);passes.push(pass);if(benchmarkStopRequested)break;}
+  const [baseline,upgraded,priorBaseline,priorBeam]=passes;
+  const variants=passes.slice().sort((a,b)=>(b.winRate-a.winRate)||(a.averageWithLossPenalty-b.averageWithLossPenalty)||(a.searchMsPerTurn-b.searchMsPerTurn));
+  const result={version:VERSION,mode:"four-way paired strategy comparison",datasetCount:answers.length,sampleCount:limit,passesCompleted:passes.length,stopped:benchmarkStopRequested,elapsedMs:Math.round(performance.now()-started),baseline,upgraded,priorBaseline,priorBeam,variants:variants.map(x=>({label:x.label,average:x.average,winRate:x.winRate,distribution:x.distribution,searchMsPerTurn:x.searchMsPerTurn})),deltaAverage:baseline&&upgraded?upgraded.average-baseline.average:null,deltaSixPlusLosses:baseline&&upgraded?upgraded.sixPlusLosses-baseline.sixPlusLosses:null,deltaSearchMsPerTurn:baseline&&upgraded?upgraded.searchMsPerTurn-baseline.searchMsPerTurn:null,completedAt:new Date().toISOString()};
   try{localStorage.setItem("wordbot-diamond-full-accuracy-v1",JSON.stringify(result));result.saved=true;}catch(e){result.saved=false;result.storageError=e.message;}
   renderBenchmark(result);
   console.table(variants.map(x=>({strategy:x.label,average:x.average,losses:x.sixPlusLosses,msPerTurn:x.searchMsPerTurn,winRate:x.winRate})));
    console.log("WordBot four-way strategy benchmark",result);
-   setStatus("Beam comparison complete · "+upgraded.winRate.toFixed(2)+"% solved · "+upgraded.average.toFixed(3)+" guesses average");
+   setStatus(benchmarkStopRequested?"Benchmark stopped · "+passes.reduce((n,p)=>n+p.completed,0)+" games completed":"Benchmark complete · "+(upgraded?upgraded.winRate.toFixed(2)+"% solved · "+upgraded.average.toFixed(3)+" guesses average":"No beam comparison completed"));
   return result;
- }finally{CFG.searchDepth=originalDepth;CFG.beamLookaheadEnabled=originalBeam;CFG.historicalPriorEnabled=originalPrior;busy=false;}
+ }finally{CFG.searchDepth=originalDepth;CFG.beamLookaheadEnabled=originalBeam;CFG.historicalPriorEnabled=originalPrior;busy=false;benchmarkStopRequested=false;}
 }
 
 async function benchmarkSpeed(options={}){
@@ -816,7 +817,7 @@ hud.innerHTML=[
 '<div class="muted" style="margin-top:10px">NEXT GUESS</div><div class="next" id="wb-next">SALET</div>',
 '<div class="muted" id="wb-status">Loading dictionaries…</div>',
 '<div style="margin-top:8px"><button class="primary" id="wb-step">Step</button><button id="wb-auto">Auto-Solve</button></div>',
-'<div class="accuracy"><b>FULL ANSWER-SET ACCURACY</b><div id="wb-accuracy" style="margin-top:6px"></div><button class="primary" id="wb-bench">Compare full answer set</button></div>',
+'<div class="accuracy"><b>FULL ANSWER-SET ACCURACY</b><div id="wb-accuracy" style="margin-top:6px"></div><div style="display:flex;gap:6px;align-items:center;margin-top:6px"><select id="wb-bench-size" style="flex:1"><option value="10" selected>Quick · 10 games</option><option value="25">Standard · 25 games</option><option value="100">Full · 100 games</option></select><button class="primary" id="wb-bench">Run test</button><button id="wb-bench-stop" disabled>Stop</button></div></div>',
 '<label style="margin-top:8px"><input type="checkbox" id="wb-hard"> Hard Mode</label>',
 '<label style="margin-top:6px"><input type="checkbox" id="wb-beam" checked> 9–40 beam lookahead</label>',
  '<label style="margin-top:6px"><input type="checkbox" id="wb-experimental"> EXPERIMENTAL · remove entropy root cap (slower)</label>',
@@ -825,7 +826,8 @@ hud.innerHTML=[
 ].join("");document.body.appendChild(hud);
 hud.querySelector("#wb-expand").onclick=()=>{const x=hud.querySelector("#wb-candidates");x.style.display=x.style.display==="block"?"none":"block";};
 hud.querySelector("#wb-step").onclick=step;hud.querySelector("#wb-auto").onclick=autoSolve;
-hud.querySelector("#wb-bench").onclick=()=>benchmark().catch(e=>setStatus(e.message));
+hud.querySelector("#wb-bench").onclick=()=>{const b=hud.querySelector("#wb-bench"),stop=hud.querySelector("#wb-bench-stop");b.disabled=true;stop.disabled=false;benchmark({limit:Number(hud.querySelector("#wb-bench-size").value)}).catch(e=>setStatus(e.message)).finally(()=>{b.disabled=false;stop.disabled=true;});};
+ hud.querySelector("#wb-bench-stop").onclick=()=>{benchmarkStopRequested=true;setStatus("Stopping benchmark after the current game…");};
 hud.querySelector("#wb-tests").onclick=selfTest;
 hud.querySelector("#wb-opener").onclick=()=>benchmarkOpenings({applyBest:true}).catch(e=>setStatus("Opening benchmark: "+e.message));
 hud.querySelector("#wb-coach").onclick=()=>{try{const r=strategyCoach();if(!r.available)setStatus(r.message);else{setStatus((r.trap?"Trap detected · ":"Coach recommends ")+r.word.toUpperCase());console.table(r.top);}}catch(e){setStatus("Strategy Coach: "+e.message);}};
