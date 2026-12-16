@@ -256,7 +256,7 @@ function workerMain(){
    for(const item of root){
     if(performance.now()>deadline)break;
     let bestMetrics=null,bestDepth=1;
-    for(let depth=2;depth<=(beamSearch?(d.experimentalFullEntropySearch?2:(total<=d.beamDeepCandidateLimit?3:2)):Math.min(Number.isFinite(d.searchDepth)?d.searchDepth:total+1,total+1,64));depth++){
+    for(let depth=2;depth<=(beamSearch?(d.experimentalFullEntropySearch?Math.min(total+1,64):(total<=d.beamDeepCandidateLimit?3:2)):Math.min(Number.isFinite(d.searchDepth)?d.searchDepth:total+1,total+1,64));depth++){
      try{
       const parts=partitionsFromMatrix(d.pool,matrix,item.matrixIndex*total);let avg=1,worst=1;const rootWeight=d.priorWeights?.reduce((sum,x)=>sum+x,0)||total;
       for(const group of parts.values()){
@@ -269,7 +269,7 @@ function workerMain(){
     }
     if(bestMetrics){
      item.expectedTurns=bestMetrics.avg;item.worstTurns=bestMetrics.worst;item.searchDepth=bestDepth;item.searchComplete=bestDepth>=Math.min(Number.isFinite(d.searchDepth)?d.searchDepth:total+1,total+1,64);item.exactEndgame=item.searchComplete;
-     item.searchMetric=d.strategy==="average"?bestMetrics.avg:d.strategy==="worst"?bestMetrics.worst:(searchAverageWeight*bestMetrics.avg+searchWorstWeighting*bestMetrics.worst);item.lookaheadTier=beamSearch?"beam-2":"exact";item.trapCluster=trapCluster;
+     item.searchMetric=d.strategy==="average"?bestMetrics.avg:d.strategy==="worst"?bestMetrics.worst:(searchAverageWeight*bestMetrics.avg+searchWorstWeighting*bestMetrics.worst);item.lookaheadTier=beamSearch?"beam-"+bestDepth+"ply":"exact";item.trapCluster=trapCluster;
     }
    }
    // Only compare lookahead metrics when every beam root completed; otherwise retain the one-ply ordering.
